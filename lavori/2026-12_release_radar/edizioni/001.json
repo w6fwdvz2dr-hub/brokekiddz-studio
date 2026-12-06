@@ -1,0 +1,8 @@
+{
+  "numero": "001",
+  "data": "12.12.2026",
+  "uscite": [
+    {"artista": "Skunk", "titolo": "non so più sognare", "stato": "fuori", "data": "", "cover": "covers/skunk_non_so_piu_sognare.jpg"},
+    {"artista": "dearwave", "titolo": "forse mi odierai", "stato": "in arrivo", "data": "15.12", "cover": "covers/dearwave_forse_mi_odierai.jpg"}
+  ]
+}
