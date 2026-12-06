@@ -67,37 +67,57 @@ def render(ed, W, H, out):
     spaziato(d, (bx0 + 22, by0 + 14), tag, ft, NERO, 5)
     y += 150
 
-    # etichetta piccola rossa + titolo gigante che esce dal layout
-    spaziato(d, (M, y), f"BKBD · EDIZIONE #{ed['numero']}", mono(26, True), ROSSO, 9)
-    y += 36
-    fg = adatta(d, "RELEASE", anton, W - M + 4, 380 if alto else 300, 200)  # titolo da bordo a bordo
-    d.text((M - 8, y - int(fg.size * 0.20)), "RELEASE", font=fg, fill=NERO)
-    y += int(fg.size * 0.98)
-    d.text((M - 8, y - int(fg.size * 0.20)), "RADAR", font=fg, fill=NERO)
-    y += int(fg.size * 1.0) + 34
+    # testata compatta: "RELEASE RADAR" su una riga + edizione in rosso
+    y += 10 if not alto else 30
+    spaziato(d, (M, y), f"BKBD · EDIZIONE #{ed['numero']}", mono(24, True), ROSSO, 8)
+    y += 34
+    fg = adatta(d, "RELEASE RADAR", anton, W - 2 * M, 112, 60)  # testata: sotto agli artisti
+    d.text((M - 4, y - int(fg.size * 0.20)), "RELEASE RADAR", font=fg, fill=NERO)
+    y = d.textbbox((M - 4, y - int(fg.size * 0.20)), "RELEASE RADAR", font=fg)[3] + 22
+    d.rectangle([M, y, W - M, y + 5], fill=NERO)
+    y += 5 + (44 if alto else 34)
 
-    # righe uscite
+    # le uscite sono le protagoniste: cover grande, artista gigante, titolo grande
     uscite = ed["uscite"][:5]
     fondo = H - (230 if alto else 140)
     n = max(len(uscite), 1)
-    gap = 28
-    lato = min(int((fondo - y - gap * (n - 1)) / n), 300 if alto else 210)
+    gap = 40 if alto else 30
+    blocco = int((fondo - y - gap * (n - 1)) / n)
+    lato = min(blocco, 470 if alto else 400)
     for u in uscite:
         colore = COLORI[u.get("colore") or VOCI.get(u["artista"].lower(), "bn")]
         c = cover(u, lato, colore)
         img.paste(c, (M, y))
-        x = M + lato + 34
+        x = M + lato + 36
         maxw = W - M - x
-        fa = adatta(d, u["artista"].upper(), anton, maxw, int(lato * 0.42), 40)
-        d.text((x, y - int(fa.size * 0.16)), u["artista"].upper(), font=fa, fill=NERO)
-        # filetto nel colore della voce sotto il nome (colore mai sul testo, regola crema)
-        ly = d.textbbox((x, y - int(fa.size * 0.16)), u["artista"].upper(), font=fa)[3] + 16
-        d.rectangle([x, ly, x + 90, ly + 8], fill=colore)
+        nome = u["artista"].upper()
+        fa = adatta(d, nome, anton, maxw, int(lato * 0.40), 44)
+        ny = y - int(fa.size * 0.17)
+        d.text((x, ny), nome, font=fa, fill=NERO)
+        ly = d.textbbox((x, ny), nome, font=fa)[3] + 18
+        d.rectangle([x, ly, x + 110, ly + 10], fill=colore)
+        # titolo traccia: grande, a capo su due righe se serve
         tit = f"«{u['titolo'].lower()}»"
-        fm = adatta(d, tit, lambda s: mono(s, True), maxw, max(30, int(lato * 0.15)), 24)
-        d.text((x, ly + 22), tit, font=fm, fill=NERO)
-        sy = max(ly + 22 + int(fm.size * 1.35), y + lato - 30)
-        spaziato(d, (x, sy), stato(u), mono(22, True), SEC, 4)
+        fsz = max(34, int(lato * 0.13))
+        righe = [tit]
+        while fsz > 26:
+            fm = mono(fsz, True)
+            if d.textlength(tit, font=fm) <= maxw:
+                righe = [tit]; break
+            parole, r1 = tit.split(" "), ""
+            for i in range(len(parole), 0, -1):
+                if d.textlength(" ".join(parole[:i]), font=fm) <= maxw:
+                    r1 = " ".join(parole[:i]); r2 = " ".join(parole[i:]); break
+            if r1 and d.textlength(r2, font=fm) <= maxw:
+                righe = [r1, r2]; break
+            fsz -= 2
+        fm = mono(fsz, True)
+        ty = ly + 30
+        for r in righe:
+            d.text((x, ty), r, font=fm, fill=NERO)
+            ty += int(fsz * 1.2)
+        sy = max(ty + 10, y + lato - 30)
+        spaziato(d, (x, sy), stato(u), mono(24, True), SEC, 4)
         y += lato + gap
 
     # piede: filetto rosso + riga info maiuscola spaziata
