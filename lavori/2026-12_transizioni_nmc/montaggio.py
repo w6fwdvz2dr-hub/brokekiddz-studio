@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Transizioni "nella mia città" fatte col girato vero (niente AI).
 
+ace:      colpo a destra sul raduno (striscione B* vero) -> Ace
+skunk:    dentro la mano di Skunk al raduno -> fuori dalla mano al parco
+
 clod:     spinta sul campanile -> dentro la bandiera vera broke kiddz (0:12.92) -> fuori su CLOD
 dearwave: colpo in su dal raduno fino al cielo -> colpo in giù sulla statua
 
@@ -24,7 +27,7 @@ def leggi(t0, n):
     return list(np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3))
 
 
-def vista(im, scala=1.0, ay=0.5, ax=0.5, vblur=0, zblur=0.0, cielo=0.0, colore=None):
+def vista(im, scala=1.0, ay=0.5, ax=0.5, vblur=0, zblur=0.0, cielo=0.0, colore=None, hblur=0, dx=0):
     """Zoom ancorato (ax, ay), mosso verticale (px), mosso di zoom, mescolanza col colore del cielo."""
     def zoom(s):
         cw, ch = int(W / s), int(H / s)
@@ -39,6 +42,10 @@ def vista(im, scala=1.0, ay=0.5, ax=0.5, vblur=0, zblur=0.0, cielo=0.0, colore=N
         out = acc / k
     else:
         out = zoom(scala).astype(np.float32)
+    if dx:
+        out = np.roll(out, int(dx), axis=1)
+    if hblur > 1:
+        out = cv2.blur(out, (int(hblur) | 1, 1))
     if vblur > 1:
         kv = int(vblur) | 1
         out = cv2.blur(out, (1, kv))
@@ -114,6 +121,63 @@ def dearwave():
         else:
             out.append(im)
     scrivi(out, os.path.join(OUT, "dearwave_statua_montaggio.mp4"))
+
+
+def ace():
+    """Colpo orizzontale verso destra dal raduno (passa sullo striscione B* vero) ad Ace."""
+    T0 = 154.4
+    base = leggi(T0, 100)
+    out = []
+    for i, im in enumerate(base):
+        t = T0 + i / FPS
+        if 155.12 <= t < 155.40:                      # la camera scappa a destra
+            p = ease_in((t - 155.12) / 0.28)
+            out.append(vista(im, 1 + 0.5 * p, ax=1.0, ay=0.35, hblur=700 * p, dx=-int(900 * p)))
+        elif 155.40 <= t < 155.72:                    # arriva da sinistra su Ace
+            p = ease_out((t - 155.40) / 0.32)
+            out.append(vista(im, 1.5 - 0.5 * p, ax=0.0 + 0.5 * p, hblur=700 * (1 - p),
+                             dx=int(900 * (1 - p))))
+        else:
+            out.append(im)
+    scrivi(out, os.path.join(OUT, "ace_colpo_striscione.mp4"))
+
+
+# scritta SKUNK impressa nell'export: zona da pulire nei fotogrammi che si muovono
+TIT = (180, 1500, 1760, 2010)   # x0, y0, x1, y1 su 3840x2160
+
+
+def senza_scritta(im):
+    """Riempie la zona della scritta con i colori intorno, molto morbidi (sparisce nel mosso)."""
+    x0, y0, x1, y1 = TIT
+    q = 8
+    small = cv2.resize(im, (W // q, H // q), interpolation=cv2.INTER_AREA).astype(np.float32)
+    ok = np.ones(small.shape[:2], np.float32)
+    ok[y0 // q - 2:y1 // q + 2, x0 // q - 2:x1 // q + 2] = 0
+    sig = 18
+    num = cv2.GaussianBlur(small * ok[..., None], (0, 0), sig)
+    den = cv2.GaussianBlur(ok, (0, 0), sig)[..., None]
+    fill = cv2.resize(num / np.maximum(den, 1e-3), (W, H), interpolation=cv2.INTER_CUBIC)
+    out = im.copy()
+    out[y0:y1, x0:x1] = np.clip(fill[y0:y1, x0:x1], 0, 255).astype(np.uint8)
+    return out
+
+
+def skunk():
+    """Dentro la mano di Skunk al raduno, fuori dalla sua mano al parco."""
+    T0 = 42.38
+    base = leggi(T0, 100)
+    out = []
+    for i, im in enumerate(base):
+        t = T0 + i / FPS
+        if 43.14 <= t < 43.38:                        # dentro la mano tesa
+            p = ease_in((t - 43.14) / 0.24)
+            out.append(vista(senza_scritta(im), 1 + 1.0 * p, ax=0.40, ay=0.42, zblur=1.3 * p))
+        elif 43.38 <= t < 43.70:                      # fuori dalla mano, al parco
+            p = ease_out((t - 43.38) / 0.32)
+            out.append(vista(senza_scritta(im), 2.0 - 1.0 * p, ax=0.42, ay=0.50, zblur=1.3 * (1 - p)))
+        else:
+            out.append(im)
+    scrivi(out, os.path.join(OUT, "skunk_mano.mp4"))
 
 
 if __name__ == "__main__":
