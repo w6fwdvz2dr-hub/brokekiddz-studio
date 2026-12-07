@@ -74,5 +74,124 @@
    10.6,
    "Bella, ciao!"
   ]
+ ],
+ "06_studio": [
+  [
+   0.0,
+   1.4,
+   "Ho come una lucina"
+  ],
+  [
+   1.4,
+   2.8,
+   "che mi illumina la via"
+  ]
+ ],
+ "07_clod_saltarelli": [
+  [
+   6.5,
+   8.3,
+   "Ti guardo dall'alto in basso"
+  ]
+ ],
+ "08_il_covo": [
+  [
+   14.1,
+   16.1,
+   "Non lo sai come siamo cresciuti"
+  ],
+  [
+   17.6,
+   19.7,
+   "In canotta come Fantozzi"
+  ]
+ ],
+ "09_quartiere_primo": [
+  [
+   0.5,
+   1.6,
+   "Che magno?"
+  ],
+  [
+   4.9,
+   5.8,
+   "Bella a tutti ragazzi"
+  ],
+  [
+   5.8,
+   7.9,
+   "benvenuti a questo nuovo vlog"
+  ],
+  [
+   10.4,
+   12.6,
+   "Cosa ne pensi? Voto?"
+  ],
+  [
+   14.3,
+   15.2,
+   "8"
+  ]
+ ],
+ "10_centro_commerciale": [
+  [
+   14.4,
+   15.3,
+   "Cosa fai?"
+  ],
+  [
+   28.3,
+   29.4,
+   "Tu che fai?"
+  ],
+  [
+   29.5,
+   30.6,
+   "È uno youtuber?"
+  ]
+ ],
+ "12_napoli_chiosco": [
+  [
+   3.8,
+   4.6,
+   "Six seven!"
+  ],
+  [
+   21.0,
+   23.0,
+   "È un'offerta, un'offerta!"
+  ],
+  [
+   25.5,
+   26.6,
+   "Non mi lasciare appeso!"
+  ],
+  [
+   28.8,
+   29.8,
+   "Non mi appendere!"
+  ],
+  [
+   32.9,
+   34.4,
+   "Devo dare la mangiata"
+  ],
+  [
+   34.4,
+   36.0,
+   "alla famiglia!"
+  ]
+ ],
+ "14_napoli_interviste": [
+  [
+   11.6,
+   12.4,
+   "Bimba che entra nel negozio"
+  ],
+  [
+   12.4,
+   13.6,
+   "delle sue passioni"
+  ]
  ]
 }

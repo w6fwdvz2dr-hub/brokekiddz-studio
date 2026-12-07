@@ -36,6 +36,9 @@ def durata(p):
 
 def main():
     dati = json.load(open(QUI / "sottotitoli.json"))
+    import sys
+    if len(sys.argv) > 1:
+        dati = {k: v for k, v in dati.items() if k[:2] in sys.argv[1:]}
     for nome, righe in dati.items():
         src = OUT / f"{nome}.mp4"
         fine_max = durata(src) - 3.0  # niente sottotitoli sulla chiusura
