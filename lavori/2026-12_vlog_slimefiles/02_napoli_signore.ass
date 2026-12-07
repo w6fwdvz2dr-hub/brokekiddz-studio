@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Anton,130,&H00E6EFF3,&H00E6EFF3,&H000E0E0E,&H960E0E0E,0,0,0,0,100,100,1,0,1,8,4,2,80,80,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.60,S,,0,0,0,,{\fad(60,60)}ALLORA VI AUGURO
+Dialogue: 0,0:00:01.60,0:00:03.20,S,,0,0,0,,{\fad(60,60)}UNA BUONISSIMA CARRIERA
+Dialogue: 0,0:00:03.20,0:00:04.30,S,,0,0,0,,{\fad(60,60)}RAGAZZI
+Dialogue: 0,0:00:04.30,0:00:05.40,S,,0,0,0,,{\fad(60,60)}DA LELLO DI NAPOLI
+Dialogue: 0,0:00:05.40,0:00:07.10,S,,0,0,0,,{\fad(60,60)}VI VOGLIO BENE
+Dialogue: 0,0:00:07.10,0:00:09.60,S,,0,0,0,,{\fad(60,60)}METTETELA TUTTA
+Dialogue: 0,0:00:11.80,0:00:13.00,S,,0,0,0,,{\fad(60,60)}GRAZIE

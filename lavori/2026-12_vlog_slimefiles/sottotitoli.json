@@ -1,0 +1,78 @@
+{
+ "01_napoli_trattoria": [
+  [
+   30.0,
+   31.4,
+   "Allora, allora!"
+  ],
+  [
+   33.4,
+   35.5,
+   "In questo momento"
+  ],
+  [
+   35.5,
+   36.6,
+   "signori, qua siamo"
+  ],
+  [
+   36.6,
+   37.9,
+   "al ristorante dei"
+  ],
+  [
+   37.9,
+   39.0,
+   "Quartieri Spagnoli"
+  ]
+ ],
+ "02_napoli_signore": [
+  [
+   0.0,
+   1.6,
+   "Allora vi auguro"
+  ],
+  [
+   1.6,
+   3.2,
+   "una buonissima carriera"
+  ],
+  [
+   3.2,
+   4.3,
+   "ragazzi"
+  ],
+  [
+   4.3,
+   5.4,
+   "da Lello di Napoli"
+  ],
+  [
+   5.4,
+   7.1,
+   "Vi voglio bene"
+  ],
+  [
+   7.1,
+   9.6,
+   "mettetela tutta"
+  ],
+  [
+   11.8,
+   13.0,
+   "Grazie"
+  ]
+ ],
+ "03_nuova_roma_live": [
+  [
+   3.8,
+   6.8,
+   "Bella!"
+  ],
+  [
+   9.9,
+   10.6,
+   "Bella, ciao!"
+  ]
+ ]
+}

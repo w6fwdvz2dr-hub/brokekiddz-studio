@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Anton,130,&H00E6EFF3,&H00E6EFF3,&H000E0E0E,&H960E0E0E,0,0,0,0,100,100,1,0,1,8,4,2,80,80,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:30.00,0:00:31.40,S,,0,0,0,,{\fad(60,60)}ALLORA, ALLORA!
+Dialogue: 0,0:00:33.40,0:00:35.50,S,,0,0,0,,{\fad(60,60)}IN QUESTO MOMENTO
+Dialogue: 0,0:00:35.50,0:00:36.60,S,,0,0,0,,{\fad(60,60)}SIGNORI, QUA SIAMO
+Dialogue: 0,0:00:36.60,0:00:37.00,S,,0,0,0,,{\fad(60,60)}AL RISTORANTE DEI
