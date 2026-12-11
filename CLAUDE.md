@@ -35,7 +35,7 @@ dearwave giallo · Cousins ("Cuggio") verde · Skunk viola (@piccolo_skunk) · C
 
 ## Stato (5 dicembre 2026)
 - **Raduno 001** fatto il 28.11 al parco Caligola, Aprilia. Vincitore del freestyle: Kid Leange. Responsabile: Matteo.
-- **Uscite:** «nella mia città» (Ace Savoia, dearwave, Skunk, CLOD — prod. djurann). «forse mi odierai» (dearwave), data in discussione (15 o 18 dicembre). Album di Skunk il 6 dicembre. Da fare: «leali», «ogni giorno», EP con Skunk e con Ace.
+- **Uscite:** «nella mia città» (Ace Savoia, dearwave, Skunk, CLOD — prod. djurann). «forse mi odierai» (dearwave) esce il 15 dicembre. Album di Skunk il 6 dicembre. Da fare: «leali», «ogni giorno», EP con Skunk e con Ace.
 - **Mappa dei progetti** (11 progetti separati, con passi e decisioni): https://claude.ai/artifact/D7iJnJc2m1bQq2ALjM4UuW
   1 muretto freestyle · 2 pagina editoriale · 3 sito · 4 associazione culturale (APS) · 5 abbigliamento · 6 negozi locali · 7 eventi live · 8 raduni gratuiti · 9 uscite · 10 video · 11 brand e strumenti.
 
