@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SLIME FILES 001, clip verticali stile A (decisione dearwave 11.12):
 niente titolo, la frase vera fa da aggancio; etichetta piccola fissa in alto;
-immagine 3:4 al centro su fondo sfocato; sottotitoli a pagine di poche parole,
+immagine 3:4 su fondo nero col B★ in alto (decisione dearwave); sottotitoli a pagine di poche parole,
 parola attiva in rosso; niente cartello finale (la clip va in loop).
 Testi e tempi in testi_v2.json (tempi in secondi dall'inizio del taglio).
 Uso: python3 serie_v2.py <vlog.mov> [numeri]
@@ -57,13 +57,16 @@ def scrivi_ass(pagine, path):
 
 
 def png_etichetta(path):
+    """Fascia nera in alto: B★ crema al centro e sotto l'etichetta piccola."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    f = ImageFont.truetype(os.path.join(FONT, "SpaceMono-Bold.ttf"), 40)
+    lg = Image.open(os.path.join(QUI, "..", "..", "brand", "loghi", "BK_B-stella_crema.png"))
+    lw = 260
+    lg = lg.resize((lw, round(lg.height * lw / lg.width)), Image.LANCZOS)
+    im.alpha_composite(lg, ((W - lw) // 2, 108))   # area di rispetto: meta altezza sopra l etichetta
+    f = ImageFont.truetype(os.path.join(FONT, "SpaceMono-Bold.ttf"), 30)
     t = "SLIME FILES 001 · SU YOUTUBE"
-    x, y = (W - d.textlength(t, font=f)) / 2, FY - 70
-    d.text((x + 2, y + 2), t, font=f, fill=(14, 14, 14, 200))
-    d.text((x, y), t, font=f, fill=CREMA)
+    d.text(((W - d.textlength(t, font=f)) / 2, FY - 62), t, font=f, fill=CREMA)
     im.save(path)
 
 
@@ -79,11 +82,8 @@ def rendi(src, n, c):
     parti, cat = [], ""
     for i, (a, b) in enumerate(c["seg"]):
         parti += ["-ss", f"{a}", "-t", f"{b - a}", "-i", src]
-        cat += (f"[{i}:v]split[b{i}][f{i}];"
-                f"[b{i}]crop={cw}:ih:{x}:0,scale={W // 4}:{H // 4},boxblur=12:2,scale={W}:{H},"
-                f"eq=brightness=-0.18:saturation=0.8,setsar=1[bg{i}];"
-                f"[f{i}]crop={FW}:ih:{fx}:0,scale={W}:{FH}:flags=lanczos,setsar=1[fg{i}];"
-                f"[bg{i}][fg{i}]overlay=0:{FY},fps=30[v{i}];"
+        cat += (f"[{i}:v]crop={FW}:ih:{fx}:0,scale={W}:{FH}:flags=lanczos,setsar=1,"
+                f"pad={W}:{H}:0:{FY}:color=0x0E0E0E,fps=30[v{i}];"
                 f"[{i}:a]afade=t=in:d=0.05,afade=t=out:st={b - a - 0.08}:d=0.08[a{i}];")
     k = len(c["seg"])
     cat += "".join(f"[v{i}][a{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=1[v][a];"
