@@ -3,3 +3,4 @@ models/
 input/
 output/
 *.log
+work/
