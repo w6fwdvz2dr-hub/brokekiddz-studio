@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 lavori/*/output/*_captioned.mp4
+*.ffskill-lock
