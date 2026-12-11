@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tagli promo del vlog SLIME FILES 001 (YouTube) per TikTok e Reel, 9:16 1080x1920.
+"""Tagli promo del vlog SLIME FILES 001 (YouTube) per TikTok e Reel, 9:16 1080x1920, con l'immagine in 3:4 al centro e fondo sfocato.
 
 Ogni taglio: segmenti dal vlog, ritaglio verticale, aggancio in alto nei primi secondi,
 chiusura "SLIME FILES 001 / CERCALO SU YOUTUBE" negli ultimi 3 s. Audio originale, -14 LUFS.
@@ -13,39 +13,40 @@ FONT = os.path.join(QUI, "..", "..", "brand", "font")
 OUT = os.path.join(QUI, "output")
 TMP = os.path.join(QUI, "tmp")
 W, H = 1080, 1920
+FW, FH, FY = 810, 1440, 300   # riquadro 3:4: largo 810 sul sorgente, 1080x1440 a y=300
 CREMA = (243, 239, 230, 255)
 ROSSO = (208, 47, 54, 255)
 
 # (inizio, fine) in secondi sul vlog; cx = centro del ritaglio verticale (0-1)
 TAGLI = {
     1: {"nome": "napoli_trattoria", "seg": [(39 * 60 + 24, 40 * 60 + 4)], "cx": 0.5,
-        "aggancio": ["A NAPOLI", "TI CANTANO", "A TAVOLA"]},
+        "aggancio": ["«ALLORA, ALLORA,", "ALLORA!»"]},
     2: {"nome": "napoli_signore", "seg": [(41 * 60 + 36, 42 * 60 + 9)], "cx": 0.5,
-        "aggancio": ["NAPOLI", "CI HA ACCOLTO", "COSÌ"]},
+        "aggancio": ["«METTETELA", "TUTTA»"]},
     3: {"nome": "nuova_roma_live", "seg": [(26 * 60 + 56, 27 * 60 + 8), (27 * 60 + 38, 27 * 60 + 58)], "cx": 0.5,
-        "aggancio": ["NUOVA ROMA", "LIVE"]},
+        "aggancio": ["DA APRILIA", "AL PALCO DI", "NUOVA ROMA"]},
     4: {"nome": "grigliata", "seg": [(935, 965)], "cx": 0.5,
-        "aggancio": ["NOTTE", "DI GRIGLIATA"]},
+        "aggancio": ["QUESTA È", "APRILIA D'ESTATE"]},
     5: {"nome": "intro_aprilia", "seg": [(3, 36)], "cx": 0.5,
-        "aggancio": ["IL VLOG", "DI APRILIA"]},
+        "aggancio": ["26 AGOSTO.", "SI PARTE."]},
     6: {"nome": "studio", "seg": [(117.5, 141)], "cx": 0.5,
-        "aggancio": ["COSÌ NASCE", "UN PEZZO"]},
+        "aggancio": ["«HO COME", "UNA LUCINA…»"]},
     7: {"nome": "clod_saltarelli", "seg": [(140.5, 144.5), (149, 178)], "cx": 0.5,
-        "aggancio": ["CLOD", "A SALTARELLI"]},
+        "aggancio": ["«TI GUARDO DALL'ALTO", "IN BASSO»"]},
     8: {"nome": "il_covo", "seg": [(1265, 1305)], "cx": 0.6,
-        "aggancio": ["IL COVO"]},
+        "aggancio": ["«NON LO SAI COME", "SIAMO CRESCIUTI»"]},
     9: {"nome": "quartiere_primo", "seg": [(220, 254)], "cx": 0.55,
-        "aggancio": ["QUARTIERE", "PRIMO"]},
+        "aggancio": ["«VOTO?»"]},
     10: {"nome": "centro_commerciale", "seg": [(342, 382)], "cx": 0.5,
-         "aggancio": ["AL CENTRO", "COMMERCIALE"]},
+         "aggancio": ["«È UNO", "YOUTUBER?»"]},
     11: {"nome": "treno_napoli", "seg": [(2007, 2022), (2037, 2054)], "cx": 0.5,
-         "aggancio": ["SI PARTE", "PER NAPOLI"]},
+         "aggancio": ["DA APRILIA", "A NAPOLI"]},
     12: {"nome": "napoli_chiosco", "seg": [(2836, 2876)], "cx": 0.5,
-         "aggancio": ["È UN'OFFERTA,", "UN'OFFERTA!"]},
+         "aggancio": ["«È UN'OFFERTA,", "UN'OFFERTA!»"]},
     13: {"nome": "napoli_notte", "seg": [(2681, 2710), (2722, 2734)], "cx": 0.45,
-         "aggancio": ["NAPOLI", "DI NOTTE"]},
+         "aggancio": ["NAPOLI DI NOTTE", "NON SCHERZA"]},
     14: {"nome": "napoli_interviste", "seg": [(2932, 2951)], "cx": 0.45,
-         "aggancio": ["INTERVISTE", "A NAPOLI"]},
+         "aggancio": ["INTERVISTATI", "A NAPOLI"]},
 }
 
 
@@ -74,13 +75,13 @@ def png_aggancio(righe, path):
     # sfumatura scura dall'alto: il testo si legge anche su fondi chiari (schermi, cieli)
     sf = Image.new("L", (1, H), 0)
     for yy in range(H):
-        sf.putpixel((0, yy), int(175 * max(0.0, 1 - yy / 1050) ** 1.2))
+        sf.putpixel((0, yy), int(190 * max(0.0, 1 - yy / 820) ** 1.2))
     nero = Image.new("RGBA", (W, H), (14, 14, 14, 255))
     nero.putalpha(sf.resize((W, H)))
     im.alpha_composite(nero)
     d = ImageDraw.Draw(im)
-    f = anton(170)
-    y = 300
+    f = anton(140)
+    y = 150
     for r in righe:
         while d.textlength(r, font=f) > W - 140:
             f = anton(f.size - 6)
@@ -125,10 +126,16 @@ def rendi(src, n):
     # ritaglio 9:16 dal 16:9 (608x1080) poi 1080x1920
     cw = 608
     x = f"(iw-{cw})*{t['cx']}"
+    fx = f"(iw-{FW})*{0.5 + (t['cx'] - 0.5) * 0.5}"
     parti, cat = [], ""
     for i, (a, b) in enumerate(t["seg"]):
         parti += ["-ss", f"{a}", "-t", f"{b - a}", "-i", src]
-        cat += f"[{i}:v]crop={cw}:ih:{x}:0,scale={W}:{H}:flags=lanczos,setsar=1,fps=30[v{i}];"
+        # 3:4 (810x1080 dal 16:9 -> 1080x1440) al centro, sopra e sotto lo stesso video sfocato e scurito
+        cat += (f"[{i}:v]split[b{i}][f{i}];"
+                f"[b{i}]crop={cw}:ih:{x}:0,scale={W // 4}:{H // 4},boxblur=12:2,scale={W}:{H},"
+                f"eq=brightness=-0.18:saturation=0.8,setsar=1[bg{i}];"
+                f"[f{i}]crop={FW}:ih:{fx}:0,scale={W}:{FH}:flags=lanczos,setsar=1[fg{i}];"
+                f"[bg{i}][fg{i}]overlay=0:{FY},fps=30[v{i}];")
         cat += f"[{i}:a]afade=t=in:d=0.08,afade=t=out:st={b - a - 0.08}:d=0.08[a{i}];"
     k = len(t["seg"])
     cat += "".join(f"[v{i}][a{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=1[v][a];"
