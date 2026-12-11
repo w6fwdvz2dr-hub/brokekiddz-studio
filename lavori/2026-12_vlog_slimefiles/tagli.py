@@ -13,16 +13,16 @@ FONT = os.path.join(QUI, "..", "..", "brand", "font")
 OUT = os.path.join(QUI, "output")
 TMP = os.path.join(QUI, "tmp")
 W, H = 1080, 1920
-FW, FH, FY = 810, 1440, 300   # riquadro 3:4: largo 810 sul sorgente, 1080x1440 a y=300
+FW, FH, FY = 810, 1440, 380   # riquadro 3:4: largo 810 sul sorgente, 1080x1440 a y=380
 CREMA = (243, 239, 230, 255)
 ROSSO = (208, 47, 54, 255)
 
 # (inizio, fine) in secondi sul vlog; cx = centro del ritaglio verticale (0-1)
 TAGLI = {
     1: {"nome": "napoli_trattoria", "seg": [(39 * 60 + 24, 40 * 60 + 4)], "cx": 0.5,
-        "aggancio": ["«ALLORA, ALLORA,", "ALLORA!»"]},
+        "aggancio": ["\"ALLORA, ALLORA,", "ALLORA!\""]},
     2: {"nome": "napoli_signore", "seg": [(41 * 60 + 36, 42 * 60 + 9)], "cx": 0.5,
-        "aggancio": ["«METTETELA", "TUTTA»"]},
+        "aggancio": ["\"METTETELA", "TUTTA\""]},
     3: {"nome": "nuova_roma_live", "seg": [(26 * 60 + 56, 27 * 60 + 8), (27 * 60 + 38, 27 * 60 + 58)], "cx": 0.5,
         "aggancio": ["DA APRILIA", "AL PALCO DI", "NUOVA ROMA"]},
     4: {"nome": "grigliata", "seg": [(935, 965)], "cx": 0.5,
@@ -30,19 +30,19 @@ TAGLI = {
     5: {"nome": "intro_aprilia", "seg": [(3, 36)], "cx": 0.5,
         "aggancio": ["26 AGOSTO.", "SI PARTE."]},
     6: {"nome": "studio", "seg": [(117.5, 141)], "cx": 0.5,
-        "aggancio": ["«HO COME", "UNA LUCINA…»"]},
+        "aggancio": ["\"HO COME", "UNA LUCINA…\""]},
     7: {"nome": "clod_saltarelli", "seg": [(140.5, 144.5), (149, 178)], "cx": 0.5,
-        "aggancio": ["«TI GUARDO DALL'ALTO", "IN BASSO»"]},
+        "aggancio": ["\"TI GUARDO DALL'ALTO", "IN BASSO\""]},
     8: {"nome": "il_covo", "seg": [(1265, 1305)], "cx": 0.6,
-        "aggancio": ["«NON LO SAI COME", "SIAMO CRESCIUTI»"]},
+        "aggancio": ["\"NON LO SAI COME", "SIAMO CRESCIUTI\""]},
     9: {"nome": "quartiere_primo", "seg": [(220, 254)], "cx": 0.55,
-        "aggancio": ["«VOTO?»"]},
+        "aggancio": ["\"VOTO?\""]},
     10: {"nome": "centro_commerciale", "seg": [(342, 382)], "cx": 0.5,
-         "aggancio": ["«È UNO", "YOUTUBER?»"]},
+         "aggancio": ["\"È UNO", "YOUTUBER?\""]},
     11: {"nome": "treno_napoli", "seg": [(2007, 2022), (2037, 2054)], "cx": 0.5,
          "aggancio": ["DA APRILIA", "A NAPOLI"]},
     12: {"nome": "napoli_chiosco", "seg": [(2836, 2876)], "cx": 0.5,
-         "aggancio": ["«È UN'OFFERTA,", "UN'OFFERTA!»"]},
+         "aggancio": ["\"È UN'OFFERTA,", "UN'OFFERTA!\""]},
     13: {"nome": "napoli_notte", "seg": [(2681, 2710), (2722, 2734)], "cx": 0.45,
          "aggancio": ["NAPOLI DI NOTTE", "NON SCHERZA"]},
     14: {"nome": "napoli_interviste", "seg": [(2932, 2951)], "cx": 0.45,
@@ -80,17 +80,18 @@ def png_aggancio(righe, path):
     nero.putalpha(sf.resize((W, H)))
     im.alpha_composite(nero)
     d = ImageDraw.Draw(im)
-    f = anton(140)
-    y = 150
-    for r in righe:
-        while d.textlength(r, font=f) > W - 140:
-            f = anton(f.size - 6)
+    # tutto nella fascia sfocata sopra il riquadro 3:4: non copre le scritte del vlog ne' le facce
+    f = anton(118)
+    while any(d.textlength(r, font=f) > W - 120 for r in righe) or len(righe) * f.size * 1.05 > FY - 60:
+        f = anton(f.size - 4)
+    passo = int(f.size * 1.05)
+    y = FY - 22 - passo * len(righe)
     for r in righe:
         x = (W - d.textlength(r, font=f)) / 2
         for dx, dy in ((5, 6), (3, 3)):
             d.text((x + dx, y + dy), r, font=f, fill=(14, 14, 14, 170))
         d.text((x, y), r, font=f, fill=CREMA)
-        y += int(f.size * 1.08)
+        y += passo
     im.save(path)
 
 
