@@ -1,5 +1,5 @@
 """Reel verticali 1080x1920 dal videoclip «nella mia città» (raduno 001).
-Uso: python3 reel.py /percorso/raduno.mov
+Uso: python3 reel.py /percorso/raduno.mov [01_skunk 02_dearwave ...]
 Una strofa per voce. Crop 9:16 statico per inquadratura, centrato sul volto più grande.
 Durante il nome in sovrimpressione: fotogramma 16:9 intero su nero (il nome non si taglia).
 """
@@ -17,12 +17,14 @@ CUTS = [float(x) for x in open(os.path.join(os.path.dirname(SRC), "cuts.txt")).r
 
 # nome: (inizio, fine, finestra nome 16:9, sostituzioni video {(da,a): sorgente_inizio})
 REELS = {
-    "01_skunk":    (41.34, 82.74, (41.34, 44.60), {}),
-    "02_dearwave": (82.74, 112.00, (82.74, 87.10), {}),
-    "03_clod":     (112.00, 154.92, (112.00, 115.50), {}),
+    "01_skunk":    (41.34, 82.74, (41.34, 44.80), {}),
+    "02_dearwave": (82.74, 112.00, (82.74, 87.54), {}),
+    "03_clod":     (112.00, 154.92, (112.00, 115.80), {}),
     # 178.94-180.80: inquadratura con sigaretta -> folla al tramonto, audio intatto
-    "04_ace":      (154.92, 186.12, (154.92, 159.00), {(178.94, 180.80): 146.00}),
+    "04_ace":      (154.92, 186.12, (154.92, 159.30), {(178.94, 180.80): 146.00}),
 }
+# centro del crop forzato (x su 3840) per inquadrature dove il rilevatore sbaglia: {inizio sorgente: x}
+FORCE_X = {169.72: 2050}
 
 face = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 cap = cv2.VideoCapture(SRC)
@@ -59,7 +61,7 @@ def pieces(a, b, win, subs):
     return out
 
 
-for name, (a, b, win, subs) in REELS.items():
+for name, (a, b, win, subs) in [(k, v) for k, v in REELS.items() if len(sys.argv) < 3 or k in sys.argv[2:]]:
     lst = []
     done = 0
     for i, (s, e, src, mode) in enumerate(pieces(a, b, win, subs)):
@@ -68,13 +70,13 @@ for name, (a, b, win, subs) in REELS.items():
         if mode == "box":
             vf = "scale=1080:-2,pad=1080:1920:0:(oh-ih)/2:color=0x0E0E0E"
         else:
-            cx = face_x(src, src + (e - s))
+            cx = FORCE_X.get(round(src, 2)) or face_x(src, src + (e - s))
             x0 = int(min(max(cx - CW / 2, 0), W4 - CW))
             vf = f"crop={CW}:{H4}:{x0}:0,scale=1080:1920"
         p = os.path.join(TMP, f"{name}_{i:02d}.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{src:.3f}", "-i", SRC, "-an",
                         "-vf", vf + f",fps={FPS},format=yuv420p", "-frames:v", str(n),
-                        "-c:v", "libx264", "-crf", "17", "-preset", "medium", p], check=True)
+                        "-c:v", "libx264", "-crf", "19", "-preset", "medium", p], check=True)
         lst.append(f"file '{p}'")
         print(name, i, f"{s:.2f}-{e:.2f}", mode, n)
     open(os.path.join(TMP, name + ".txt"), "w").write("\n".join(lst))
