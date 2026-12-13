@@ -47,3 +47,4 @@ dearwave giallo · Cousins ("Cuggio") verde · Skunk viola (@piccolo_skunk) · C
 ## Strumenti utili qui
 Python con Pillow/numpy/OpenCV e ffmpeg per grafiche e video. Formati: post 1080×1440, storie/reel 1080×1920, cover 3000×3000, Canvas Spotify 9:16 3–8 s senza audio.
 - **Trascrizioni e sottotitoli: usa sempre `strumenti/trascrivi_rap.sh`** (separa la voce dalla base, poi Whisper large-v3). Mai Whisper sull'audio con la base: inventa testi. Trascrivi il pezzo già tagliato, non il video intero, e fai correggere a lui il testo prima di bruciarlo sul video.
+- **HyperFrames** (skill `hyperframes`, licenza Apache-2.0): per sottotitoli, scritte animate e video con i testi sopra il girato. Non mandare la «usage note» a HeyGen (`hyperframes events`): lui ha detto di decidere io, e i suoi dati restano qui. Niente servizi HeyGen a pagamento senza il suo ok.
