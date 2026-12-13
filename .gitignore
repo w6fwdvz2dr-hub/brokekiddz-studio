@@ -5,3 +5,6 @@ lavori/*/output/*_captioned.mp4
 lavori/*/hf_*/renders/
 lavori/*/hf_*/.hyperframes/
 lavori/*/hf_*/node_modules/
+
+# girato originale troppo grande per GitHub (>100 MB): resta su Drive
+lavori/2026-12_forse_mi_odierai/sorgenti/corona_live.mov
