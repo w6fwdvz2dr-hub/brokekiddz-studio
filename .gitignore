@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 lavori/*/output/*_captioned.mp4
 *.ffskill-lock
+lavori/*/hf_*/renders/
+lavori/*/hf_*/.hyperframes/
+lavori/*/hf_*/node_modules/

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family:"Unbounded"; src:url("assets/fonts/Unbounded-VF.ttf"); font-weight:200 900; }
+@font-face { font-family:"Space Mono"; src:url("assets/fonts/SpaceMono-Bold.ttf"); font-weight:700; }
+:root { --nero:#0E0E0E; --crema:#F3EFE6; --giallo:#E9F51B; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:var(--nero); }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+#corona { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+#velo { position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,14,14,.55) 0%, rgba(14,14,14,0) 38%, rgba(14,14,14,0) 52%, rgba(14,14,14,.6) 100%); }
+.big { position:absolute; left:0; width:1080px; text-align:center; font-family:"Unbounded"; font-weight:900; color:var(--crema); line-height:.9; letter-spacing:-.04em; white-space:nowrap; text-shadow:0 6px 30px rgba(14,14,14,.7); }
+#t1 { top:300px; font-size:250px; }
+#t2 { top:520px; font-size:250px; }
+#t3 { top:740px; font-size:205px; color:var(--giallo); }
+#firma { position:absolute; top:1180px; left:0; width:1080px; text-align:center; font-family:"Space Mono"; font-weight:700; font-size:36px; letter-spacing:.3em; color:var(--crema); }
+.cap { position:absolute; left:0; width:1080px; top:380px; text-align:center; font-family:"Unbounded"; font-weight:800; font-size:86px; text-shadow:0 4px 24px rgba(14,14,14,.85); color:var(--crema); line-height:1.05; overflow:visible; }
+.cap .w { display:inline-block; margin:0 .14em; transform-origin:50% 70%; }
+#data { position:absolute; top:560px; left:0; width:1080px; text-align:center; font-family:"Unbounded"; font-weight:900; font-size:330px; letter-spacing:-.06em; color:var(--giallo); white-space:nowrap; text-shadow:0 6px 30px rgba(14,14,14,.7); }
+#fuori { position:absolute; top:960px; left:0; width:1080px; text-align:center; font-family:"Space Mono"; font-weight:700; font-size:30px; letter-spacing:.12em; color:var(--crema); }
+#logo { position:absolute; top:1110px; left:465px; width:150px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25.9" data-width="1080" data-height="1920">
+  <video id="corona" class="clip" src="assets/corona.mp4" muted data-start="0" data-duration="25.9" data-track-index="0"></video>
+  <div id="velo" class="clip" data-start="0" data-duration="25.9" data-track-index="1"></div>
+  <audio id="pezzo" class="clip" src="assets/trailer.m4a" data-start="0" data-duration="25.9" data-track-index="9"></audio>
+  <div id="t1" class="clip big" data-start="0" data-duration="12.9" data-track-index="2" data-layout-allow-overflow>FORSE</div>
+  <div id="t2" class="clip big" data-start="1.225" data-duration="11.675" data-track-index="4" data-layout-allow-overflow>MI</div>
+  <div id="t3" class="clip big" data-start="2.345" data-duration="10.555" data-track-index="5" data-layout-allow-overflow>ODIERAI</div>
+  <div id="firma" class="clip" data-start="3.545" data-duration="9.355" data-track-index="6">DEARWAVE</div>
+    <div id="g1" class="clip cap" data-start="13.1" data-duration="1.1" data-track-index="3"><span id="g1w0" class="w">lo</span> <span id="g1w1" class="w">so</span></div>
+  <div id="g2" class="clip cap" data-start="14.2" data-duration="0.88" data-track-index="3"><span id="g2w0" class="w">non</span> <span id="g2w1" class="w">è</span> <span id="g2w2" class="w">scontato</span></div>
+  <div id="g3" class="clip cap" data-start="15.08" data-duration="1.4" data-track-index="3"><span id="g3w0" class="w">dire</span> <span id="g3w1" class="w">come</span> <span id="g3w2" class="w">stai,</span></div>
+  <div id="g4" class="clip cap" data-start="16.48" data-duration="1.44" data-track-index="3"><span id="g4w0" class="w">quindi</span> <span id="g4w1" class="w">come</span> <span id="g4w2" class="w">stai,</span></div>
+  <div id="g5" class="clip cap" data-start="17.92" data-duration="1.08" data-track-index="3"><span id="g5w0" class="w">come</span> <span id="g5w1" class="w">stai</span></div>
+  <div id="data" class="clip" data-start="19.065" data-duration="6.835" data-track-index="2" data-layout-allow-overflow>15.12</div>
+  <div id="fuori" class="clip" data-start="19.605" data-duration="6.295" data-track-index="4">DEARWAVE · FORSE MI ODIERAI</div>
+  <img id="logo" class="clip" src="assets/bstella.png" data-start="20.345" data-duration="5.555" data-track-index="5" />
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#t1",{scale:1.25,opacity:0},{scale:1,opacity:1,duration:0.2,ease:"power4.out"},0.1);
+tl.fromTo("#t2",{scale:1.4,opacity:0},{scale:1,opacity:1,duration:0.18,ease:"power4.out"},1.225);
+tl.fromTo("#t3",{scale:1.4,opacity:0},{scale:1,opacity:1,duration:0.18,ease:"power4.out"},2.345);
+tl.fromTo("#firma",{opacity:0,y:20},{opacity:1,y:0,duration:0.4,ease:"power3.out"},3.545);
+[7.615,10.095,12.485].forEach(b=>{ tl.fromTo("#t3",{scale:1.06},{scale:1,duration:0.25,ease:"power2.out"},b); });
+tl.to(["#t1","#t2","#t3","#firma"],{opacity:0,y:-40,duration:0.25,ease:"power2.in",stagger:0.04},12.6);
+tl.fromTo("#g1",{opacity:0,y:30},{opacity:1,y:0,duration:0.14,ease:"power3.out"},13.1);
+tl.to("#g1w0",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},13.1);
+tl.to("#g1w0",{color:"#F3EFE6",scale:1,duration:0.12},13.88);
+tl.to("#g1w1",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},13.88);
+tl.to("#g1w1",{color:"#F3EFE6",scale:1,duration:0.12},14.2);
+tl.to("#g1",{opacity:0,duration:0.1,ease:"power2.in"},14.1);
+tl.fromTo("#g2",{opacity:0,y:30},{opacity:1,y:0,duration:0.14,ease:"power3.out"},14.2);
+tl.to("#g2w0",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},14.2);
+tl.to("#g2w0",{color:"#F3EFE6",scale:1,duration:0.12},14.38);
+tl.to("#g2w1",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},14.38);
+tl.to("#g2w1",{color:"#F3EFE6",scale:1,duration:0.12},14.52);
+tl.to("#g2w2",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},14.52);
+tl.to("#g2w2",{color:"#F3EFE6",scale:1,duration:0.12},15.08);
+tl.to("#g2",{opacity:0,duration:0.1,ease:"power2.in"},14.98);
+tl.fromTo("#g3",{opacity:0,y:30},{opacity:1,y:0,duration:0.14,ease:"power3.out"},15.08);
+tl.to("#g3w0",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},15.08);
+tl.to("#g3w0",{color:"#F3EFE6",scale:1,duration:0.12},15.38);
+tl.to("#g3w1",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},15.38);
+tl.to("#g3w1",{color:"#F3EFE6",scale:1,duration:0.12},15.7);
+tl.to("#g3w2",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},15.7);
+tl.to("#g3w2",{color:"#F3EFE6",scale:1,duration:0.12},16.48);
+tl.to("#g3",{opacity:0,duration:0.1,ease:"power2.in"},16.38);
+tl.fromTo("#g4",{opacity:0,y:30},{opacity:1,y:0,duration:0.14,ease:"power3.out"},16.48);
+tl.to("#g4w0",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},16.48);
+tl.to("#g4w0",{color:"#F3EFE6",scale:1,duration:0.12},16.86);
+tl.to("#g4w1",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},16.86);
+tl.to("#g4w1",{color:"#F3EFE6",scale:1,duration:0.12},17.24);
+tl.to("#g4w2",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},17.24);
+tl.to("#g4w2",{color:"#F3EFE6",scale:1,duration:0.12},17.92);
+tl.to("#g4",{opacity:0,duration:0.1,ease:"power2.in"},17.82);
+tl.fromTo("#g5",{opacity:0,y:30},{opacity:1,y:0,duration:0.14,ease:"power3.out"},17.92);
+tl.to("#g5w0",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},17.92);
+tl.to("#g5w0",{color:"#F3EFE6",scale:1,duration:0.12},18.44);
+tl.to("#g5w1",{color:"#E9F51B",scale:1.08,duration:0.08,ease:"power2.out"},18.44);
+tl.to("#g5w1",{color:"#F3EFE6",scale:1,duration:0.12},19.0);
+tl.to("#g5",{opacity:0,duration:0.1,ease:"power2.in"},18.9);
+tl.fromTo("#data",{scale:1.5,opacity:0},{scale:1,opacity:1,duration:0.2,ease:"power4.out"},19.065);
+tl.fromTo("#fuori",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},19.605);
+tl.fromTo("#logo",{opacity:0},{opacity:1,duration:0.4},20.345);
+[22.145,24.485].forEach(b=>{ tl.fromTo("#data",{scale:1.05},{scale:1,duration:0.25,ease:"power2.out"},b); });
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
