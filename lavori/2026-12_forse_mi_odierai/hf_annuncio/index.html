@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family:"Unbounded"; src:url("assets/fonts/Unbounded-VF.ttf"); font-weight:200 900; }
+@font-face { font-family:"Space Mono"; src:url("assets/fonts/SpaceMono-Bold.ttf"); font-weight:700; }
+:root { --nero:#0E0E0E; --crema:#F3EFE6; --giallo:#E9F51B; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:var(--nero); }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--nero); }
+#girato { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+#velo { position:absolute; inset:0; background:var(--nero); opacity:0; }
+.riga { position:absolute; left:0; width:1080px; text-align:center; white-space:nowrap; }
+.big { font-family:"Unbounded"; font-weight:900; line-height:.9; letter-spacing:-.04em; }
+#t1 { top:320px; font-size:172px; color:var(--crema); }
+#t2 { top:500px; font-size:200px; color:var(--giallo); }
+.mono { font-family:"Space Mono"; font-weight:700; color:var(--crema); }
+#firma { top:740px; font-size:44px; letter-spacing:.3em; }
+#prod { top:810px; font-size:28px; letter-spacing:.2em; opacity:.8; }
+#data { top:910px; font-family:"Unbounded"; font-weight:800; font-size:92px; color:var(--crema); letter-spacing:-.02em; }
+#dove { top:1040px; font-size:28px; letter-spacing:.12em; }
+#logo { position:absolute; top:1100px; left:445px; width:190px; }
+#bk { top:1212px; font-size:26px; letter-spacing:.3em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+  <video id="girato" class="clip" src="assets/video.mp4" muted data-start="0" data-duration="20.7" data-track-index="0"></video>
+  <audio id="suono" class="clip" src="assets/audio.m4a" data-start="0" data-duration="20.7" data-track-index="9"></audio>
+  <div id="velo" class="clip" data-start="15.8" data-duration="6.2" data-track-index="1"></div>
+  <div id="t1" class="clip riga big" data-start="16" data-duration="6" data-track-index="2" data-layout-allow-overflow>FORSE MI</div>
+  <div id="t2" class="clip riga big" data-start="16.25" data-duration="5.75" data-track-index="3" data-layout-allow-overflow>ODIERAI</div>
+  <div id="firma" class="clip riga mono" data-start="16.8" data-duration="5.2" data-track-index="4">DEARWAVE</div>
+  <div id="prod" class="clip riga mono" data-start="17.0" data-duration="5" data-track-index="5">PROD. DJURANN</div>
+  <div id="data" class="clip riga" data-start="17.6" data-duration="4.4" data-track-index="6">FUORI IL 15.12</div>
+  <div id="dove" class="clip riga mono" data-start="18.0" data-duration="4" data-track-index="7">SU SPOTIFY E TUTTE LE PIATTAFORME</div>
+  <div id="bk" class="clip riga mono" data-start="18.7" data-duration="3.3" data-track-index="10">BROKE KIDDZ</div>
+  <img id="logo" class="clip" src="assets/bstella.png" data-start="18.5" data-duration="3.5" data-track-index="8" />
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#velo",{opacity:0},{opacity:0.62,duration:0.5,ease:"power2.out"},15.8);
+tl.to("#velo",{opacity:1,duration:0.6,ease:"power1.in"},20.1);
+tl.fromTo("#t1",{scale:1.35,opacity:0},{scale:1,opacity:1,duration:0.22,ease:"power4.out"},16);
+tl.fromTo("#t2",{scale:1.45,opacity:0},{scale:1,opacity:1,duration:0.22,ease:"power4.out"},16.25);
+tl.fromTo("#firma",{opacity:0,y:24},{opacity:1,y:0,duration:0.4,ease:"power3.out"},16.8);
+tl.fromTo("#prod",{opacity:0,y:20},{opacity:0.8,y:0,duration:0.4,ease:"power3.out"},17.0);
+tl.fromTo("#data",{opacity:0,scale:1.2},{opacity:1,scale:1,duration:0.25,ease:"power4.out"},17.6);
+tl.fromTo("#dove",{opacity:0,y:20},{opacity:1,y:0,duration:0.4,ease:"power3.out"},18.0);
+tl.fromTo("#logo",{opacity:0,scale:0.85},{opacity:1,scale:1,duration:0.4,ease:"back.out(1.6)"},18.5);
+tl.fromTo("#bk",{opacity:0},{opacity:1,duration:0.4,ease:"power2.out"},18.7);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
