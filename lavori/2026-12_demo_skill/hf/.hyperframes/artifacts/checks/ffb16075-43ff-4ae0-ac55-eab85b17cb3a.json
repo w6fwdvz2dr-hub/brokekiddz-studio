@@ -1,0 +1,665 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#c0w1\" for color, scale between 5.60s and 5.64s.",
+        "selector": "#c0w1",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/brokekiddz-studio/lavori/2026-12_demo_skill/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#c4w2\" runs from 10.54s to 10.66s, past its enclosing clip's window (9.66s to 10.54s), so it is still animating when the beat ends.",
+        "selector": "#c4w2",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/brokekiddz-studio/lavori/2026-12_demo_skill/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Finish the tween at or before 10.54s, or extend the enclosing clip's data-duration to cover 10.66s."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 28 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/brokekiddz-studio/lavori/2026-12_demo_skill/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "media_proxy_fallback",
+        "severity": "info",
+        "message": "[hyperframes] runtime_media_proxy_fallback: \"http://127.0.0.1:35237/assets/covo_grade.mp4\" uses a codec (h264) this browser can't decode; auto-swapped to an authoring proxy for this preview only. Render output is unaffected.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "33",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "hyperframe.runtime.js",
+        "line": 44
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sw1\" is 0.35s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.35s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "33",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sw2\" is 0.35s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.35s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "33",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sw3\" is 0.35s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.35s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "33",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sw4\" is 0.35s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.35s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "33",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#h1",
+        "dataAttributes": {
+          "data-start": "0",
+          "data-duration": "3.9",
+          "data-track-index": "4",
+          "data-layout-allow-overflow": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 127.19,
+          "y": 308,
+          "width": 825.61,
+          "height": 186
+        },
+        "time": 1.833,
+        "rect": {
+          "left": 127.19,
+          "top": 308,
+          "right": 952.8,
+          "bottom": 494,
+          "width": 825.61,
+          "height": 186
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "COSA SA",
+        "message": "<div> \"COSA SA\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.833,
+        "lastSeen": 1.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.833
+        ]
+      },
+      {
+        "selector": "#h2",
+        "dataAttributes": {
+          "data-start": "0.6",
+          "data-duration": "3.3",
+          "data-track-index": "5",
+          "data-layout-allow-overflow": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 36.66,
+          "y": 473,
+          "width": 1006.67,
+          "height": 146
+        },
+        "time": 1.833,
+        "rect": {
+          "left": 36.66,
+          "top": 473,
+          "right": 1043.33,
+          "bottom": 619,
+          "width": 1006.67,
+          "height": 146
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FARE CLAUDE",
+        "message": "<div> \"FARE CLAUDE\" is outside the safe area: TikTok (left and right edges), Instagram Reels (left and right edges), YouTube Shorts (left and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.833,
+        "lastSeen": 1.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.833
+        ]
+      },
+      {
+        "selector": "#h3",
+        "dataAttributes": {
+          "data-start": "1.3",
+          "data-duration": "2.6",
+          "data-track-index": "6",
+          "data-layout-allow-overflow": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 56.7,
+          "y": 615,
+          "width": 966.58,
+          "height": 128
+        },
+        "time": 1.833,
+        "rect": {
+          "left": 56.7,
+          "top": 615,
+          "right": 1023.28,
+          "bottom": 743,
+          "width": 966.58,
+          "height": 128
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "COI TUOI VIDEO",
+        "message": "<div> \"COI TUOI VIDEO\" is outside the safe area: TikTok (left and right edges), Instagram Reels (left and right edges), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.833,
+        "lastSeen": 1.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.833
+        ]
+      },
+      {
+        "selector": "#t1",
+        "dataAttributes": {
+          "data-start": "4.5",
+          "data-duration": "8.6",
+          "data-track-index": "5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 1147,
+          "width": 734.41,
+          "height": 85.5
+        },
+        "time": 5.5,
+        "rect": {
+          "left": 120,
+          "top": 1147,
+          "right": 854.41,
+          "bottom": 1232.5,
+          "width": 734.41,
+          "height": 85.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "voce separata dalla base, poi parola per parola ",
+        "message": "<div> \"voce separata dalla base, poi parola per parola \" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.5,
+        "lastSeen": 12.833,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          5.5,
+          9.167,
+          12.833
+        ]
+      },
+      {
+        "selector": "#c0",
+        "dataAttributes": {
+          "data-start": "4.92",
+          "data-duration": "1.04",
+          "data-track-index": "6"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 56.29,
+          "y": 891.95,
+          "width": 947.02,
+          "height": 126.5
+        },
+        "time": 5.5,
+        "rect": {
+          "left": 56.29,
+          "top": 891.95,
+          "right": 1003.31,
+          "bottom": 1018.45,
+          "width": 947.02,
+          "height": 126.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PENSO A VOLTE",
+        "message": "<div> \"PENSO A VOLTE\" is outside the safe area: TikTok (left and right edges), Instagram Reels (left edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.5,
+        "lastSeen": 5.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.5
+        ]
+      },
+      {
+        "selector": "#c3",
+        "dataAttributes": {
+          "data-start": "8.38",
+          "data-duration": "1.28",
+          "data-track-index": "6"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 230.3,
+          "y": 891.95,
+          "width": 645.48,
+          "height": 126.5
+        },
+        "time": 9.167,
+        "rect": {
+          "left": 230.3,
+          "top": 891.95,
+          "right": 875.78,
+          "bottom": 1018.45,
+          "width": 645.48,
+          "height": 126.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "È PROPRIO",
+        "message": "<div> \"È PROPRIO\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.167,
+        "lastSeen": 9.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.167
+        ]
+      },
+      {
+        "selector": "#s1",
+        "dataAttributes": {
+          "data-start": "13.6",
+          "data-duration": "5.9",
+          "data-track-index": "5",
+          "data-layout-allow-overflow": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 122.66,
+          "y": 420,
+          "width": 834.67,
+          "height": 236
+        },
+        "time": 16.5,
+        "rect": {
+          "left": 122.66,
+          "top": 420,
+          "right": 957.33,
+          "bottom": 656,
+          "width": 834.67,
+          "height": 236
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "NUOVA",
+        "message": "<div> \"NUOVA\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.5,
+        "lastSeen": 16.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.5
+        ]
+      },
+      {
+        "selector": "#s2",
+        "dataAttributes": {
+          "data-start": "14.2",
+          "data-duration": "5.3",
+          "data-track-index": "6",
+          "data-layout-allow-overflow": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 168.16,
+          "y": 600,
+          "width": 743.67,
+          "height": 236
+        },
+        "time": 16.5,
+        "rect": {
+          "left": 168.16,
+          "top": 600,
+          "right": 911.83,
+          "bottom": 836,
+          "width": 743.67,
+          "height": 236
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ROMA",
+        "message": "<div> \"ROMA\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.5,
+        "lastSeen": 16.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.5
+        ]
+      },
+      {
+        "selector": "#dopo",
+        "dataAttributes": {
+          "data-start": "21.0",
+          "data-duration": "5.1",
+          "data-track-index": "6"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 710.95,
+          "y": 420,
+          "width": 239.05,
+          "height": 80
+        },
+        "time": 23.833,
+        "rect": {
+          "left": 710.95,
+          "top": 420,
+          "right": 950,
+          "bottom": 500,
+          "width": 239.05,
+          "height": 80
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "DOPO",
+        "message": "<div> \"DOPO\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.833,
+        "lastSeen": 23.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.833
+        ]
+      },
+      {
+        "selector": "#t3",
+        "dataAttributes": {
+          "data-start": "20.4",
+          "data-duration": "5.7",
+          "data-track-index": "7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 1147,
+          "width": 734.41,
+          "height": 45
+        },
+        "time": 23.833,
+        "rect": {
+          "left": 120,
+          "top": 1147,
+          "right": 854.41,
+          "bottom": 1192,
+          "width": 734.41,
+          "height": 45
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "contrasto, toni caldi e grana sul girato",
+        "message": "<div> \"contrasto, toni caldi e grana sul girato\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.833,
+        "lastSeen": 23.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.833
+        ]
+      },
+      {
+        "selector": "#k4",
+        "dataAttributes": {
+          "data-start": "28.7",
+          "data-duration": "4.3",
+          "data-track-index": "8"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 995,
+          "width": 660.97,
+          "height": 59
+        },
+        "time": 31.167,
+        "rect": {
+          "left": 120,
+          "top": 995,
+          "right": 780.97,
+          "bottom": 1054,
+          "width": 660.97,
+          "height": 59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "dagli il look broke kiddz « »",
+        "message": "<div> \"dagli il look broke kiddz « »\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 31.167,
+        "lastSeen": 32.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          31.167,
+          32.967
+        ]
+      }
+    ],
+    "duration": 33,
+    "samples": [
+      1.833,
+      5.5,
+      9.167,
+      12.833,
+      16.5,
+      20.167,
+      23.833,
+      27.5,
+      31.167,
+      32.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 11,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.833,
+      9.167,
+      16.5,
+      23.833,
+      31.167
+    ],
+    "checked": 28,
+    "passed": 28
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 264
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
