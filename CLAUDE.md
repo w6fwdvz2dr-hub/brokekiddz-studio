@@ -8,6 +8,7 @@ Daniele Venturini, in arte **dearwave**. Fondatore di broke kiddz, un movimento 
 ## Come lavorare con lui
 - Metodo e disciplina: portalo all'obiettivo, non girare intorno, digli dove sbaglia.
 - **Non dare per scontato lo stato delle cose**: prima di pianificare chiedi cosa è cambiato.
+- **Aggiornalo di tua iniziativa** quando scopri cose utili per lui: modelli/tool nuovi (es. su Higgsfield), crediti finiti o bassi, problemi negli account. Non aspettare che chieda.
 - **Cambia solo quello che chiede.** Non rovinare parti già approvate. Non fare versioni nuove dei suoi file se non le chiede (la Bibbia PDF non si tocca senza richiesta).
 - **Messaggi per il gruppo:** metti solo quello che ha detto lui, niente date, nomi o compiti inventati.
 - **Mai segnaposti** («[DATA]», «nome da inserire»…) in grafiche o post.
