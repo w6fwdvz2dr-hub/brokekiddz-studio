@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0E0E0E}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// B★ cromato — logo frontale, mai ruotato nel piano: si muovono solo luci/riflessi e una leggera oscillazione prospettica.
+import * as THREE from 'three';
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
+const SWAY = +(P.get('sway') ?? 0.22);   // radianti, oscillazione attorno all'asse verticale
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0E0E0E');
+const camera = new THREE.PerspectiveCamera(24, W / H, 0.1, 100);
+
+// ambiente: base sfumata (il cromo non diventa mai nero) + fasci crema che scorrono davanti al logo
+const envScene = new THREE.Scene();
+const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 64, 32), new THREE.ShaderMaterial({ side: THREE.BackSide,
+  vertexShader: 'varying vec3 v; void main(){ v = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader: 'varying vec3 v; void main(){ float h = v.y; float c = 0.015 + 0.10*exp(-pow(h*3.5,2.)) + 0.05*smoothstep(0.,1.,v.z); gl_FragColor = vec4(vec3(0.953,0.937,0.902)*c,1.); }' }));
+envScene.add(sky);
+const lightMat = (k) => new THREE.MeshBasicMaterial({ color: new THREE.Color('#F3EFE6').multiplyScalar(k), side: THREE.DoubleSide });
+const R = 8;
+const strips = [[0.0, 0.32, 7], [0.5, 0.12, 5]].map(([ph, w, k]) => {   // fasci verticali dietro la camera (+z)
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w * R * 0.3, 40), lightMat(k)); envScene.add(m); return { m, ph };
+});
+const diag = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 40), lightMat(3)); envScene.add(diag);
+const rim = new THREE.Group(); envScene.add(rim);              // luci laterali per i bordi smussati
+[[1.6, 4], [-1.6, 3], [Math.PI, 2]].forEach(([a, k]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 12), lightMat(k)); m.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); m.lookAt(0, 0, 0); rim.add(m); });
+const placeStrip = (m, u) => {                                   // u in [0,1): da sinistra a destra davanti al logo
+  const ang = THREE.MathUtils.lerp(-0.9, 0.9, u);
+  m.position.set(Math.sin(ang) * R, 0, Math.cos(ang) * R); m.lookAt(0, 0, 0);
+};
+const pmrem = new THREE.PMREMGenerator(renderer);
+let envRT = null;
+
+const data = await (await fetch('./shapes.json')).json();
+const toV = (p) => p.map(([x, y]) => new THREE.Vector2(x, y));
+const shapes = data.shapes.map(s => { const sh = new THREE.Shape(toV(s.outer)); s.holes.forEach(h => sh.holes.push(new THREE.Path(toV(h)))); return sh; });
+const geo = new THREE.ExtrudeGeometry(shapes, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.03, bevelSegments: 8, curveSegments: 1 });
+geo.center();
+const mat = new THREE.MeshPhysicalMaterial({ color: '#B8B8B2', metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.25 });
+const logo = new THREE.Mesh(geo, mat); scene.add(logo);
+
+// inquadratura: logo largo ~86% del fotogramma
+const logoW = data.aspect * 2 + 0.1, fit = 0.86;
+const vFov = THREE.MathUtils.degToRad(camera.fov), hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+camera.position.set(0, 0, (logoW / fit) / 2 / Math.tan(hFov / 2) + 0.15); camera.lookAt(0, 0, 0);
+
+window.renderFrame = (t) => {            // t in [0,1): loop perfetto
+  const a = t * Math.PI * 2;
+  strips.forEach(({ m, ph }) => placeStrip(m, (t + ph) % 1));
+  placeStrip(diag, (t * 2 + 0.25) % 1); diag.rotateZ(0.5);
+  rim.rotation.y = 0.4 * Math.sin(a);
+  if (envRT) envRT.dispose();
+  envRT = pmrem.fromScene(envScene, 0.02); scene.environment = envRT.texture;
+  logo.rotation.y = SWAY * Math.sin(a);  // solo prospettiva, mai rotazione nel piano (asse z = 0)
+  logo.rotation.x = 0.05 * Math.sin(a * 2);
+  logo.position.y = 0.03 * Math.sin(a);
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>
