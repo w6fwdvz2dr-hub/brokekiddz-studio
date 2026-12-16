@@ -15,14 +15,14 @@ SEZ = [("intro", 0, 24, 4), ("strofa1", 24, 68, 2), ("pausa1", 68, 72, 99), ("ri
 END = 184.5   # da qui chiusura su nero
 # secondi del vlog, scelti a mano dai fogli di anteprima (niente sigarette, niente scritte del vlog)
 POOL = {
- "intro":   [1364, 1524, 572, 2620, 2676, 140],
+ "intro":   [2700, 1524, 572, 2620, 2676, 1236],
  "strofa1": [44, 52, 68, 92, 108, 124, 132, 148, 156, 180, 188, 316, 324, 396, 420, 428, 436, 444, 452, 460,
              468, 476, 484, 516, 524, 532, 556, 564, 628, 660, 676, 684, 708, 716, 764, 780, 796, 804, 828, 868],
  "pausa1":  [2708],
  "rit1":    [1604, 1620, 1772, 1660, 1580, 1764, 1612, 1668, 1588, 1732, 1628, 1740, 1596, 1676, 1636, 1748,
              1644, 1780, 1652, 1788, 1708, 1796, 1724, 1804, 1252, 1260, 1244, 2684, 1836, 1860, 2708, 1900],
  "pausa2":  [3012],
- "strofa2": [2012, 2020, 2044, 2052, 2060, 2092, 2100, 2124, 2132, 2140, 2156, 2164, 2204, 2220, 2228, 2236,
+ "strofa2": [2012, 2020, 2044, 2052, 2060, 2092, 2100, 2124, 2132, 2140, 2156, 2164, 2204, 2220, 2996, 2236,
              2244, 2548, 2556, 2564, 2644, 2652, 2660, 2668, 2692, 2700, 2716, 2724, 2732, 2740, 2748, 2764,
              2772, 2820, 2828, 2844, 2860, 2892, 2948, 2956, 2964, 2972, 2996, 3044, 3052, 3060, 1140, 1148],
  "pausa3":  [836],
@@ -59,6 +59,7 @@ for i, (t0, nome) in enumerate(cuts):
 def rendi(j):
     i, src, n, vf, nome, t0 = j
     o = f"{OUT}/seg/{i:03d}.mp4"
+    if os.path.exists(o): return o
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(src), "-i", VLOG, "-frames:v", str(n), "-an",
                     "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-pix_fmt", "yuv420p", o], check=True)
     return o
@@ -107,6 +108,6 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i
                 "-loop", "1", "-t", str(DUR), "-i", f"{OUT}/titolo.png",
                 "-loop", "1", "-t", str(DUR), "-i", f"{OUT}/chiusura.png",
                 "-i", AUDIO, "-filter_complex", fc, "-map", "[out]", "-map", "3:a",
-                "-t", str(DUR), "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-r", str(FPS),
+                "-t", str(DUR), "-c:v", "libx264", "-preset", "fast", "-crf", "21", "-r", str(FPS),
                 "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", f"{OUT}/forse_mi_odierai_visual.mp4"], check=True)
 print("ok", len(jobs), "tagli")

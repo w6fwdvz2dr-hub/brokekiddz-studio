@@ -26,7 +26,7 @@ Daniele Venturini, in arte **dearwave**. Fondatore di broke kiddz, un movimento 
 - **Logo unico: il B★.** Colori ammessi: nero, crema, rosso, cromo. Mai deformato, ruotato, in un colore artista, su volti o testi. Area di rispetto metà altezza; min 48 px.
 - Palette: nero #0E0E0E, crema #F3EFE6 (mai bianco puro), rosso #D02F36, cromo #B8B8B2, oro #AE7F3F. Colori voci (duotone): verde #49C33C, viola #C96CE8, teal #24A0B9, blu #5859DC, giallo #E9F51B, arancio #F17522. Un colore artista per pezzo.
 - Font: Unbounded (titoli), Space Mono (testi), Cinzel (firma), Anton (line-up), Permanent Marker (mano). Scaricali da Google Fonts in `brand/font/`.
-- **Cresciuti in fretta:** niente sigarette nelle grafiche e nei contenuti ufficiali; al loro posto il lecca-lecca L04 storto. Niente sigarette associate al B★.
+- **Cresciuti in fretta:** il simbolo è il lecca-lecca L04 storto (la posa dei grandi, in mano una cosa da bambino). Le sigarette **non sono vietate**: lui è un rapper, nei video e nei contenuti degli artisti non vanno controllate né tagliate (tolto dalla Bibbia il 16.12.2026 su sua richiesta).
 - Firma **0,00 € · VALORE INESTIMABILE** solo quando è vero.
 - Grana su tutto il fotografico.
 
