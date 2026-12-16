@@ -94,7 +94,8 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i
 
 # pezzi per Reel/TikTok: (nome, inizio, fine) presi su inizio riga, tagliati sul beat
 PEZZI = [("1_vivo_per_la_musica", 22.8, 38.6), ("2_clod_e_reddo", 40.9, 60.84),
-         ("3_ritornello", 70.9, 96.06), ("4_aprilia_giovane_principe", 121.4, 144.03)]
+         ("3_ritornello", 70.9, 96.06), ("4_aprilia_giovane_principe", 121.4, 144.03),
+         ("5_le_notti_da_solo", 95.02, 117.22)]
 for nome, a, b in PEZZI:
     a, b = snap(a) - 0.15, snap(b) - 0.05
     du = b - a
