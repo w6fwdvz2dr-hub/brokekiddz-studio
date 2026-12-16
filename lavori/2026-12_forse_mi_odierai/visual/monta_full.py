@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Visual di «forse mi odierai», pezzo intero: clip del vlog tagliate sul beat.
+Parole giganti del testo a tempo (parole_giganti.py).
 Effetti: speed ramp prima dei ritornelli, rallenty nelle pause, stutter e doppi tagli
 nei ritornelli, flash e scossone sui colpi. Color neutra, solo grana leggera.
 uso: python3 monta_full.py VLOG.mov MASTER.wav BEATS.json OUT_DIR"""
@@ -89,6 +90,7 @@ for i, (t0, t1, sez, eff) in enumerate(piano):
 def rendi(j):
     i, src, n, vf, sez, t0, eff = j
     o = f"{OUT}/seg/{i:03d}.mp4"
+    if os.path.exists(o) and os.path.getsize(o) > 0: return o   # già fatto: riusa
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(src), "-i", VLOG, "-frames:v", str(n), "-an",
                     "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-pix_fmt", "yuv420p", o], check=True)
     return o
@@ -135,11 +137,13 @@ fc = ("[0:v]noise=alls=6:allf=t,fade=t=in:st=0:d=2," + fl +
       f"fade=t=out:st={END-0.6}:d=0.6[v];"
       "[1:v]format=rgba,fade=t=in:st=2.5:d=1.2:alpha=1,fade=t=out:st=8:d=1:alpha=1[ti];"
       f"[2:v]format=rgba,fade=t=in:st={END+0.3}:d=0.8:alpha=1[ch];"
-      "[v][ti]overlay=enable='lt(t,9.1)'[v1];[v1][ch]overlay,format=yuv420p[out]")
+      "[v][ti]overlay=enable='lt(t,9.1)'[v1];[v1][ch]overlay[v2];[v2][4:v]overlay,format=yuv420p[out]")
+# parole giganti del testo (parole_giganti.py): traccia trasparente sopra il montaggio
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "parole_giganti.py"), OUT], check=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/seg/lista.txt",
                 "-loop", "1", "-t", str(DUR), "-i", f"{OUT}/titolo.png",
                 "-loop", "1", "-t", str(DUR), "-i", f"{OUT}/chiusura.png",
-                "-i", AUDIO, "-filter_complex", fc, "-map", "[out]", "-map", "3:a",
+                "-i", AUDIO, "-i", f"{OUT}/parole.mov", "-filter_complex", fc, "-map", "[out]", "-map", "3:a",
                 "-t", str(DUR), "-c:v", "libx264", "-preset", "fast", "-crf", "21", "-r", str(FPS),
                 "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", f"{OUT}/forse_mi_odierai_visual.mp4"], check=True)
 print("ok", len(jobs), "tagli")
