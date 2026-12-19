@@ -16,7 +16,7 @@ P = [("ace_vlog", 650, 800, 700), ("dear_vlog", 650, 2200, 780), ("bayern_pulito
      ("bimba", 380, 220, 1060), ("sara2", 420, 2720, 1100),
      ("clod2", 390, 2420, 560), ("skunk", 390, 2800, 520), ("ea7", 360, 560, 380), ("barba", 380, 1130, 380),
      ("reddo", 380, 230, 560), ("canotta", 380, 1960, 360),
-     ("tee", 310, 1500, 90), ("ragazzo435", 310, 840, 160), ("senza", 310, 2160, 140),
+     ("tee", 310, 1500, 90), ("senza", 310, 2160, 140),
      ("canotta2", 310, 380, 260), ("cappello", 310, 2600, 220)]
 FRONTE = {"ace_vlog", "dear_vlog", "bayern_pulito"}
 def sprite(nome, testa):
