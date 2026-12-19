@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cover Spotify 3000x3000 di «Le Serate di Inverno».
-Base: fotogramma del video al secondo 48 (camino). Titolo: preso dal video (secondo 2.4,
+Base: fotogramma del video al secondo 19 (Ace Savoia e dearwave insieme). Titolo: preso dal video (secondo 2.4,
 su fondo bianco) e scontornato col metodo color-to-alpha."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -17,32 +17,32 @@ tit = Image.fromarray(tit, "RGBA")
 tit = tit.crop(Image.fromarray((a > 0.3).astype(np.uint8) * 255).getbbox())
 
 # base: quadrato sul camino
-f = Image.open("sorgenti/camino_48s.png").convert("RGB")
-x0 = 560
+f = Image.open("sorgenti/ace_dearwave_19s.png").convert("RGB")
+x0 = 1150
 base = f.crop((x0, 0, x0 + 2160, 2160)).resize((S, S), Image.LANCZOS)
 # leggero scurimento in alto per il titolo e in basso per i nomi
 g = np.zeros((S, S), np.float32)
 y = np.arange(S)[:, None]
-g += np.clip(1 - y / 1100, 0, 1) ** 1.6 * 0.55
-g += np.clip((y - 2350) / 650, 0, 1) ** 1.4 * 0.7
+g += np.clip(1 - y / 700, 0, 1) ** 1.6 * 0.6
+g += np.clip((y - 2000) / 1000, 0, 1) ** 1.3 * 0.55
 bn = np.asarray(base).astype(np.float32) * (1 - g[..., None])
 base = Image.fromarray(bn.astype(np.uint8)).convert("RGBA")
 
 # titolo grande in alto, leggermente fuori dai bordi
-tw = 2150
+tw = 1720
 tit = tit.resize((tw, int(tit.height * tw / tit.width)), Image.LANCZOS)
-base.alpha_composite(tit, ((S - tw) // 2, 70))
+base.alpha_composite(tit, ((S - tw) // 2, S - tit.height - 40))
 
 # nomi in basso, stile titoli del video (condensato bianco)
 d = ImageDraw.Draw(base)
 fn = ImageFont.truetype(f"{B}/font/Anton-Regular.ttf", 150)
 txt = "ACE SAVOIA  ·  DEARWAVE"
 w = d.textlength(txt, font=fn)
-d.text(((S - w) / 2, 2600), txt, font=fn, fill=(243, 239, 230))
+d.text(((S - w) / 2, 90), txt, font=fn, fill=(243, 239, 230))
 fp = ImageFont.truetype(f"{B}/font/Anton-Regular.ttf", 90)
 p = "prod. DJURANN"
 w = d.textlength(p, font=fp)
-d.text(((S - w) / 2, 2800), p, font=fp, fill=(243, 239, 230))
+d.text(((S - w) / 2, 290), p, font=fp, fill=(243, 239, 230))
 
 # grana
 out = np.asarray(base.convert("RGB")).astype(np.float32)
