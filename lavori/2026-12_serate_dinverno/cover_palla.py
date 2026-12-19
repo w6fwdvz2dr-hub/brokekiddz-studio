@@ -92,11 +92,18 @@ def metti(nome, h, ang, x, y, sep):
     lay = lay.rotate(ang, expand=True, resample=Image.BICUBIC)
     img.alpha_composite(lay, (int(x - lay.width / 2), int(y - lay.height / 2)))
 
-metti("cappello", 900, 14, 830, 640, 0.62)
-metti("bayern", 860, -12, 2200, 600, 0.6)
-metti("tee", 1000, -14, 2430, 1180, 0.6)
-metti("dear", 1450, 6, 1010, 1260, 0.8)
-metti("ace", 1300, -5, 1930, 1330, 0.82)
+# gli amici piccoli tutto intorno alla palla (dal video e dal vlog «100% apriliano»)
+metti("skunk", 700, 12, 640, 600, 0.62)
+metti("reddo", 720, -6, 1200, 470, 0.6)
+metti("bayern", 680, 7, 1800, 470, 0.6)
+metti("cappello", 700, -12, 2360, 600, 0.62)
+metti("clod", 680, 14, 400, 1080, 0.6)
+metti("luke", 700, -14, 2620, 1060, 0.6)
+metti("bimba", 620, 10, 520, 1480, 0.65)
+metti("tee", 760, -10, 2500, 1480, 0.55)
+# i due grandi davanti
+metti("dear", 1450, 6, 1060, 1300, 0.8)
+metti("ace", 1300, -5, 1960, 1360, 0.82)
 
 # banco di neve unico, morbido, davanti a tutti
 m = Image.new("L", (S, S)); d = ImageDraw.Draw(m)
