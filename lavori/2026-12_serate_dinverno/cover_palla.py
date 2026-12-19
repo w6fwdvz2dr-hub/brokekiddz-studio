@@ -99,16 +99,19 @@ def metti(nome, h, ang, x, y, sep=1.0, fade=0.05):
     lay = lay.rotate(ang, expand=True, resample=Image.BICUBIC)
     img.alpha_composite(lay, (int(x - lay.width / 2), int(y - lay.height / 2)))
 
-# gruppo stretto, tutti attaccati (dal vlog «100% apriliano»; djurann dal video):
-# dietro più piccoli, dearwave e Ace davanti più grossi; il cumulo copre i fianchi
-metti("clod", 640, 5, 900, 830, fade=0.14)
-metti("reddo", 680, -3, 1260, 770, fade=0.24)
-metti("bayern", 670, 2, 1610, 760, fade=0.24)     # djurann, sopra Ace tra Reddo e Skunk
-metti("skunk", 670, -5, 1970, 810, fade=0.14)
-metti("bimba", 660, 7, 760, 1300, fade=0.1)
-metti("luke", 690, -7, 2250, 1290, fade=0.1)
-metti("dear_vlog", 1100, 3, 1275, 1235)
-metti("ace_vlog", 1060, -3, 1775, 1285)
+# gruppo stretto (dal vlog «100% apriliano»; djurann dal video «serate di inverno»)
+# dietro, più piccoli
+metti("clod", 640, 5, 690, 780, fade=0.2)
+metti("reddo", 660, -3, 1020, 730, fade=0.2)
+metti("camicia", 630, 3, 1400, 740, fade=0.2)
+metti("bayern", 640, 2, 1740, 750, fade=0.2)      # djurann, sopra Ace
+metti("ea7", 660, -4, 2090, 770, fade=0.2)
+# davanti ai lati: Skunk vicino a dearwave, bimba vicino ad Ace
+metti("skunk", 760, 6, 800, 1300, fade=0.08)
+metti("bimba", 580, -6, 2250, 1390, fade=0.08)
+# dearwave e Ace, più grossi
+metti("dear_vlog", 1000, 3, 1250, 1180)
+metti("ace_vlog", 930, -3, 1800, 1190)
 
 # banco di neve unico, morbido, davanti a tutti
 m = Image.new("L", (S, S)); d = ImageDraw.Draw(m)
