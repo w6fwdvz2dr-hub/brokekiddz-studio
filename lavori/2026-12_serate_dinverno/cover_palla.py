@@ -107,7 +107,7 @@ righe = np.asarray(tit.getchannel("A")).astype(np.float32).sum(axis=1)
 gap = int(np.argmin(righe[int(tit.height * 0.35):int(tit.height * 0.65)])) + int(tit.height * 0.35)
 TAGLIO = TY + gap // 2
 
-# la folla dietro, dal vlog: posti calcolati da folla.py (chi è più in fondo va disegnato prima)
+# tutti, dal vlog: posti calcolati da piramide.py (chi è più in fondo va disegnato prima)
 import json
 def metti_top(nome, h, x, ytop):
     p = dipinto(f"sorgenti/{nome}.png")
@@ -115,10 +115,7 @@ def metti_top(nome, h, x, ytop):
     img.alpha_composite(p, (int(x - p.width / 2), int(ytop)))
 for g in reversed(json.load(open("folla.json"))):
     metti_top(g["nome"], g["h"], g["x"], g["ytop"])
-# davanti, grandi: Ace a sinistra, djurann in mezzo, dearwave a destra
-metti("bayern_pulito", 1300, 0, 1500, 1330, fade=0.001)
-metti("ace_vlog", 1320, 0, 860, 1400, fade=0.001)
-metti("dear_vlog", 1320, 0, 2140, 1400, fade=0.001)
+# davanti (Ace, dearwave, djurann) sono i primi di folla.json: vengono disegnati per ultimi
 
 # sotto il taglio: neve bianca piena
 img.paste((246, 247, 250, 255), (0, TAGLIO, S, S))
