@@ -100,18 +100,16 @@ def metti(nome, h, ang, x, y, sep=1.0, fade=0.05):
     img.alpha_composite(lay, (int(x - lay.width / 2), int(y - lay.height / 2)))
 
 # gruppo stretto (dal vlog «100% apriliano»; djurann dal video «serate di inverno»)
-# dietro, più piccoli
-metti("clod", 640, 5, 690, 780, fade=0.2)
-metti("reddo", 660, -3, 1020, 730, fade=0.2)
-metti("camicia", 630, 3, 1400, 740, fade=0.2)
-metti("bayern", 640, 2, 1740, 750, fade=0.2)      # djurann, sopra Ace
-metti("ea7", 660, -4, 2090, 770, fade=0.2)
-# davanti ai lati: Skunk vicino a dearwave, bimba vicino ad Ace
-metti("skunk", 760, 6, 800, 1300, fade=0.08)
-metti("bimba", 580, -6, 2250, 1390, fade=0.08)
-# dearwave e Ace, più grossi
-metti("dear_vlog", 1000, 3, 1250, 1180)
-metti("ace_vlog", 930, -3, 1800, 1190)
+# dietro
+metti("reddo", 660, -4, 830, 720, fade=0.2)
+metti("clod_sara", 700, 2, 1500, 700, fade=0.2)     # CLOD con Sara
+metti("ea7", 660, 4, 2180, 730, fade=0.2)
+# davanti: bimba vicino ad Ace, Ace a sinistra, djurann in mezzo, dearwave a destra, Skunk vicino a dearwave
+metti("bimba", 640, 6, 390, 1400, fade=0.06)
+metti("skunk", 860, -6, 2640, 1330, fade=0.06)
+metti("bayern", 1250, 2, 1500, 1180)                # djurann, grande come loro
+metti("ace_vlog", 1200, 4, 880, 1230)
+metti("dear_vlog", 1180, -3, 2100, 1200)
 
 # banco di neve unico, morbido, davanti a tutti
 m = Image.new("L", (S, S)); d = ImageDraw.Draw(m)
