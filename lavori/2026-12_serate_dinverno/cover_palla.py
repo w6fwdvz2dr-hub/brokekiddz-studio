@@ -72,7 +72,14 @@ def neve(W, H):
 
 def dipinto(p):
     im = Image.open(p).convert("RGBA")
-    rgb = cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2BGR)
+    A0 = np.asarray(im.getchannel("A")) > 128
+    r0 = np.asarray(im.convert("RGB")).astype(np.float32)
+    mu = r0[A0].mean(axis=0); g = mu.mean()
+    r0 = np.clip(r0 * (0.55 + 0.45 * g / mu), 0, 255)          # grey world a metà
+    r0 = r0 * np.array([0.97, 1.0, 1.05])                        # luce di neve, un filo fredda
+    lum = r0.mean(axis=2, keepdims=True); r0 = lum + (r0 - lum) * 0.9
+    r0 = np.clip((r0 - 128) * 1.08 + 136, 0, 255).astype(np.uint8)
+    rgb = cv2.cvtColor(r0, cv2.COLOR_RGB2BGR)
     st = cv2.stylization(rgb, sigma_s=20, sigma_r=0.2)
     mix = cv2.addWeighted(rgb, 0.5, st, 0.5, 0)
     out = Image.fromarray(cv2.cvtColor(mix, cv2.COLOR_BGR2RGB))
@@ -80,39 +87,37 @@ def dipinto(p):
     out.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(1.5)))
     return out
 
-def metti(nome, h, ang, x, y, sep):
+def metti(nome, h, ang, x, y, sep=1.0, fade=0.05):
     p = dipinto(f"sorgenti/{nome}.png")
     p = p.resize((int(p.width * h / p.height), h), Image.LANCZOS)
     # taglia: si vede dalla testa fino a 'sep' dell'altezza, il resto è sotto la neve
     p = p.crop((0, 0, p.width, int(h * sep)))
     A = np.asarray(p.getchannel("A")).astype(np.float32)
-    fy = np.clip((p.height - np.arange(p.height)[:, None]) / (p.height * 0.3), 0, 1)
+    fy = np.clip((p.height - np.arange(p.height)[:, None]) / (p.height * fade), 0, 1)
     p.putalpha(Image.fromarray((A * fy).astype(np.uint8)))
     lay = p
     lay = lay.rotate(ang, expand=True, resample=Image.BICUBIC)
     img.alpha_composite(lay, (int(x - lay.width / 2), int(y - lay.height / 2)))
 
-# gli amici piccoli tutto intorno alla palla (dal video e dal vlog «100% apriliano»)
-metti("skunk", 700, 12, 640, 600, 0.62)
-metti("reddo", 720, -6, 1200, 470, 0.6)
-metti("bayern", 680, 7, 1800, 470, 0.6)
-metti("cappello", 700, -12, 2360, 600, 0.62)
-metti("clod", 680, 14, 400, 1080, 0.6)
-metti("luke", 700, -14, 2620, 1060, 0.6)
-metti("bimba", 620, 10, 520, 1480, 0.65)
-metti("tee", 760, -10, 2500, 1480, 0.55)
-# i due grandi davanti
-metti("dear", 1450, 6, 1060, 1300, 0.8)
-metti("ace", 1300, -5, 1960, 1360, 0.82)
+# gruppo stretto, tutti attaccati (dal vlog «100% apriliano»; djurann dal video):
+# i corpi continuano dietro chi sta davanti e finiscono sotto il cumulo di neve
+metti("clod", 900, 5, 640, 880, fade=0.16)
+metti("reddo", 960, -3, 1150, 830, fade=0.16)
+metti("bayern", 930, 2, 1660, 820, fade=0.16)       # djurann, sopra Ace tra Reddo e Skunk
+metti("skunk", 930, -5, 2220, 860, fade=0.16)
+metti("bimba", 880, 7, 470, 1420)
+metti("luke", 900, -7, 2560, 1400)
+metti("dear_vlog", 1320, 3, 1210, 1380)
+metti("ace_vlog", 1260, -3, 1890, 1390)
 
 # banco di neve unico, morbido, davanti a tutti
 m = Image.new("L", (S, S)); d = ImageDraw.Draw(m)
 for i in range(70):
-    x = rng.uniform(380, 2620); r = rng.uniform(140, 300)
-    y = 1700 + rng.uniform(-60, 120) + 0.0004 * (x - 1500) ** 2
+    x = rng.uniform(180, 2820); r = rng.uniform(140, 300)
+    y = 1760 + rng.uniform(-60, 100) + 0.00012 * (x - 1500) ** 2
     d.ellipse((x - r, y - r * 0.75, x + r, y + r * 0.75), fill=255)
 for i in range(40):  # grumi sopra il bordo
-    x = rng.uniform(450, 2550); r = rng.uniform(50, 120); y = 1640 + 0.0004 * (x - 1500) ** 2 + rng.uniform(-40, 60)
+    x = rng.uniform(200, 2800); r = rng.uniform(50, 120); y = 1700 + 0.00012 * (x - 1500) ** 2 + rng.uniform(-40, 60)
     d.ellipse((x - r, y - r, x + r, y + r), fill=255)
 m = m.filter(ImageFilter.GaussianBlur(30)).point(lambda v: 255 if v > 120 else 0).filter(ImageFilter.GaussianBlur(3))
 A = np.asarray(m).astype(np.float32) / 255
@@ -123,7 +128,7 @@ rgb = np.dstack([200 + 55 * (1 - sh_) + tex, 216 + 39 * (1 - sh_) + tex, np.full
 img.alpha_composite(Image.fromarray(np.dstack([np.clip(rgb, 0, 255), A * 255]).astype(np.uint8), "RGBA"))
 sp = Image.new("RGBA", (S, S)); d = ImageDraw.Draw(sp)
 for i in range(1200):
-    x = rng.uniform(350, 2650); y = 1640 + 0.0004 * (x - 1500) ** 2 - abs(rng.normal(0, 90)); q = rng.uniform(2, 9)
+    x = rng.uniform(150, 2850); y = 1700 + 0.00012 * (x - 1500) ** 2 - abs(rng.normal(0, 90)); q = rng.uniform(2, 9)
     d.ellipse((x - q, y - q, x + q, y + q), fill=(255, 255, 255, int(rng.uniform(140, 255))))
 img.alpha_composite(sp)
 
