@@ -66,10 +66,10 @@ def dipinto(p):
     lum = r0.mean(axis=2, keepdims=True); r0 = lum + (r0 - lum) * 0.9
     r0 = np.clip((r0 - 128) * 1.08 + 136, 0, 255).astype(np.uint8)
     rgb = cv2.cvtColor(r0, cv2.COLOR_RGB2BGR)
-    st = cv2.stylization(rgb, sigma_s=20, sigma_r=0.2)
-    mix = cv2.addWeighted(rgb, 0.5, st, 0.5, 0)
+    # niente effetto dipinto: sui fotogrammi del vlog faceva macchie bianche sulle facce
+    mix = rgb
     out = Image.fromarray(cv2.cvtColor(mix, cv2.COLOR_BGR2RGB))
-    out = ImageEnhance.Color(out).enhance(1.3); out = ImageEnhance.Contrast(out).enhance(1.15)
+    out = ImageEnhance.Color(out).enhance(1.15); out = ImageEnhance.Contrast(out).enhance(1.05)
     # via l'alone chiaro del ritaglio: stringo il bordo di 2 px
     out.putalpha(im.getchannel("A").filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.5)))
     return out
