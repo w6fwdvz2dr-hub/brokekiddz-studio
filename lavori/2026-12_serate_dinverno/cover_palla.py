@@ -100,24 +100,24 @@ def metti(nome, h, ang, x, y, sep=1.0, fade=0.05):
     img.alpha_composite(lay, (int(x - lay.width / 2), int(y - lay.height / 2)))
 
 # gruppo stretto, tutti attaccati (dal vlog «100% apriliano»; djurann dal video):
-# i corpi continuano dietro chi sta davanti e finiscono sotto il cumulo di neve
-metti("clod", 900, 5, 640, 880, fade=0.16)
-metti("reddo", 960, -3, 1150, 830, fade=0.16)
-metti("bayern", 930, 2, 1660, 820, fade=0.16)       # djurann, sopra Ace tra Reddo e Skunk
-metti("skunk", 930, -5, 2220, 860, fade=0.16)
-metti("bimba", 880, 7, 470, 1420)
-metti("luke", 900, -7, 2560, 1400)
-metti("dear_vlog", 1320, 3, 1210, 1380)
-metti("ace_vlog", 1260, -3, 1890, 1390)
+# dietro più piccoli, dearwave e Ace davanti più grossi; il cumulo copre i fianchi
+metti("clod", 640, 5, 900, 830, fade=0.14)
+metti("reddo", 680, -3, 1260, 770, fade=0.24)
+metti("bayern", 670, 2, 1610, 760, fade=0.24)     # djurann, sopra Ace tra Reddo e Skunk
+metti("skunk", 670, -5, 1970, 810, fade=0.14)
+metti("bimba", 660, 7, 760, 1300, fade=0.1)
+metti("luke", 690, -7, 2250, 1290, fade=0.1)
+metti("dear_vlog", 1100, 3, 1275, 1235)
+metti("ace_vlog", 1060, -3, 1775, 1285)
 
 # banco di neve unico, morbido, davanti a tutti
 m = Image.new("L", (S, S)); d = ImageDraw.Draw(m)
 for i in range(70):
     x = rng.uniform(180, 2820); r = rng.uniform(140, 300)
-    y = 1760 + rng.uniform(-60, 100) + 0.00012 * (x - 1500) ** 2
+    y = 1700 + rng.uniform(-60, 100) + 0.0001 * (x - 1500) ** 2
     d.ellipse((x - r, y - r * 0.75, x + r, y + r * 0.75), fill=255)
 for i in range(40):  # grumi sopra il bordo
-    x = rng.uniform(200, 2800); r = rng.uniform(50, 120); y = 1700 + 0.00012 * (x - 1500) ** 2 + rng.uniform(-40, 60)
+    x = rng.uniform(200, 2800); r = rng.uniform(50, 120); y = 1640 + 0.0001 * (x - 1500) ** 2 + rng.uniform(-40, 60)
     d.ellipse((x - r, y - r, x + r, y + r), fill=255)
 m = m.filter(ImageFilter.GaussianBlur(30)).point(lambda v: 255 if v > 120 else 0).filter(ImageFilter.GaussianBlur(3))
 A = np.asarray(m).astype(np.float32) / 255
@@ -128,7 +128,7 @@ rgb = np.dstack([200 + 55 * (1 - sh_) + tex, 216 + 39 * (1 - sh_) + tex, np.full
 img.alpha_composite(Image.fromarray(np.dstack([np.clip(rgb, 0, 255), A * 255]).astype(np.uint8), "RGBA"))
 sp = Image.new("RGBA", (S, S)); d = ImageDraw.Draw(sp)
 for i in range(1200):
-    x = rng.uniform(150, 2850); y = 1700 + 0.00012 * (x - 1500) ** 2 - abs(rng.normal(0, 90)); q = rng.uniform(2, 9)
+    x = rng.uniform(150, 2850); y = 1640 + 0.0001 * (x - 1500) ** 2 - abs(rng.normal(0, 90)); q = rng.uniform(2, 9)
     d.ellipse((x - q, y - q, x + q, y + q), fill=(255, 255, 255, int(rng.uniform(140, 255))))
 img.alpha_composite(sp)
 
@@ -136,21 +136,19 @@ img.alpha_composite(sp)
 tt = np.asarray(Image.open("sorgenti/titolo_su_bianco.png").convert("RGB")).astype(np.float32)
 a = np.clip((np.max((255 - tt) / 255, axis=2) - 0.04) / 0.96, 0, 1)
 c = np.where(a[..., None] > 0, (tt - 255 * (1 - a[..., None])) / np.maximum(a[..., None], 1e-3), 0)
-hsv = cv2.cvtColor(np.clip(c, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
-gial = (hsv[..., 0] > 15) & (hsv[..., 0] < 40) & (hsv[..., 1] > 80)
-hsv[..., 0] = np.where(gial, 11, hsv[..., 0]); hsv[..., 1] = np.where(gial, 255, hsv[..., 1])
-blu = (hsv[..., 0] > 100) & (hsv[..., 0] < 140)
-hsv[..., 2] = np.where(blu, hsv[..., 2] * 0.55, hsv[..., 2])
-c = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
+c = np.clip(c, 0, 255).astype(np.uint8)
 tit = Image.fromarray(np.dstack([c, (a * 255).astype(np.uint8)]), "RGBA")
 tit = tit.crop(Image.fromarray((a > 0.3).astype(np.uint8) * 255).getbbox())
-tw = 1950; tit = tit.resize((tw, int(tit.height * tw / tit.width)), Image.LANCZOS)
-img.alpha_composite(tit, ((S - tw) // 2, 1960))
+tw = 2450; tit = tit.resize((tw, int(tit.height * tw / tit.width)), Image.LANCZOS)
+img.alpha_composite(tit, ((S - tw) // 2, 1640))
 
 dd = ImageDraw.Draw(img)
-for txt, sz, y in [("ACE SAVOIA  ·  DEARWAVE", 125, 2815)]:
+for txt, sz, y in [("ACE SAVOIA  ·  DEARWAVE", 125, 2735), ("prod. DJURANN", 80, 2880)]:
     f = ImageFont.truetype(f"{B}/font/Anton-Regular.ttf", sz); w = dd.textlength(txt, font=f)
     dd.text(((S - w) / 2 + 6, y + 6), txt, font=f, fill=(15, 30, 80)); dd.text(((S - w) / 2, y), txt, font=f, fill=(255, 250, 240))
+lg = Image.open(f"{B}/loghi/BK_B-stella_crema.png").convert("RGBA"); lg = lg.crop(lg.getbbox())
+lw = 230; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+img.alpha_composite(lg, (S - lw - 110, S - lg.height - 110))
 
 # sgranato: risoluzione bassa ripresa su, grana forte e un po' di colore nella grana
 low = img.convert("RGB").resize((1150, 1150), Image.BILINEAR).resize((S, S), Image.BICUBIC)
