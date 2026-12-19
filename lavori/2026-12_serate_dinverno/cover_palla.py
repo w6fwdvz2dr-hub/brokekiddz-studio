@@ -7,38 +7,20 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 S = 3000; rng = np.random.default_rng(11); B = "/home/user/brokekiddz-studio/brand"
 yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
 
-# cielo blu ghiaccio con raggi di luce dal centro della palla
+# fondo bianco neve, come le locandine di riferimento (Vacanze di Natale '83, Natale sul Nilo)
 cx, cy, R = 1500, 1230, 1000
-rr = np.hypot(xx - cx, yy - cy); ang = np.arctan2(yy - cy, xx - cx)
-base = np.dstack([np.full((S, S), 18), np.full((S, S), 70), np.full((S, S), 170)]).astype(np.float32)
-glow = np.clip(1 - rr / 2100, 0, 1) ** 1.5
-rays = (0.5 + 0.5 * np.sin(ang * 23 + np.sin(ang * 7) * 2)) ** 6 * np.clip(1 - rr / 2600, 0, 1)
-for c, k in enumerate([150, 170, 85]):
-    base[..., c] += glow * k + rays * k * 0.45
-img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert("RGBA")
-# montagne innevate in alto
-m = Image.new("L", (S, S)); d = ImageDraw.Draw(m)
-pts = [(0, 700)]; x = 0
-while x < S:
-    x += rng.uniform(120, 260); pts.append((x, rng.uniform(260, 620)))
-pts += [(S, 760), (S, 0), (0, 0)]
-d.polygon(pts, fill=150); m = m.filter(ImageFilter.GaussianBlur(14))
-mm = np.asarray(m).astype(np.float32) / 255 * np.clip(1 - yy / 900, 0, 1)
-img.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", (S, S), (215, 235, 255)).split(), Image.fromarray((mm * 255).astype(np.uint8)))))
-
-# palla di neve grumosa
-noise = cv2.resize(rng.random((60, 60)).astype(np.float32), (S, S), interpolation=cv2.INTER_CUBIC)
-edge = R + (noise - 0.5) * 160
-ball = np.clip((edge - rr) / 30, 0, 1)
-shade = np.clip(1 - (rr / R) ** 3, 0, 1)
-col = np.dstack([235 - 40 * (1 - shade), 243 - 25 * (1 - shade), np.full((S, S), 255.0)])
-img.alpha_composite(Image.fromarray(np.dstack([col, ball * 255]).astype(np.uint8), "RGBA"))
-
-sp = Image.new("RGBA", (S, S)); d = ImageDraw.Draw(sp)
-for i in range(3000):
-    a_ = rng.uniform(0, 2 * math.pi); r_ = R + abs(rng.normal(0, 140)); q = rng.uniform(2, 10)
-    d.ellipse((cx + r_ * math.cos(a_) - q, cy + r_ * math.sin(a_) - q, cx + r_ * math.cos(a_) + q, cy + r_ * math.sin(a_) + q), fill=(255, 255, 255, int(rng.uniform(120, 255))))
-img.alpha_composite(sp)
+bg = np.dstack([np.full((S, S), 246.0), np.full((S, S), 247.0), np.full((S, S), 250.0)])
+# angolo in alto a sinistra azzurro che sfuma nel bianco, come il cielo della locandina dell'83
+d0 = np.clip(1 - (xx + yy * 1.15) / 2300, 0, 1) ** 1.6
+for c, k in enumerate([200, 140, 40]):
+    bg[..., c] -= d0 * k
+img = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).convert("RGBA")
+# fiocchi azzurrini leggeri solo nella parte alta
+fl = Image.new("RGBA", (S, S)); d = ImageDraw.Draw(fl)
+for i in range(500):
+    x, y = rng.uniform(0, S), rng.uniform(0, 1300); q = rng.choice([3, 5, 8, 12], p=[.4, .3, .2, .1])
+    d.ellipse((x - q, y - q, x + q, y + q), fill=(255, 255, 255, int(rng.uniform(120, 230))) if d0[int(y), int(x)] > 0.15 else (150, 175, 215, int(rng.uniform(40, 110))))
+img.alpha_composite(fl.filter(ImageFilter.GaussianBlur(1.5)))
 
 def sprite(r):
     """grumo di neve con luce dall'alto a sinistra"""
@@ -104,34 +86,12 @@ def metti(nome, h, ang, x, y, sep=1.0, fade=0.05):
 metti("ea7", 560, -4, 2600, 840, fade=0.2)
 metti("reddo", 560, -4, 470, 800, fade=0.2)
 metti("clod_sara", 540, 2, 1510, 520, fade=0.25)    # CLOD con Sara
-metti("bimba", 540, 6, 360, 1460, fade=0.08)       # vicino ad Ace
-metti("skunk", 620, -6, 2700, 1440, fade=0.08)     # vicino a dearwave
+metti("bimba", 540, 6, 360, 1400, fade=0.3)       # vicino ad Ace
+metti("skunk", 620, -6, 2700, 1380, fade=0.3)     # vicino a dearwave
 # grandi, col busto: Ace a sinistra, djurann in mezzo, dearwave a destra
-metti("bayern", 1150, 2, 1520, 1130)
-metti("ace_vlog", 1320, 4, 880, 1060)
-metti("dear_vlog", 1320, -3, 2130, 1060)
-
-# banco di neve unico, morbido, davanti a tutti
-m = Image.new("L", (S, S)); d = ImageDraw.Draw(m)
-for i in range(70):
-    x = rng.uniform(180, 2820); r = rng.uniform(140, 300)
-    y = 1700 + rng.uniform(-60, 100) + 0.0001 * (x - 1500) ** 2
-    d.ellipse((x - r, y - r * 0.75, x + r, y + r * 0.75), fill=255)
-for i in range(40):  # grumi sopra il bordo
-    x = rng.uniform(200, 2800); r = rng.uniform(50, 120); y = 1640 + 0.0001 * (x - 1500) ** 2 + rng.uniform(-40, 60)
-    d.ellipse((x - r, y - r, x + r, y + r), fill=255)
-m = m.filter(ImageFilter.GaussianBlur(30)).point(lambda v: 255 if v > 120 else 0).filter(ImageFilter.GaussianBlur(3))
-A = np.asarray(m).astype(np.float32) / 255
-inner = np.asarray(m.filter(ImageFilter.GaussianBlur(70))).astype(np.float32) / 255
-tex = cv2.resize(rng.random((S // 8, S // 8)).astype(np.float32), (S, S)) * 16
-sh_ = np.clip(inner * 1.25, 0, 1)
-rgb = np.dstack([200 + 55 * (1 - sh_) + tex, 216 + 39 * (1 - sh_) + tex, np.full((S, S), 255.0)])
-img.alpha_composite(Image.fromarray(np.dstack([np.clip(rgb, 0, 255), A * 255]).astype(np.uint8), "RGBA"))
-sp = Image.new("RGBA", (S, S)); d = ImageDraw.Draw(sp)
-for i in range(1200):
-    x = rng.uniform(150, 2850); y = 1640 + 0.0001 * (x - 1500) ** 2 - abs(rng.normal(0, 90)); q = rng.uniform(2, 9)
-    d.ellipse((x - q, y - q, x + q, y + q), fill=(255, 255, 255, int(rng.uniform(140, 255))))
-img.alpha_composite(sp)
+metti("bayern", 1150, 2, 1520, 1130, fade=0.22)
+metti("ace_vlog", 1320, 4, 880, 1060, fade=0.22)
+metti("dear_vlog", 1320, -3, 2130, 1060, fade=0.22)
 
 # titolo del video, ricolorato arancione saturo
 tt = np.asarray(Image.open("sorgenti/titolo_su_bianco.png").convert("RGB")).astype(np.float32)
@@ -140,14 +100,14 @@ c = np.where(a[..., None] > 0, (tt - 255 * (1 - a[..., None])) / np.maximum(a[..
 c = np.clip(c, 0, 255).astype(np.uint8)
 tit = Image.fromarray(np.dstack([c, (a * 255).astype(np.uint8)]), "RGBA")
 tit = tit.crop(Image.fromarray((a > 0.3).astype(np.uint8) * 255).getbbox())
-tw = 2450; tit = tit.resize((tw, int(tit.height * tw / tit.width)), Image.LANCZOS)
-img.alpha_composite(tit, ((S - tw) // 2, 1640))
+tw = 2250; tit = tit.resize((tw, int(tit.height * tw / tit.width)), Image.LANCZOS)
+img.alpha_composite(tit, ((S - tw) // 2, 1610))
 
 dd = ImageDraw.Draw(img)
-for txt, sz, y in [("ACE SAVOIA  ·  DEARWAVE", 125, 2735), ("prod. DJURANN", 80, 2880)]:
+for txt, sz, y in [("ACE SAVOIA  ·  DEARWAVE", 120, 2760), ("prod. DJURANN", 78, 2895)]:
     f = ImageFont.truetype(f"{B}/font/Anton-Regular.ttf", sz); w = dd.textlength(txt, font=f)
-    dd.text(((S - w) / 2 + 6, y + 6), txt, font=f, fill=(15, 30, 80)); dd.text(((S - w) / 2, y), txt, font=f, fill=(255, 250, 240))
-lg = Image.open(f"{B}/loghi/BK_B-stella_crema.png").convert("RGBA"); lg = lg.crop(lg.getbbox())
+    dd.text(((S - w) / 2, y), txt, font=f, fill=(40, 52, 150))
+lg = Image.open(f"{B}/loghi/BK_B-stella_nero.png").convert("RGBA"); lg = lg.crop(lg.getbbox())
 lw = 230; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
 img.alpha_composite(lg, (S - lw - 110, S - lg.height - 110))
 
