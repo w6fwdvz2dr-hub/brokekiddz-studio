@@ -4,21 +4,24 @@
 titolo del video giallo originale, senza fiocchi."""
 import math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
-S = 3000; rng = np.random.default_rng(11); B = "/home/user/brokekiddz-studio/brand"
-yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+import os
+YT = os.environ.get("YT") == "1"          # YT=1: copertina YouTube 16:9
+W, H = (3840, 2160) if YT else (3000, 3000)
+S = W; rng = np.random.default_rng(11); B = "/home/user/brokekiddz-studio/brand"
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 
 # fondo bianco neve, come le locandine di riferimento (Vacanze di Natale '83, Natale sul Nilo)
 cx, cy, R = 1500, 1230, 1000
-bg = np.dstack([np.full((S, S), 246.0), np.full((S, S), 247.0), np.full((S, S), 250.0)])
+bg = np.dstack([np.full((H, W), 246.0), np.full((H, W), 247.0), np.full((H, W), 250.0)])
 # angolo in alto a sinistra azzurro che sfuma nel bianco, come il cielo della locandina dell'83
 d0 = np.clip(1 - (xx + yy * 1.15) / 2300, 0, 1) ** 1.6
 for c, k in enumerate([200, 140, 40]):
     bg[..., c] -= d0 * k
 img = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).convert("RGBA")
 # fiocchi azzurrini leggeri solo nella parte alta
-fl = Image.new("RGBA", (S, S)); d = ImageDraw.Draw(fl)
+fl = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(fl)
 for i in range(500):
-    x, y = rng.uniform(0, S), rng.uniform(0, 1300); q = rng.choice([3, 5, 8, 12], p=[.4, .3, .2, .1])
+    x, y = rng.uniform(0, W), rng.uniform(0, 1300 * H / 3000); q = rng.choice([3, 5, 8, 12], p=[.4, .3, .2, .1])
     d.ellipse((x - q, y - q, x + q, y + q), fill=(255, 255, 255, int(rng.uniform(120, 230))) if d0[int(y), int(x)] > 0.15 else (150, 175, 215, int(rng.uniform(40, 110))))
 img.alpha_composite(fl.filter(ImageFilter.GaussianBlur(1.5)))
 
@@ -100,8 +103,8 @@ c = np.where(a[..., None] > 0, (tt - 255 * (1 - a[..., None])) / np.maximum(a[..
 c = np.clip(c, 0, 255).astype(np.uint8)
 tit = Image.fromarray(np.dstack([c, (a * 255).astype(np.uint8)]), "RGBA")
 tit = tit.crop(Image.fromarray((a > 0.3).astype(np.uint8) * 255).getbbox())
-tw = 2250; tit = tit.resize((tw, int(tit.height * tw / tit.width)), Image.LANCZOS)
-TX, TY = (S - tw) // 2, 1610
+tw = 1600 if YT else 2250; tit = tit.resize((tw, int(tit.height * tw / tit.width)), Image.LANCZOS)
+TX, TY = (W - tw) // 2, (1150 if YT else 1610)
 # taglio netto a metà altezza di «Le Serate»
 righe = np.asarray(tit.getchannel("A")).astype(np.float32).sum(axis=1)
 gap = int(np.argmin(righe[int(tit.height * 0.35):int(tit.height * 0.65)])) + int(tit.height * 0.35)
@@ -113,17 +116,17 @@ def metti_top(nome, h, x, ytop):
     p = dipinto(f"sorgenti/{nome}.png")
     p = p.resize((int(p.width * h / p.height), h), Image.LANCZOS)
     img.alpha_composite(p, (int(x - p.width / 2), int(ytop)))
-for g in reversed(json.load(open("folla.json"))):
+for g in reversed(json.load(open("folla_yt.json" if YT else "folla.json"))):
     metti_top(g["nome"], g["h"], g["x"], g["ytop"])
 # davanti (Ace, dearwave, djurann) sono i primi di folla.json: vengono disegnati per ultimi
 
 # sotto il taglio: neve bianca piena
-img.paste((246, 247, 250, 255), (0, TAGLIO, S, S))
+img.paste((246, 247, 250, 255), (0, TAGLIO, W, H))
 
 # sgranato solo il fotografico (persone e fondo), come Vacanze di Natale '90
-low = img.convert("RGB").resize((1300, 1300), Image.BILINEAR).resize((S, S), Image.BICUBIC)
+low = img.convert("RGB").resize((int(W * 1300 / 3000), int(H * 1300 / 3000)), Image.BILINEAR).resize((W, H), Image.BICUBIC)
 o = np.asarray(low).astype(np.float32)
-o += rng.normal(0, 15, (S, S, 1)) + rng.normal(0, 5, (S, S, 3))
+o += rng.normal(0, 15, (H, W, 1)) + rng.normal(0, 5, (H, W, 3))
 o = cv2.GaussianBlur(np.clip(o, 0, 255), (0, 0), 0.7)
 img = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).convert("RGBA")
 
@@ -131,15 +134,15 @@ img = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).convert("RGBA")
 BLU = (40, 52, 150)
 img.alpha_composite(tit, (TX, TY))
 dd = ImageDraw.Draw(img)
-for txt, sz, y in [("ACE SAVOIA  ·  DEARWAVE", 120, 2760), ("prod. DJURANN", 78, 2895)]:
+for txt, sz, y in ([("ACE SAVOIA  ·  DEARWAVE", 76, 1965), ("prod. DJURANN", 52, 2060)] if YT else [("ACE SAVOIA  ·  DEARWAVE", 120, 2760), ("prod. DJURANN", 78, 2895)]):
     f = ImageFont.truetype(f"{B}/font/Anton-Regular.ttf", sz); w = dd.textlength(txt, font=f)
-    dd.text(((S - w) / 2, y), txt, font=f, fill=BLU)
+    dd.text(((W - w) / 2, y), txt, font=f, fill=BLU)
 lg = Image.open(f"{B}/loghi/BK_B-stella_nero.png").convert("RGBA"); lg = lg.crop(lg.getbbox())
-lw = 230; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+lw = 190 if YT else 230; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
 blu = Image.new("RGBA", lg.size, BLU + (255,)); blu.putalpha(lg.getchannel("A"))
-img.alpha_composite(blu, (S - lw - 110, S - lg.height - 110))
+img.alpha_composite(blu, (W - lw - 110, H - lg.height - 90))
 
 # grana leggera su tutto, senza sfocare, per tenere insieme scritte e foto
-o = np.asarray(img.convert("RGB")).astype(np.float32) + rng.normal(0, 5, (S, S, 1))
-Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).save("output/cover_serate_di_inverno_palla_3000.jpg", quality=95)
+o = np.asarray(img.convert("RGB")).astype(np.float32) + rng.normal(0, 5, (H, W, 1))
+Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).save("output/youtube_serate_di_inverno_3840x2160.jpg" if YT else "output/cover_serate_di_inverno_palla_3000.jpg", quality=95)
 print("ok")
