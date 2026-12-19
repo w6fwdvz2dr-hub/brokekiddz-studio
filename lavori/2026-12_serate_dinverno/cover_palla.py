@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cover 3000x3000 «Le Serate di Inverno», spunto: locandina di Vacanze di Natale '90
 (le facce che escono da una palla di neve su cielo azzurro ghiaccio), sgranata,
-titolo del video ricolorato in arancione saturo."""
+titolo del video giallo originale, senza fiocchi."""
 import math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 S = 3000; rng = np.random.default_rng(11); B = "/home/user/brokekiddz-studio/brand"
@@ -56,9 +56,13 @@ def dipinto(p):
     im = Image.open(p).convert("RGBA")
     A0 = np.asarray(im.getchannel("A")) > 128
     r0 = np.asarray(im.convert("RGB")).astype(np.float32)
-    mu = r0[A0].mean(axis=0); g = mu.mean()
-    r0 = np.clip(r0 * (0.55 + 0.45 * g / mu), 0, 255)          # grey world a metà
-    r0 = r0 * np.array([0.97, 1.0, 1.05])                        # luce di neve, un filo fredda
+    # stessa luce per tutti: in LAB porto media e contrasto di ognuno agli stessi valori
+    lab = cv2.cvtColor(np.clip(r0, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+    v = lab[A0]; mu, sd = v.mean(axis=0), v.std(axis=0) + 1e-3
+    T_MU, T_SD = np.array([138.0, 136.0, 142.0]), np.array([52.0, 7.0, 11.0])
+    k = np.array([0.4, 1.0, 1.0])                 # luce: solo un po'; colore: tutto
+    lab = (lab - mu) * np.array([1.0, 0.5 + 0.5 * T_SD[1] / sd[1], 0.5 + 0.5 * T_SD[2] / sd[2]]) + mu + k * (T_MU - mu)
+    r0 = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
     lum = r0.mean(axis=2, keepdims=True); r0 = lum + (r0 - lum) * 0.9
     r0 = np.clip((r0 - 128) * 1.08 + 136, 0, 255).astype(np.uint8)
     rgb = cv2.cvtColor(r0, cv2.COLOR_RGB2BGR)
@@ -66,7 +70,8 @@ def dipinto(p):
     mix = cv2.addWeighted(rgb, 0.5, st, 0.5, 0)
     out = Image.fromarray(cv2.cvtColor(mix, cv2.COLOR_BGR2RGB))
     out = ImageEnhance.Color(out).enhance(1.3); out = ImageEnhance.Contrast(out).enhance(1.15)
-    out.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(1.5)))
+    # via l'alone chiaro del ritaglio: stringo il bordo di 2 px
+    out.putalpha(im.getchannel("A").filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.5)))
     return out
 
 def metti(nome, h, ang, x, y, sep=1.0, fade=0.05):
@@ -85,8 +90,12 @@ def metti(nome, h, ang, x, y, sep=1.0, fade=0.05):
 # nessuno sfuma: il corpo di chi sta dietro sparisce solo dietro chi sta davanti,
 # e la fila davanti sparisce dietro la neve e il titolo.
 # titolo del video, giallo originale, staccato dal fondo bianco
-tt = np.asarray(Image.open("sorgenti/titolo_su_bianco.png").convert("RGB")).astype(np.float32)
+tt = np.asarray(Image.open("sorgenti/titolo_su_bianco_senza_fiocchi.png").convert("RGB")).astype(np.float32)
 a = np.clip((np.max((255 - tt) / 255, axis=2) - 0.04) / 0.96, 0, 1)
+# via i fiocchi di neve staccati: restano solo le lettere
+n_, lab_, st_, _ = cv2.connectedComponentsWithStats((a > 0.15).astype(np.uint8))
+tiene = np.isin(lab_, [i for i in range(1, n_) if st_[i, 4] > 100000])
+a = a * (cv2.dilate(tiene.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0)
 c = np.where(a[..., None] > 0, (tt - 255 * (1 - a[..., None])) / np.maximum(a[..., None], 1e-3), 0)
 c = np.clip(c, 0, 255).astype(np.uint8)
 tit = Image.fromarray(np.dstack([c, (a * 255).astype(np.uint8)]), "RGBA")
@@ -111,22 +120,29 @@ metti("bayern_pulito", 1300, 0, 1500, 1330, fade=0.001)
 metti("ace_vlog", 1320, 0, 860, 1400, fade=0.001)
 metti("dear_vlog", 1320, 0, 2140, 1400, fade=0.001)
 
-# sotto il taglio: neve bianca piena, poi tutto il titolo sopra di noi
+# sotto il taglio: neve bianca piena
 img.paste((246, 247, 250, 255), (0, TAGLIO, S, S))
-img.alpha_composite(tit, (TX, TY))
 
+# sgranato solo il fotografico (persone e fondo), come Vacanze di Natale '90
+low = img.convert("RGB").resize((1300, 1300), Image.BILINEAR).resize((S, S), Image.BICUBIC)
+o = np.asarray(low).astype(np.float32)
+o += rng.normal(0, 15, (S, S, 1)) + rng.normal(0, 5, (S, S, 3))
+o = cv2.GaussianBlur(np.clip(o, 0, 255), (0, 0), 0.7)
+img = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).convert("RGBA")
+
+# titolo, crediti e B★ nitidi sopra di noi
+BLU = (40, 52, 150)
+img.alpha_composite(tit, (TX, TY))
 dd = ImageDraw.Draw(img)
 for txt, sz, y in [("ACE SAVOIA  ·  DEARWAVE", 120, 2760), ("prod. DJURANN", 78, 2895)]:
     f = ImageFont.truetype(f"{B}/font/Anton-Regular.ttf", sz); w = dd.textlength(txt, font=f)
-    dd.text(((S - w) / 2, y), txt, font=f, fill=(40, 52, 150))
+    dd.text(((S - w) / 2, y), txt, font=f, fill=BLU)
 lg = Image.open(f"{B}/loghi/BK_B-stella_nero.png").convert("RGBA"); lg = lg.crop(lg.getbbox())
 lw = 230; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
-img.alpha_composite(lg, (S - lw - 110, S - lg.height - 110))
+blu = Image.new("RGBA", lg.size, BLU + (255,)); blu.putalpha(lg.getchannel("A"))
+img.alpha_composite(blu, (S - lw - 110, S - lg.height - 110))
 
-# sgranato: risoluzione bassa ripresa su, grana forte e un po' di colore nella grana
-low = img.convert("RGB").resize((1150, 1150), Image.BILINEAR).resize((S, S), Image.BICUBIC)
-o = np.asarray(low).astype(np.float32)
-o += rng.normal(0, 16, (S, S, 1)) + rng.normal(0, 6, (S, S, 3))
-o = cv2.GaussianBlur(np.clip(o, 0, 255), (0, 0), 0.8)
-Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).save("output/cover_serate_di_inverno_palla_3000.jpg", quality=93)
+# grana leggera su tutto, senza sfocare, per tenere insieme scritte e foto
+o = np.asarray(img.convert("RGB")).astype(np.float32) + rng.normal(0, 5, (S, S, 1))
+Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).save("output/cover_serate_di_inverno_palla_3000.jpg", quality=95)
 print("ok")

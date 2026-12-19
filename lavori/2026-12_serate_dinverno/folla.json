@@ -1,114 +1,18 @@
 [
- {
-  "nome": "clod2",
-  "h": 680,
-  "x": 2760,
-  "ytop": 1440,
-  "vis": 1.0
- },
- {
-  "nome": "sara2",
-  "h": 860,
-  "x": 2400,
-  "ytop": 1090,
-  "vis": 1.0
- },
- {
-  "nome": "bimba",
-  "h": 860,
-  "x": 460,
-  "ytop": 1090,
-  "vis": 0.86
- },
- {
-  "nome": "skunk",
-  "h": 860,
-  "x": 2780,
-  "ytop": 1050,
-  "vis": 0.97
- },
- {
-  "nome": "reddo",
-  "h": 750,
-  "x": 520,
-  "ytop": 610,
-  "vis": 0.87
- },
- {
-  "nome": "ea7",
-  "h": 640,
-  "x": 1660,
-  "ytop": 390,
-  "vis": 1.0
- },
- {
-  "nome": "barba",
-  "h": 570,
-  "x": 1780,
-  "ytop": 250,
-  "vis": 0.86
- },
- {
-  "nome": "ragazzo435",
-  "h": 580,
-  "x": 840,
-  "ytop": 270,
-  "vis": 1.0
- },
- {
-  "nome": "canotta",
-  "h": 750,
-  "x": 2340,
-  "ytop": 610,
-  "vis": 0.94
- },
- {
-  "nome": "canotta2",
-  "h": 580,
-  "x": 2060,
-  "ytop": 270,
-  "vis": 0.99
- },
- {
-  "nome": "senza",
-  "h": 560,
-  "x": 1980,
-  "ytop": 230,
-  "vis": 0.86
- },
- {
-  "nome": "catena",
-  "h": 690,
-  "x": 300,
-  "ytop": 490,
-  "vis": 0.97
- },
- {
-  "nome": "cappello",
-  "h": 570,
-  "x": 120,
-  "ytop": 250,
-  "vis": 0.98
- },
- {
-  "nome": "berretto",
-  "h": 540,
-  "x": 540,
-  "ytop": 190,
-  "vis": 0.91
- },
- {
-  "nome": "parco_sx",
-  "h": 975,
-  "x": 1280,
-  "ytop": 410,
-  "vis": 1.0
- },
- {
-  "nome": "parco_dx",
-  "h": 855,
-  "x": 1140,
-  "ytop": 250,
-  "vis": 0.92
- }
+ {"nome": "sara2", "h": 860, "x": 2400, "ytop": 1090},
+ {"nome": "clod2", "h": 600, "x": 1650, "ytop": 310},
+ {"nome": "bimba", "h": 860, "x": 460, "ytop": 1090},
+ {"nome": "skunk", "h": 860, "x": 2780, "ytop": 1050},
+ {"nome": "reddo", "h": 750, "x": 520, "ytop": 610},
+ {"nome": "ea7", "h": 670, "x": 900, "ytop": 450},
+ {"nome": "barba", "h": 670, "x": 1920, "ytop": 450},
+ {"nome": "ragazzo435", "h": 570, "x": 820, "ytop": 250},
+ {"nome": "canotta", "h": 750, "x": 2340, "ytop": 610},
+ {"nome": "canotta2", "h": 790, "x": 2780, "ytop": 690},
+ {"nome": "senza", "h": 580, "x": 1920, "ytop": 270},
+ {"nome": "catena", "h": 580, "x": 2340, "ytop": 270},
+ {"nome": "tee", "h": 520, "x": 1860, "ytop": 150},
+ {"nome": "cappello", "h": 630, "x": 640, "ytop": 370},
+ {"nome": "parco_sx", "h": 975, "x": 1280, "ytop": 410},
+ {"nome": "parco_dx", "h": 840, "x": 1120, "ytop": 230}
 ]
