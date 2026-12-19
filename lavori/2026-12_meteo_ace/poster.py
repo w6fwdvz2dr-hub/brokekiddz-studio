@@ -14,9 +14,11 @@ tl=(xs[s.argmin()],ys[s.argmin()]); br=(xs[s.argmax()],ys[s.argmax()])
 tr=(xs[d.argmax()],ys[d.argmax()]); bl=(xs[d.argmin()],ys[d.argmin()])
 print("corners",tl,tr,br,bl)
 face=Image.open(facep).convert("RGB")
-fw,fh=face.size; cw=int(fh*0.56); cx=int(fw*0.565)
-face=face.crop((cx-cw//2,0,cx+cw//2,fh))
-face=ImageEnhance.Brightness(ImageEnhance.Contrast(face).enhance(1.1)).enhance(1.25)
+box=tuple(int(v) for v in os.environ.get("CROP","0,0,0,0").split(","))
+if box[2]: face=face.crop(box)
+else:
+    fw,fh=face.size; cw=int(fh*0.56); cx=int(fw*0.565); face=face.crop((cx-cw//2,0,cx+cw//2,fh))
+face=ImageEnhance.Brightness(ImageEnhance.Contrast(face).enhance(1.1)).enhance(1.15)
 # perspective warp face onto the quad
 def coeffs(dst,src):
     A=[];B=[]
@@ -37,5 +39,7 @@ for i,f in enumerate(files):
     z=1.0+0.03*i/max(n-1,1)  # slow push-in
     pw,ph=int(W*z),int(H*z); p=plate.resize((pw,ph),Image.LANCZOS).crop(((pw-W)//2,(ph-H)//2,(pw-W)//2+W,(ph-H)//2+H))
     im=Image.open(f).convert("RGB")
+    t=np.asarray(im).astype(float)*np.array([0.82,0.88,1.02])*0.92
+    im=Image.fromarray(np.clip(t,0,255).astype(np.uint8))
     m=Image.open(os.path.join(ms,os.path.basename(f)[:-4]+".png")).convert("L").filter(ImageFilter.GaussianBlur(1.5))
     p.paste(im,(0,0),m); p.save(os.path.join(out,os.path.basename(f)),quality=95)
