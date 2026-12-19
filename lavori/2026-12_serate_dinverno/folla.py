@@ -28,13 +28,12 @@ for n, h, x, y in davanti:
     A, _ = sprite(n, h); occ |= piazza(A, int(x / K - A.shape[1] / 2), int(y / K - A.shape[0] / 2))
 # CLOD e Sara insieme: Sara dietro dearwave, CLOD accanto a lei, un po' più avanti
 messi = []
-for nome, h, xc, ytop in [("clod2", 680, 2760, 1440), ("sara2", 860, 2400, 1090)]:
+for nome, h, xc, ytop in [("clod2", 600, 2800, 1340), ("sara2", 630, 2420, 1220)]:
     A, _ = sprite(nome, h); occ |= piazza(A, int(xc / K - A.shape[1] / 2), ytop // K)
     messi.append({"nome": nome, "h": h, "x": xc, "ytop": ytop, "vis": 1.0})
-gente = [ ("bimba", 0, 1500), ("skunk", 2000, 2900), ("reddo", 0, 3000),
-         ("ea7", 0, 3000), ("barba", 0, 3000), ("ragazzo435", 0, 3000), ("canotta", 0, 3000),
-         ("canotta2", 0, 3000), ("senza", 0, 3000), ("catena", 0, 3000), ("tee", 0, 3000),
-         ("cappello", 0, 3000), ("berretto", 0, 3000), ("parco_sx", 0, 3000), ("parco_dx", 0, 3000)]
+gente = [("bimba", 0, 1300), ("skunk", 1700, 3000), ("reddo", 0, 1300), ("barba", 1700, 3000),
+         ("ea7", 0, 1500), ("canotta", 1600, 3000), ("ragazzo435", 0, 1500), ("tee", 1600, 3000),
+         ("canotta2", 0, 1500), ("cappello", 1600, 3000), ("senza", 1200, 3000), ("berretto", 0, 3000)]
 for nome, xa, xb in gente:
     if nome == 'clod2':
         cx = [m_['x'] for m_ in messi if m_['nome'] == 'sara2'][0]; xa, xb = cx - 800, cx + 800
