@@ -81,19 +81,10 @@ def metti(nome, h, ang, x, y, sep=1.0, fade=0.05):
     lay = lay.rotate(ang, expand=True, resample=Image.BICUBIC)
     img.alpha_composite(lay, (int(x - lay.width / 2), int(y - lay.height / 2)))
 
-# gruppo stretto (dal vlog «100% apriliano»; djurann dal video «serate di inverno»)
-# gli altri piccoli, intorno e dietro
-metti("ea7", 560, -4, 2600, 840, fade=0.2)
-metti("reddo", 560, -4, 470, 800, fade=0.2)
-metti("clod_sara", 540, 2, 1510, 520, fade=0.25)    # CLOD con Sara
-metti("bimba", 540, 6, 360, 1400, fade=0.3)       # vicino ad Ace
-metti("skunk", 620, -6, 2700, 1380, fade=0.3)     # vicino a dearwave
-# grandi, col busto: Ace a sinistra, djurann in mezzo, dearwave a destra
-metti("bayern", 1150, 2, 1520, 1130, fade=0.22)
-metti("ace_vlog", 1320, 4, 880, 1060, fade=0.22)
-metti("dear_vlog", 1320, -3, 2130, 1060, fade=0.22)
-
-# titolo del video, ricolorato arancione saturo
+# piramide come le locandine: dietro piccoli e in alto, davanti grandi.
+# nessuno sfuma: il corpo di chi sta dietro sparisce solo dietro chi sta davanti,
+# e la fila davanti sparisce dietro la neve e il titolo.
+# titolo del video, giallo originale, staccato dal fondo bianco
 tt = np.asarray(Image.open("sorgenti/titolo_su_bianco.png").convert("RGB")).astype(np.float32)
 a = np.clip((np.max((255 - tt) / 255, axis=2) - 0.04) / 0.96, 0, 1)
 c = np.where(a[..., None] > 0, (tt - 255 * (1 - a[..., None])) / np.maximum(a[..., None], 1e-3), 0)
@@ -101,7 +92,39 @@ c = np.clip(c, 0, 255).astype(np.uint8)
 tit = Image.fromarray(np.dstack([c, (a * 255).astype(np.uint8)]), "RGBA")
 tit = tit.crop(Image.fromarray((a > 0.3).astype(np.uint8) * 255).getbbox())
 tw = 2250; tit = tit.resize((tw, int(tit.height * tw / tit.width)), Image.LANCZOS)
-img.alpha_composite(tit, ((S - tw) // 2, 1610))
+TX, TY = (S - tw) // 2, 1610
+# riga vuota fra «Le Serate» e «di Inverno»: il taglio va a metà della prima riga
+righe = np.asarray(tit.getchannel("A")).astype(np.float32).sum(axis=1)
+mezzo = tit.height // 2
+gap = int(np.argmin(righe[int(tit.height * 0.35):int(tit.height * 0.65)])) + int(tit.height * 0.35)
+TAGLIO = TY + int(gap * 0.36)        # il taglio entra nella parte alta di «Le Serate»
+tit_su = tit.crop((0, 0, tw, TAGLIO - TY))
+tit_giu = tit.crop((0, TAGLIO - TY, tw, tit.height))
+
+# fila in alto (piccoli): il fondo del corpo finisce dietro le teste davanti
+metti("clod_sara", 520, 0, 1500, 745, fade=0.01)   # CLOD con Sara
+metti("reddo", 560, -3, 930, 750, fade=0.01)
+metti("ea7", 540, 3, 2080, 750, fade=0.01)
+# ai lati, dritti, dietro la scritta: escono spalle e mano
+metti("bimba", 620, 0, 400, TAGLIO - 250, fade=0.01)   # vicino ad Ace
+metti("skunk", 700, 0, 2600, TAGLIO - 290, fade=0.01)  # vicino a dearwave
+# metà alta di «Le Serate» dietro di noi
+img.alpha_composite(tit_su, (TX, TY))
+# davanti, grandi: Ace a sinistra, djurann in mezzo, dearwave a destra
+metti("bayern_pulito", 1300, 0, 1500, 1330, fade=0.01)
+metti("ace_vlog", 1320, 4, 860, 1400, fade=0.01)
+metti("dear_vlog", 1320, -3, 2140, 1400, fade=0.01)
+
+# neve: il bordo passa a metà di «Le Serate» e taglia i corpi
+xs = np.arange(S)
+top = TAGLIO + 14 * np.sin(xs / 260.0) + 8 * np.sin(xs / 97.0 + 1.3)
+yy2 = np.arange(S)[:, None]
+m = np.clip((yy2 - top[None, :]) / 10.0, 0, 1)
+ombra = np.clip(1 - (yy2 - top[None, :]) / 120.0, 0, 1) * (yy2 > top[None, :])
+neve_rgb = np.dstack([246 - 18 * ombra, 247 - 12 * ombra, 250 - 4 * ombra])
+img.alpha_composite(Image.fromarray(np.dstack([neve_rgb, m * 255]).astype(np.uint8), "RGBA"))
+# metà bassa di «Le Serate» e «di Inverno» davanti a noi
+img.alpha_composite(tit_giu, (TX, TAGLIO))
 
 dd = ImageDraw.Draw(img)
 for txt, sz, y in [("ACE SAVOIA  ·  DEARWAVE", 120, 2760), ("prod. DJURANN", 78, 2895)]:
