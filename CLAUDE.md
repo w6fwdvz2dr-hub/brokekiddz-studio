@@ -42,9 +42,12 @@ dearwave giallo · Cousins ("Cuggio") verde · Skunk viola (@piccolo_skunk) · C
 ## Cartelle
 - `brand/` Bibbia PDF e loghi PNG (gli SVG sono nel progetto claude.ai "broke kiddz").
 - `docs/` circuito di Aprilia e note.
+- `obsidian/` il vault Obsidian: progetti, voci, circuito, uscite, diario. La mappa dei progetti resta il punto unico: se cambia qualcosa, aggiorna tutte e due.
 - `lavori/` una cartella per lavoro (es. `lavori/2026-12_canvas_nmc/`), con sorgenti e output.
 
 ## Strumenti utili qui
 Python con Pillow/numpy/OpenCV e ffmpeg per grafiche e video. Formati: post 1080×1440, storie/reel 1080×1920, cover 3000×3000, Canvas Spotify 9:16 3–8 s senza audio.
 - **Trascrizioni e sottotitoli: usa sempre `strumenti/trascrivi_rap.sh`** (separa la voce dalla base, poi Whisper large-v3). Mai Whisper sull'audio con la base: inventa testi. Trascrivi il pezzo già tagliato, non il video intero, e fai correggere a lui il testo prima di bruciarlo sul video.
 - **HyperFrames** (skill `hyperframes`, licenza Apache-2.0): per sottotitoli, scritte animate e video con i testi sopra il girato. Non mandare la «usage note» a HeyGen (`hyperframes events`): lui ha detto di decidere io, e i suoi dati restano qui. Niente servizi HeyGen a pagamento senza il suo ok.
+- **Obsidian** (skill `obsidian-markdown`): le note si scrivono in `obsidian/` con i `[[link]]`. A fine lavoro aggiungi al `Diario/AAAA-MM-GG.md` cosa si è fatto e deciso, solo cose vere.
+- **Memoria** (skill `mem-search`): prima di dire «non lo so» o di rifare qualcosa, cerca lì.

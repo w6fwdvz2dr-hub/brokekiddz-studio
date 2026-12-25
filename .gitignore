@@ -14,3 +14,6 @@ lavori/2026-12_forse_mi_odierai/output/verticale/righe_v.mov
 lavori/2026-12_forse_mi_odierai/output/verticale/*.mp4
 lavori/2026-12_forse_mi_odierai/output/verticale/righe_v/
 lavori/2026-12_forse_mi_odierai/output/verticale/*.png
+
+# Obsidian: stato della finestra, cambia a ogni apertura
+obsidian/.obsidian/workspace*.json
