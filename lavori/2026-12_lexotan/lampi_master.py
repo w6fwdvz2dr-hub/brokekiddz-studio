@@ -13,7 +13,7 @@ for i in bad:
     log.append((i,round(i/25,2),len(g),bl(q[1]),bl(F[i]) if g else None,bl(q[0]),bl(q[2])));print(*log[-1],flush=True)
 s=W*H*3//2
 r=subprocess.Popen(['ffmpeg','-v','error','-i',SRC,'-pix_fmt','yuv420p','-f','rawvideo','-'],stdout=subprocess.PIPE)
-w=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s','1920x1080','-r','25','-i','-','-i',SRC,'-map','0:v','-map','1:a','-c:a','copy','-c:v','libx264','-preset','fast','-crf','15','-maxrate','50M','-bufsize','100M','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',DST],stdin=subprocess.PIPE)
+w=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s','1920x1080','-r','25','-i','-','-i',SRC,'-map','0:v','-map','1:a','-c:a','copy','-c:v','libx264',*os.environ.get('QUAL','-preset fast -crf 15 -maxrate 50M -bufsize 100M').split(),'-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',DST],stdin=subprocess.PIPE)
 n=0
 while True:
     b=r.stdout.read(s)
