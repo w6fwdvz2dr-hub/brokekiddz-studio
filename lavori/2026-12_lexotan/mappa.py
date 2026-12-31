@@ -33,7 +33,7 @@ c("PERCHÉ",70.8,73,62,74,170,[1150,620]); c("T’HO AMATO",71.02,73,122,70,330,
 SPOSTA=-.04  # la versione finale su Drive e' un fotogramma piu' avanti della prima
 for q in D+F:
     for k in('t','out','end'):
-        if q[k]<90:q[k]=round(q[k]+SPOSTA,2)
+        if q[k]<72.9:q[k]=round(q[k]+SPOSTA,2)
 json.dump(D,open('cues3d_dietro.json','w'),ensure_ascii=False,indent=0);json.dump(F,open('cues3d_davanti.json','w'),ensure_ascii=False,indent=0)
 T=[b for b in json.load(open('testo_prova.json')) if not 16.05<b['da']<19.05]
 def b(da,a,pos,*righe):
