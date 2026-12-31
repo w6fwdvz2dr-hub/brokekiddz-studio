@@ -15,3 +15,4 @@
 2. `render3d.cjs` sui due file 3D, `sagoma.py` sugli stessi intervalli.
 3. `monta.sh`: monta in 4 parti in parallelo (`video_completo.py`) e rimette l'audio originale.
 - In 3D le frasi scelte dall'artista. Primi 10 secondi senza testo: versi da confermare.
+- Versione scelta: testo solo sulle frasi 3D, resto pulito. `TESTO=testo_vuoto.json ./monta.sh ...` (senza `TESTO` mette anche il testo normale).

@@ -1,7 +1,7 @@
 """video_completo.py pulito.mp4 dietro/ davanti/ sagome/ uscita.mp4 [n0 n1] : monta testo 2D + lettere 3D (solo immagini, fotogrammi n0..n1; audio aggiunto da monta.sh)"""
 import sys,os,subprocess,numpy as np,cv2
 V,L,LF,M,O=sys.argv[1:6];n0,n1=(int(x) for x in (sys.argv[6:8] or (0,1825)));W,H=1920,1080;Q=os.path.dirname(os.path.abspath(__file__))
-src=open(Q+'/testo_video.py').read().split('n0,n1=')[0];sys.argv=['x',V,Q+'/testo_2d.json',O];g={'__file__':Q+'/testo_video.py'};exec(src,g)
+src=open(Q+'/testo_video.py').read().split('n0,n1=')[0];sys.argv=['x',V,os.environ.get('TESTO',Q+'/testo_2d.json'),O];g={'__file__':Q+'/testo_video.py'};exec(src,g)
 r=subprocess.Popen(['ffmpeg','-v','error',*(['-ss',f'{n0/25-.01:.3f}'] if n0 else []),'-i',V,'-frames:v',str(n1-n0),'-pix_fmt','bgr24','-f','rawvideo','-'],stdout=subprocess.PIPE)
 w=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','25','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','fast','-crf','15','-maxrate','50M','-bufsize','100M','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',O],stdin=subprocess.PIPE)
 rng=np.random.default_rng(n0+1);n=n0;manca=[]
