@@ -6,11 +6,11 @@ def c(w,t,end,cap,x,y,o,L=D,out=99,wave=0,**k):
     if wave:d['wave']=1
     L.append(d)
 # E anche se mi crolla il mondo addosso / mi comporterò da uomo
-c("E ANCHE SE MI CROLLA IL",16.14,17.62,60,"c",120,[950,520])
-c("MONDO",17.0,17.62,185,930,345,[900,560],wave=1); c("ADDOSSO",17.2,17.62,84,1290,470,[950,600])
+c("E ANCHE SE MI CROLLA IL",16.14,17.72,60,"c",120,[950,520])
+c("MONDO",16.92,17.72,145,960,320,[900,560],wave=1); c("ADDOSSO",17.08,17.72,80,1260,440,[950,600])
 c("MI COMPORTERÒ",17.72,19.08,66,106,800,[1150,760],F); c("DA UOMO",18.36,19.08,150,100,980,[1150,860],F)
 # Fanculo a sta vita / che continua a dacce contro
-c("FANCULO",24.62,25.72,165,600,245,[1100,560],out=25.46,oo=[900,600],wave=1); c("A STA VITA",24.9,25.72,76,1240,365,[950,560],out=25.46,oo=[900,600])
+c("FANCULO",24.62,25.72,165,600,245,[1100,560],out=25.46,oo=[900,600],wave=1); c("A STA VITA",24.9,25.72,72,1130,365,[950,560],out=25.46,oo=[900,600])
 c("CHE CONTINUA A DACCE",25.62,27.0,62,"c",125,[1000,600]); c("CONTRO",26.3,27.0,180,"c",340,[1000,680],wave=1)
 # Da qua voglio andà via / però è casa mia
 c("DA QUA VOGLIO",31.86,33.36,66,106,820,[1100,800],F,out=33.1,oo=[1100,800]); c("ANDÀ VIA",32.46,33.36,140,100,990,[1100,900],F,out=33.1,oo=[1100,900])
@@ -20,12 +20,12 @@ c("IO NON SPERO",34.3,35.76,130,"c",270,[1150,760],out=35.5,oo=[1150,760],wave=1
 c("FACCIA AL",35.66,36.48,80,"c",190,[1150,800]); c("CASO TUO",35.96,36.48,180,"c",410,[1150,800],wave=1)
 # Ora che queste canzoni / suonano come addio
 c("ORA CHE QUESTE",49.44,51.0,70,"c",115,[1100,620],out=50.76,oo=[1100,700]); c("CANZONI",50.06,51.0,160,"c",310,[1100,650],out=50.76,oo=[1100,700],wave=1)
-c("SUONANO COME",50.94,51.68,70,"c",115,[1150,650]); c("ADDIO",51.14,51.68,190,"c",340,[1150,700],wave=1)
+c("SUONANO COME",50.94,51.52,70,"c",115,[1150,650]); c("ADDIO",51.1,51.52,190,"c",340,[1150,700],wave=1)
 # Lacrime sul lungotevere ... e scappo (prova approvata)
 P=json.load(open('cues3d.json'));fine={"LACRIME":52.9,"SUL":53.8,"LUNGO":53.8,"TEVERE":53.8,"DA ULTIMO":54.32,"BACIO":54.32,"UN’ULTIMA":55.64,"IMMAGINE":55.64,"ME GUARDO":57,"ROMA":57,"E SCAPPO":57}
 for q in P: q['end']=fine[q['w']]; D.append(q)
 # Un treno in ritardo / un diavolo vestito d'angelo
-c("UN TRENO",64.72,65.6,88,70,215,[900,560],wave=1); c("IN RITARDO",65.08,65.6,78,70,340,[900,600])
+c("UN TRENO",64.72,65.6,72,70,215,[900,560],wave=1); c("IN RITARDO",65.04,65.6,64,70,325,[900,600])
 c("UN DIAVOLO",65.7,67.04,92,100,830,[1200,800],F); c("VESTITO D’ANGELO",66.06,67.04,72,100,950,[1200,900],F)
 # Non è una canzone d'amore / perché t'ho amato e t'ho odiato
 c("NON È UNA",69.6,71.0,66,74,300,[1250,560],out=70.66,oo=[1250,620]); c("CANZONE",69.76,71.0,118,70,460,[1250,600],out=70.66,oo=[1250,620],wave=1); c("D’AMORE",70.26,71.0,118,70,620,[1250,650],out=70.66,oo=[1250,650],wave=1)
