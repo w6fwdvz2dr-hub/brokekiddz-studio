@@ -20,7 +20,7 @@ c("IO NON SPERO",34.3,35.76,130,"c",270,[1150,760],out=35.5,oo=[1150,760],wave=1
 c("FACCIA AL",35.66,36.48,80,"c",190,[1150,800]); c("CASO TUO",35.96,36.48,180,"c",410,[1150,800],wave=1)
 # Ora che queste canzoni / suonano come addio
 c("ORA CHE QUESTE",49.44,51.0,70,"c",115,[1100,620],out=50.76,oo=[1100,700]); c("CANZONI",50.06,51.0,160,"c",310,[1100,650],out=50.76,oo=[1100,700],wave=1)
-c("SUONANO COME",50.94,51.52,70,"c",115,[1150,650]); c("ADDIO",51.1,51.52,190,"c",340,[1150,700],wave=1)
+c("SUONANO COME",50.86,51.60,70,"c",115,[1150,650]); c("ADDIO",50.98,51.60,190,"c",340,[1150,700],wave=1)
 # Lacrime sul lungotevere ... e scappo (prova approvata)
 P=json.load(open('cues3d.json'));fine={"LACRIME":52.9,"SUL":53.8,"LUNGO":53.8,"TEVERE":53.8,"DA ULTIMO":54.32,"BACIO":54.32,"UN’ULTIMA":55.64,"IMMAGINE":55.64,"ME GUARDO":57,"ROMA":57,"E SCAPPO":57}
 for q in P: q['end']=fine[q['w']]; D.append(q)
@@ -30,6 +30,10 @@ c("UN DIAVOLO",65.7,67.04,92,100,830,[1200,800],F); c("VESTITO D’ANGELO",66.06
 # Non è una canzone d'amore / perché t'ho amato e t'ho odiato
 c("NON È UNA",69.6,71.0,66,74,300,[1250,560],out=70.66,oo=[1250,620]); c("CANZONE",69.76,71.0,118,70,460,[1250,600],out=70.66,oo=[1250,620],wave=1); c("D’AMORE",70.26,71.0,118,70,620,[1250,650],out=70.66,oo=[1250,650],wave=1)
 c("PERCHÉ",70.8,73,62,74,170,[1150,620]); c("T’HO AMATO",71.02,73,122,70,330,[1150,650],wave=1); c("E T’HO",71.44,73,76,74,470,[1400,700]); c("ODIATO",71.6,73,165,68,690,[1400,720],wave=1)
+SPOSTA=-.04  # la versione finale su Drive e' un fotogramma piu' avanti della prima
+for q in D+F:
+    for k in('t','out','end'):
+        if q[k]<90:q[k]=round(q[k]+SPOSTA,2)
 json.dump(D,open('cues3d_dietro.json','w'),ensure_ascii=False,indent=0);json.dump(F,open('cues3d_davanti.json','w'),ensure_ascii=False,indent=0)
 T=[b for b in json.load(open('testo_prova.json')) if not 16.05<b['da']<19.05]
 def b(da,a,pos,*righe):

@@ -16,3 +16,4 @@
 3. `monta.sh`: monta in 4 parti in parallelo (`video_completo.py`) e rimette l'audio originale.
 - In 3D le frasi scelte dall'artista. Primi 10 secondi senza testo: versi da confermare.
 - Versione scelta: testo solo sulle frasi 3D, resto pulito. `TESTO=testo_vuoto.json ./monta.sh ...` (senza `TESTO` mette anche il testo normale).
+- Versione finale su Drive (31.12): un fotogramma più avanti della prima, lampi a 120k e 120k+2. `SRC=finale.mov DST=... PASSO=2 python lampi_master.py`; `SPOSTA` in `mappa.py`; sagome con `VIDEO=` e `MT=`.

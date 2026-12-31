@@ -1,14 +1,9 @@
-import cv2,numpy as np,subprocess
+import cv2,numpy as np,subprocess,os
+SRC=os.environ.get('SRC','dl/master.mov')
 cv2.setNumThreads(4)
 W,H=1920,1080
-v=np.load('mv.npy');m=v[:,0]+v[:,1];n=len(m)
-print('coppie:')
-for k in range(0,16):
-    i=120*k; print(k*4.8, [round(float(x),2) for x in m[max(0,i-2):i+6]])
-ph=np.array([np.mean([m[j]-(m[j-1]+m[j+1])/2 for j in range(120+p,n-1,120)]) for p in range(120)])
-print('fasi peggiori',[(int(p),round(float(ph[p]),2)) for p in np.argsort(-ph)[:6]])
 def rd(s,c):
-    b=subprocess.run(['ffmpeg','-v','error','-ss',str(s/25),'-i','dl/master.mov','-frames:v',str(c),'-pix_fmt','yuv420p','-f','rawvideo','-'],capture_output=True).stdout
+    b=subprocess.run(['ffmpeg','-v','error','-ss',str(s/25),'-i',SRC,'-frames:v',str(c),'-pix_fmt','yuv420p','-f','rawvideo','-'],capture_output=True).stdout
     return np.frombuffer(b,np.uint8).reshape(c,-1)
 def sp(a): return a[:W*H].reshape(H,W),a[W*H:W*H*5//4].reshape(H//2,W//2),a[W*H*5//4:].reshape(H//2,W//2)
 dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
@@ -34,6 +29,12 @@ def fix(bad,good):
     return np.concatenate([x.ravel() for x in out])
 def bl(a): return round(sum(float((cv2.GaussianBlur(c[:200].astype(np.float32),(0,0),3)-cv2.GaussianBlur(c[:200].astype(np.float32),(0,0),24)).std()) for c in sp(a)[1:]),2)
 if __name__=='__main__':
+    v=np.load('mv.npy');m=v[:,0]+v[:,1];n=len(m)
+    print('coppie:')
+    for k in range(0,16):
+        i=120*k; print(k*4.8, [round(float(x),2) for x in m[max(0,i-2):i+6]])
+    ph=np.array([np.mean([m[j]-(m[j-1]+m[j+1])/2 for j in range(120+p,n-1,120)]) for p in range(120)])
+    print('fasi peggiori',[(int(p),round(float(ph[p]),2)) for p in np.argsort(-ph)[:6]])
     R=[]
     def bgr(a): return cv2.cvtColor(a.reshape(H*3//2,W),cv2.COLOR_YUV2BGR_I420)
     def enh(f):
