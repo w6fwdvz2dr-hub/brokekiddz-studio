@@ -1,5 +1,5 @@
 # Reel «ce l'hanno bannato finalmente»
-Live, da 2870 a 2926 s · 31,5 s · video spostato di 0,6 s rispetto al suono
+Live, da 2870 a 2926 s · 31,5 s · nel file originale il suono arriva 0,5 s dopo l'immagine: audio dal secondo t, video da t-0,5
 
 ## Didascalia Instagram
 pensavamo di essere stati bannati.

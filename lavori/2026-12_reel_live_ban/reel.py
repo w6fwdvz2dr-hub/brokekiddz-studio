@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 Q = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(Q, '../..')
 LAV, OUT = sys.argv[1:3]
 W, H, FPS, SR = 1080, 1920, 30, 48000
-SYNC = 0.60                       # il video arriva 0,6 s dopo il suono (misurato sul labiale)
+SYNC = -0.50                      # nel file il suono arriva 0,5 s DOPO l'immagine: audio t <-> video t-0,5 (SyncNet + livelli del mixer)
 CREMA, ROSSO = (0xF3, 0xEF, 0xE6), (0xD0, 0x2F, 0x36)
 
 # --- inquadrature: (centro x, alto y, altezza) nel 1280x720 originale
@@ -27,23 +27,24 @@ SEG = [  # audio da, a, fermo finale (s)
  (52.02, 64.40, 0), (64.90, 66.22, .95)]
 
 SHOT = [ # (inizio audio, tipo, inquadrature, opzioni)
- (10.36, 'F', D1, {}), (11.06, 'F', D1c, {}),
+ (10.36, 'F', D1, {}), (11.06, 'F', D1c, dict(vfermo=12.60)),
  (12.18, 'S', (H1, D1s), dict(inn='smear')),
  (13.25, 'F', D1c, dict(inn='smear', pixel=14.28)),
  (18.25, 'F', D1c, dict(inn='smear')), (19.42, 'F', D1, {}),
  (20.78, 'F', D1c, {}), (22.12, 'F', D1, {}),
  (25.42, 'F', D1c, {}), (26.34, 'F', D1, {}),
- (29.95, 'S', (H1, D1s), dict(inn='smear')), (31.30, 'F', D1, {}),
- (32.02, 'S', (H1, D1s), {}), (33.04, 'S', (H1, D1s), dict(inn='flash', zoom=1.14)),
+ (29.95, 'F', D1c, dict(inn='smear')), (31.10, 'F', D1, {}),
+ (32.02, 'S', (H1, D1s), {}), (33.04, 'S', (H1, D1s), dict(inn='flash', zoom=1.1)),
  (35.58, 'F', D1, dict(inn='smear')), (36.52, 'F', D1c, {}),
- (52.02, 'S', (HS, D2s), dict(inn='flash')), (53.30, 'F', HF, {}),
- (54.68, 'S', (HS, (330, 0, 500)), {}), (55.75, 'F', D2, dict(inn='smear')),
- # da 57,1 a 63,8 il video originale e' congelato: immagini vere della stessa scena, non in sync
+ (52.02, 'F', (1095, 30, 520), dict(v=51.0, inn='flash')),        # finisce prima della dissolvenza della live (52,3)
+ (53.30, 'F', HF, dict(inn='smear')), (54.68, 'F', D2, {}),
+ (55.70, 'S', (HS, (330, 0, 500)), dict(inn='smear')), (56.75, 'F', D2, {}),
+ # da 58,2 a 64,9 il video originale e' congelato: immagini vere della stessa scena, non in sync
  (57.50, 'S', (HS, D2s), dict(v=57.6, fermo=1, inn='colpo')),
  (58.34, 'F', HF, dict(v=66.85)), (59.35, 'F', D2, dict(v=68.2, inn='smear')),
  (60.08, 'S', (HS, D2s), dict(v=68.0, inn='flash')), (61.26, 'F', D2, dict(v=69.25)),
  (62.04, 'F', (576, 0, 520), dict(v=70.95, inn='flash', cy=470)), (63.30, 'F', D2, dict(v=66.85)),
- (64.90, 'F', HF, dict(inn='smear')), (65.60, 'S', (HS, D2s), {}),
+ (64.90, 'F', D2, dict(v=64.42, inn='smear')), (65.60, 'S', (HS, D2s), dict(vfermo=66.70)),
 ]
 # testi: gruppi (fine audio, [righe di (parola, inizio)])
 G = [
@@ -106,7 +107,7 @@ def ritaglio(v, c, w, h, z):
     if f1: im = im[:, ::-1]
     b = cv2.GaussianBlur(im, (0,0), 3.2); im = cv2.addWeighted(im, 1.55, b, -.55, 0)
     return im
-HT = np.array([(52.8,884),(53.05,930),(53.3,960),(53.8,970),(54.05,914),(54.3,868),(54.8,845),(55.05,884),(55.3,925),(55.8,914),(56.05,884),(57.6,940),(64.9,960),
+HT = np.array([(52.8,884),(53.05,930),(53.3,960),(53.8,970),(54.05,914),(54.3,868),(54.8,845),(55.05,884),(55.3,925),(55.8,914),(56.05,884),(57.6,940),(64.4,884),(64.7,900),(64.95,960),(65.2,945),
  (65.45,925),(65.7,868),(66.2,860),(66.45,920),(66.7,930),(66.95,1000),(67.2,990),(67.45,960),(67.7,914),(67.95,860),(68.2,835),(68.45,845),(68.7,930),(68.95,965),(69.2,930)])
 _g = np.arange(50, 75, 1/30); _h = cv2.GaussianBlur(np.interp(_g, HT[:,0], HT[:,1])[None], (0,0), 5)[0]
 def risolvi(c, v0, v1, pan):
@@ -183,7 +184,7 @@ lg = lg.resize((132, round(132*lg.height/lg.width)), Image.LANCZOS); LG = np.asa
 
 def base(x, k, hold):
     a, b, tp, cc, o, v0 = SH[k]; v = v0+(x-a) if not o.get('fermo') else v0
-    if abs(a-52.02) < .01: v = max(v, 52.80)            # salta la dissolvenza della live
+    if hold >= 0 and 'vfermo' in o: v = o['vfermo']; cc = [risolvi(q, v, v+.1, tp == 'S') for q in (SHOT[k][2] if tp == 'S' else [SHOT[k][2]])]
     z = o.get('zoom', 1)*(1+.05*(x-a)/max(b-a, .5)) + (.07+.01*hold/3 if hold >= 0 else 0)
     if o.get('fermo'): z += .05
     if tp == 'F': im = ritaglio(v, cc[0], W, H, z)
@@ -252,6 +253,8 @@ def suono():
     e = int(.12*SR); mix[-e:] *= np.linspace(1,0,e)[:,None]
     wav.write(f'{LAV}/mix.wav', SR, (np.clip(mix, -1, 1)*32767).astype(np.int16))
 
+if '--cover' in sys.argv:
+    cv2.imwrite(OUT, quadro(round(1.93*FPS)), [cv2.IMWRITE_JPEG_QUALITY, 95]); sys.exit()
 if '--prova' in sys.argv:
     fs = [min(N-1, round((out_t(max(s[0], segs[0][1]))+min((s[1]-s[0])*.75, 2))*30)) for s in SH] + [s+n+4 for s,a,n,nh in segs if nh]
     ims = [cv2.resize(quadro(f), (270, 480), interpolation=cv2.INTER_AREA) for f in sorted(fs)]
