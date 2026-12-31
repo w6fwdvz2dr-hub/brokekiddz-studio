@@ -9,3 +9,9 @@
 2. `testo3d.js` + `render3d.cjs`: lettere animate in three.js, parole e tempi in `cues3d.json`. Con `PIATTO=1` lettere piatte, senza sono 3D piene. In TTFLoader va puntato l'import a `opentype.js` 1.3.4 locale, poi bundle con esbuild.
 3. `componi3d.py`: mette le lettere tra sfondo e persone.
 - Testo corretto da dearwave: «al mese me ce sbronzo».
+
+## Video intero col testo (YouTube)
+1. `mappa.py`: parole, tempi e posizioni di tutto il pezzo. Genera `cues3d_dietro.json`, `cues3d_davanti.json`, `testo_2d.json`.
+2. `render3d.cjs` sui due file 3D, `sagoma.py` sugli stessi intervalli.
+3. `monta.sh`: monta in 4 parti in parallelo (`video_completo.py`) e rimette l'audio originale.
+- In 3D le frasi scelte dall'artista. Primi 10 secondi senza testo: versi da confermare.
