@@ -61,7 +61,7 @@ Mai il video intero prima dell'ok al passo 5.
 
 ## Volumi
 - **Loro si devono sentire quanto il narratore:** lui sta al massimo 1-2 dB sopra. Gli script livellano tutti e due; si misura, non si va a occhio.
-- Musica a −17 dB nelle pause e −26 sotto la voce (`MUSICA_DB`). Più alta l'ha bocciata.
+- Musica a −23 dB nelle pause e **−33 sotto la voce**, cioè 20 dB sotto (`MUSICA_DB`). Con −12/−18 e con −17/−26 ha detto due volte che era troppo alta.
 - **La camera mobile è ovattata:** tratti in `PULISCI` come `'mobile'` (schiarisce e livella). Il microfono fisso come `'fissa'`. Le canzoni restano fuori. Se il telefono ha tagliato del tutto una parola, non si recupera: dirlo.
 - Se cambiano solo suoni e volumi: `--solo-audio`, le immagini non si rifanno.
 

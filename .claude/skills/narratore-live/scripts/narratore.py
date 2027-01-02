@@ -37,7 +37,7 @@ def eco(x):
     for j, (d, g) in enumerate(((.13, .26), (.27, .15), (.42, .08))): i = int(d * R); o[i:i + len(x), j % 2] += g * x; o[i:i + len(x), 1 - j % 2] += g * .5 * x
     q = riv(x, .22); m = min(len(q), len(o)); o[:m] += q[:m]; return o
 # volumi: il narratore sta 1-2 dB sopra di loro, non di piu'
-LIV = dict(n=-13, s=-14, d=-12.5); LIVE_DB = -13; SU, GIU = C.get('MUSICA_DB', (-17, -26))
+LIV = dict(n=-13, s=-14, d=-12.5); LIVE_DB = -13; SU, GIU = C.get('MUSICA_DB', (-23, -33))
 def pari(x, db):
     e = np.array([np.sqrt((x[k:k + 2400] ** 2).mean()) for k in range(0, max(1, len(x) - 2400), 2400)]); return x * 10 ** (db / 20) / np.sqrt((e[e > e.max() * .12] ** 2).mean())
 def parla(X, a, b):                                        # dove la voce suona davvero: nelle pause la musica risale
