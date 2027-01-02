@@ -70,7 +70,7 @@ def frase_a(righe, extra=""):
     o = "".join(f'<span style="{"background:#D02F36;color:#F3EFE6;padding:0 16px" if f else ""}">{t}</span>' for t, f in righe)
     return f'<div {extra} class="a alto" data-w="1640" data-max="70" data-k="1.22" style="left:30px;top:990px;color:#0E0E0E;font-size:70px;display:flex;gap:22px">{o}</div>'
 def a2(t="LA PORTA", foto="scale2", sotto=None, cam=True):
-    sotto = sotto or f'''<div class="a" style="left:30px;top:1000px;color:#0E0E0E;font-size:25px;line-height:33px">broke kiddz · capodanno in diretta<br>Aprilia 41°35'N 12°39'E</div>
+    sotto = sotto or f'''<div class="a" style="left:30px;top:1000px;color:#0E0E0E;font-size:25px;line-height:33px">broke kiddz · capodanno in diretta<br>Civitella Roveto (AQ) 41°55'N 13°25'E</div>
     <div class="a" style="left:1290px;top:1002px">{barre(400,58)}</div>'''
     live = f'<img class="a" src="{img(foto)}" style="left:0;top:0;width:{LW}px;height:{LH}px">{GR}' if foto else ""
     return f'''{live}<div class="a carta" style="left:0;top:{LH}px;width:1920px;height:{1080-LH}px"></div><div class="a tr" style="left:0;top:{LH+8}px;width:{LW-20}px;border-top-width:4px"></div>{sotto}
