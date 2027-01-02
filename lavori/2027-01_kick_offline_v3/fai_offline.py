@@ -6,7 +6,7 @@ from scipy import ndimage as N
 D=Path(__file__).parent; B=D.parents[1]/'brand'; W,H=1920,1080
 NERO=np.array([11,10,9.]); CREMA=(243,238,227); VERDE=(83,252,24)
 # --- personaggio
-st=np.array(Image.open(D/'sorgenti/stella_sdraiata.png').convert('RGBA')); q=st.shape[1]/1300
+st=np.array(Image.open(D/'sorgenti/stella_kick.png').convert('RGBA')); q=st.shape[1]/1300
 yy,xx=np.mgrid[:st.shape[0],:st.shape[1]]/q
 st[((xx<129)&(yy>470))|((xx>1201)&(yy<560))]=0                      # righette del piano d'appoggio
 l,n=N.label(st[...,3]>100); st[...,3]=np.where(N.binary_dilation(l==1+np.argmax(N.sum(l>0,l,range(1,n+1))),iterations=3),st[...,3],0)
@@ -40,4 +40,4 @@ t.rectangle((x,96,x+474,206),fill=CREMA); t.text((x+237,151),'OFFLINE',font=F(88
 t.text((x,290),'BACK SOON',font=F(60),fill=CREMA,anchor='ls')
 t.text((x,350),'FOLLOW SO YOU',font=F(38),fill=CREMA,anchor='ls'); t.text((x,398),'DON’T MISS IT',font=F(38),fill=CREMA,anchor='ls')
 t.text((x,462),'kick.com/br0kekiddz',font=F(34,'Regular'),fill=(184,184,178),anchor='ls')
-im.convert('RGB').save(D/'kick_offline_v3_1920x1080.png',optimize=True)
+im.convert('RGB').save(D/'kick_offline_v4_1920x1080.png',optimize=True)
