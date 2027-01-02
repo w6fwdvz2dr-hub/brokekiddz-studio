@@ -26,12 +26,21 @@ Daniele non deve spiegare il metodo: **lo guida questa skill.** Ogni decisione s
 | 2 | Scrive il copione sopra la trascrizione (battuta + frase prima + chi la dice + frase dopo) | Copione: va bene / più cattivo / più corto / cambio queste battute |
 | 3 | Dà il testo pronto da incollare su ElevenLabs, in un blocco solo | Voce: genera lui e manda l'mp3 / quale voce usare |
 | 4 | Trascrive l'mp3 parola per parola, compila la scaletta (`esempio_narratore.py`), lancia `scripts/copione.py` finché ogni avviso è risolto o guardato | nessuno |
-| 5 | `scripts/narratore.py scaletta.py --prova`, 1-2 minuti | Musica alta/giusta/bassa · frasi da togliere · ritmo dei tagli |
+| 5 | `scripts/narratore.py scaletta.py --prova`: **un tratto continuo** di 1-2 minuti, mai pezzetti incollati (sembrano tagli sbagliati e si sente solo il narratore) | Musica alta/giusta/bassa · si sentono bene loro? · frasi da togliere |
 | 6 | `scripts/narratore.py scaletta.py`, controlli, consegna | Pubblico così / cambio questi minuti |
 
 Mai il video intero prima dell'ok al passo 5.
 
 **ElevenLabs:** piano gratis, solo uso non commerciale: credito "voce: elevenlabs.io" e monetizzazione spenta. Nel testo `[pause]`, `[long pause]`, `[whispers]`, `[annoyed]`; i nomi letti male si scrivono come si pronunciano.
+
+## Quanto parla
+**Serve a staccare una cosa dall'altra, non a commentare.** Nella Porchetta da 23 interventi (2:20) siamo scesi a 10 stacchi (1:27 su 18:50), e solo allora andava bene.
+- Sotto l'8% del video, almeno 45 secondi tra uno stacco e l'altro. `copione.py` lo controlla da solo.
+- **La voce annuncia, poi si vede.** Prima la battuta, poi il cartello del capitolo, poi la scena. "Ecco Skunk" dieci secondi dopo che Skunk è partito è sbagliato. Il fermo va **sull'ultimo fotogramma prima del cartello**, oppure sul primo di chi entra, prima che apra bocca. I tagli esatti si cercano fotogramma per fotogramma, e i cartelli si scrivono in `CAPITOLI` così `copione.py` controlla.
+- Posti giusti: cambio di scena, arriva uno nuovo, comincia una storia nuova, parte il pezzo. In più al massimo due gag col botta e risposta.
+- Via tutto quello che spiega ciò che si vede già.
+- **Apertura:** "In questo video…", poi **una ventina di secondi di scene vere** con il loro audio e la musica sotto, poi riparla una volta sola e stacca sul primo capitolo (campo `SOPRA`). **La seconda parte dà il contesto:** che giorno è, dove siamo, chi sono, cosa vogliono e cosa va storto. Chi non li conosce deve capire il video da lì. Mai tutta la presentazione di fila.
+- **Chiusura:** "Nelle prossime puntate di Scontrini… la porta!"
 
 ## Regole del copione
 - **È un telecronista che presenta quello che succede**, non un professore che commenta. "Ecco Skunk… che registra!" e poi si vede Skunk.
@@ -45,9 +54,16 @@ Mai il video intero prima dell'ok al passo 5.
 
 ## Immagine e suono
 - Nelle live si parla sempre: il narratore **blocca l'immagine**, non si sovrappone. Zoom secco sulla battuta. In alternativa clip extra della serata (`clip`).
-- **Musica sotto il narratore e tra una frase e l'altra, muta quando parlano loro.** Cambiare base ogni tanto: le basi dei loro pezzi, chiedendo il file o cercandolo sul Drive.
+- **Sotto il narratore c'è sempre musica**, anche in apertura e in chiusura: sale nelle sue pause, scende quando parla, muta quando parlano loro.
+- **Apertura con la base del pezzo che dà il titolo al video**, che torna più delle altre. Poi le altre basi loro (chiedere il file o cercarlo sul Drive), tensione o orchestra dove serve, ambient sulle facce perse: libreria CC0 di `editing-videos`, campo `('cc0:tension-22s', 2, 18, 1)`.
 - Base ricavata da un pezzo finito: `audio-separator … -m UVR-MDX-NET-Voc_FT.onnx`, poi un giro intero di battute (campo `musiche`). Cercare il tratto dove la voce è già assente (finale, intro).
 - Effetti: colpo basso sulla battuta, cassa sui soldi, campanello sulle facce perse, riverbero solo sulle parole finali.
+
+## Volumi
+- **Loro si devono sentire quanto il narratore:** lui sta al massimo 1-2 dB sopra. Gli script livellano tutti e due; si misura, non si va a occhio.
+- Musica a −17 dB nelle pause e −26 sotto la voce (`MUSICA_DB`). Più alta l'ha bocciata.
+- **La camera mobile è ovattata:** tratti in `PULISCI` come `'mobile'` (schiarisce e livella). Il microfono fisso come `'fissa'`. Le canzoni restano fuori. Se il telefono ha tagliato del tutto una parola, non si recupera: dirlo.
+- Se cambiano solo suoni e volumi: `--solo-audio`, le immagini non si rifanno.
 
 ## Sottotitoli
 - **Il dialetto stretto non si sottotitola:** Whisper inventa. Solo le frasi che detta lui, scritte come le dice lui.
@@ -59,5 +75,6 @@ Mai il video intero prima dell'ok al passo 5.
 - Con più voci insieme o un campione corto è un indizio, non una prova: guardare il fotogramma (labbra, microfono). Se resta il dubbio, si chiede a lui.
 
 ## Prima di consegnare
-Fotogramma di ogni fermo guardato · durata audio = durata video · volume tra −16 e −13 LUFS, picco sotto −1 dB · le battute ritrascritte dal file finale · capitoli ricalcolati · quello che non si può sentire (bestemmie, recitazione) detto chiaro a lui.
+Se il copione è ancora in discussione, non esportare il video intero. Consegna: copia leggera da telefono più qualità piena in zip a parti da 380 MB (limite della chat 400), con capitoli e crediti pronti da incollare.
+Fotogramma di ogni fermo guardato · durata audio = durata video · volume tra −16 e −13 LUFS, picco sotto −1 dB · le battute ritrascritte dal file finale · livello di loro prima e dopo ogni fermo vicino a quello del narratore · capitoli ricalcolati · quello che non si può sentire (bestemmie, recitazione) detto chiaro a lui.
 **Il repository è pubblico:** testi, copioni, audio e video della live non ci vanno mai.

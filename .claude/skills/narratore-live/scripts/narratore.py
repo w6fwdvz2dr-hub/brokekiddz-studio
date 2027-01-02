@@ -24,15 +24,44 @@ def cassa():
     for f in (1760, 2217): d = ding(f, .13); i = int(.14 * R); x[i:i + len(d)] += d[:len(x) - i]
     return x
 def soffio(): t = T(.4); return .3 * np.convolve(rng.standard_normal(len(t)), np.ones(14) / 14, 'same') * (t / .4) ** 2
-SUONI = dict(boom=boom, ding=ding, cassa=cassa)
+SUONI = dict(boom=lambda: .7 * boom(), ding=lambda: .8 * ding(), cassa=lambda: .85 * cassa())
 ir = rng.standard_normal((int(2.2 * R), 2)) * np.exp(-T(2.2) * 3.1)[:, None]; ir = np.stack([np.convolve(ir[:, c], np.ones(6) / 6, 'same') for c in (0, 1)], 1); ir[:int(.025 * R)] = 0; ir /= np.sqrt((ir ** 2).sum(0))
-def riv(x, g=.5):
-    n = 2 ** int(np.ceil(np.log2(len(x) + len(ir)))); X = np.fft.rfft(x, n); return g * np.stack([np.fft.irfft(X * np.fft.rfft(ir[:, c], n), n)[:len(x) + len(ir)] for c in (0, 1)], 1)
+def banda(x, lo, hi):
+    f = np.fft.rfftfreq(len(x), 1 / R); H = 1 / np.sqrt(1 + (lo / np.maximum(f, 1)) ** 4) / np.sqrt(1 + (f / hi) ** 4); return np.fft.irfft(np.fft.rfft(x, axis=0) * H[:, None], len(x), axis=0)
+ir = banda(ir, 260, 4800); ir /= np.sqrt((ir ** 2).sum(0))
+def riv(x, g=.46, coda=1.5):                               # parte 35 ms dopo, senza bassi ne' acuti, e si spegne prima che riparlino
+    n = 2 ** int(np.ceil(np.log2(len(x) + len(ir)))); X = np.fft.rfft(x, n); y = g * np.stack([np.fft.irfft(X * np.fft.rfft(ir[:, c], n), n)[:len(x) + len(ir)] for c in (0, 1)], 1)
+    y = np.concatenate([np.zeros((int(.035 * R), 2)), y]); i = len(x); y = y[:i + int(coda * R)]; y[i:] *= (np.linspace(1, 0, len(y) - i) ** 1.3)[:, None]; return y
 def eco(x):
     o = np.zeros((len(x) + int(1.2 * R), 2)); o[:len(x)] += x[:, None]
-    for j, (d, g) in enumerate(((.13, .34), (.27, .2), (.42, .11))): i = int(d * R); o[i:i + len(x), j % 2] += g * x; o[i:i + len(x), 1 - j % 2] += g * .5 * x
-    q = riv(x, .3); m = min(len(q), len(o)); o[:m] += q[:m]; return o
+    for j, (d, g) in enumerate(((.13, .26), (.27, .15), (.42, .08))): i = int(d * R); o[i:i + len(x), j % 2] += g * x; o[i:i + len(x), 1 - j % 2] += g * .5 * x
+    q = riv(x, .22); m = min(len(q), len(o)); o[:m] += q[:m]; return o
+# volumi: il narratore sta 1-2 dB sopra di loro, non di piu'
+LIV = dict(n=-13, s=-14, d=-12.5); LIVE_DB = -13; SU, GIU = C.get('MUSICA_DB', (-17, -26))
+def pari(x, db):
+    e = np.array([np.sqrt((x[k:k + 2400] ** 2).mean()) for k in range(0, max(1, len(x) - 2400), 2400)]); return x * 10 ** (db / 20) / np.sqrt((e[e > e.max() * .12] ** 2).mean())
+def parla(X, a, b):                                        # dove la voce suona davvero: nelle pause la musica risale
+    k = 480; x = X[int(a * R):int(b * R)]; o = []
+    for i in np.flatnonzero(np.sqrt((x[:len(x) // k * k].reshape(-1, k) ** 2).mean(1)) > .012):
+        if o and i * .01 - o[-1][1] < .4: o[-1][1] = i * .01 + .01
+        else: o.append([i * .01, i * .01 + .01])
+    return o
+def sotto(m, dur, voci, fi=.03, fo=.3):                    # musica sotto il narratore
+    m = np.tile(m, (int(dur * R) // len(m) + 1, 1))[:int(dur * R)]; t = np.arange(len(m)) / R; k = np.zeros(len(m))
+    for a, b in voci: k = np.maximum(k, np.clip((t - a + .1) / .1, 0, 1) * np.clip((b + .15 - t) / .15, 0, 1))
+    return env(m * (10 ** ((SU + (GIU - SU) * k) / 20))[:, None], fi, fo)
+# pulizia della voce della live: la camera mobile e' ovattata, il microfono fisso va solo livellato
+PULITO = dict(mobile='highpass=f=95,afftdn=nr=8:nf=-48,equalizer=f=600:t=o:w=1.2:g=-3,equalizer=f=3200:t=o:w=1.4:g=5,highshelf=f=6000:g=4,dynaudnorm=f=300:g=9:m=4:p=0.8:r=0.15:t=0.006,acompressor=threshold=0.14:ratio=2.5:attack=8:release=160,deesser=i=0.25',
+              fissa='highpass=f=80,dynaudnorm=f=300:g=9:m=4:p=0.8:r=0.18:t=0.006,acompressor=threshold=0.15:ratio=2.5:attack=8:release=160')
+def pulisci(A, a, b, come):
+    i, j = int(a * R), min(len(A), int(b * R)); z = A[i:j]
+    o = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '2', '-i', '-', '-af', PULITO[come], '-ar', str(R), '-f', 'f32le', '-'], input=z.astype('float32').tobytes(), capture_output=True, check=True).stdout, 'float32').astype(float).reshape(-1, 2)
+    o = np.pad(o, ((0, max(0, len(z) - len(o))), (0, 0)))[:len(z)]; o = o * 10 ** (LIVE_DB / 20) / max(1e-4, np.percentile(np.sqrt((o[:len(o) // 2400 * 2400].mean(1).reshape(-1, 2400) ** 2).mean(1)), 85))
+    w = env(np.ones(len(z)), .04, .04)[:, None]; return i, j, o * w + z * (1 - w)
+LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../editing-videos/library/music/music-')
 def giro(f, a, dur, k, x=2400):
+    if k == 1:                                             # brano intero o libreria CC0 ('cc0:tension-22s')
+        y = suono(LIB + f[4:] + '.mp3' if f.startswith('cc0:') else f)[int(a * R):int((a + dur) * R)]; return y / np.sqrt((y ** 2).mean())
     Y = suono(f); m = round(dur * R); g = np.median(np.stack([Y[round((a + i * dur) * R):round((a + i * dur) * R) + m + x] for i in range(k)]), 0)
     r = np.linspace(0, 1, x)[:, None]; g[:x] = g[:x] * r + g[m:m + x] * (1 - r); g = g[:m]; return g / np.sqrt((g ** 2).mean())
 
@@ -49,6 +78,8 @@ for p in P: p['s'] = nuovo(p['f']) / F
 
 def audio():
     A = suono(V); MU = {k: giro(*v) for k, v in C['MUSICHE'].items()}; primo = next(iter(MU), None)
+    with ThreadPoolExecutor(4) as ex:
+        for i, j, o in list(ex.map(lambda q: pulisci(A, *q), C.get('PULISCI', []))): A[i:j] = o
     VO = {k: suono(f, 'highpass=f=55,rubberband=pitch=0.965,bass=g=3:f=130,equalizer=f=3500:t=q:w=1:g=2.5,acompressor=threshold=0.1:ratio=3:attack=8:release=140:makeup=2,loudnorm=I=-13.5:TP=-1.5:LRA=7', 1)[:, 0] for k, f in C['VOCI'].items()}
     tratti = C.get('TRASCRIZIONE') and os.path.exists(C['TRASCRIZIONE']) and json.load(open(C['TRASCRIZIONE']))
     if tratti and primo:                                   # musica solo nei vuoti: muta quando parlano
@@ -57,6 +88,8 @@ def audio():
             a, b = q, s['a']; q = max(q, s['b'])
             if b - a > 1.3 and not any(x < b and a < y for x, y in C['MUTO']) and not any(a - .6 < p['e']['t'] < b + .6 for p in P):
                 x = np.tile(MU[primo], (int((b - a) * R) // len(MU[primo]) + 1, 1))[:int((b - a) * R)] * 10 ** (-19 / 20); i = int(a * R); x = env(x, .12, .12)[:len(A) - i]; A[i:i + len(x)] += x
+    for o in C.get('SOPRA', []):                           # abbassa loro mentre il narratore parla sopra le scene
+        a, b = o['t'] - .1, o['t'] + o['p'][-1][1] - o['p'][0][0] + .1; t = np.arange(len(A)) / R; A *= (1 - .82 * np.clip((t - a + .25) / .25, 0, 1) * np.clip((b + .35 - t) / .35, 0, 1))[:, None]
     pz, q = [], 0
     for p in P: pz += [env(A[round(q / F * R):round(p['f'] / F * R)], .008, .02), np.zeros((round(p['d'] / F * R), 2))]; q = p['f']
     pz += [A[round(q / F * R):], np.zeros((round(CODA * R), 2))]; L = np.concatenate(pz); M = np.zeros((len(L) + 5 * R, 2))
@@ -66,16 +99,24 @@ def audio():
         if e.get('rip'):
             x = A[int(e['rip'][0] * R):][:round(d * R)]; add(env(x, .015, .015) * min(2.2, .16 / max(.02, np.sqrt((x ** 2).mean()))), s); continue
         X, o = VO[e['v']], e['p'][0][0]; T0 = s + PRE
-        if primo:
-            m = MU[e.get('m', primo)]; m = np.tile(m, (int((d + .25) * R) // len(m) + 1, 1))[:int((d + .25) * R)]; t = np.arange(len(m)) / R; k = np.zeros(len(m))
-            for a, b, _ in e['p']: k = np.maximum(k, np.clip((t - (PRE + a - o) + .1) / .1, 0, 1) * np.clip((PRE + b - o + .15 - t) / .15, 0, 1))
-            add(env(m * (10 ** ((-17 - 6.5 * k) / 20))[:, None], .03, .3), s)
-        for a, b, modo in e['p']: x = env(X[int(a * R):int(b * R)]); add(eco(x * 1.05) if modo == 'd' else x * (.92 if modo == 's' else 1), T0 + a - o)
+        if primo: add(sotto(MU[e.get('m', primo)], d + .25, [(PRE + a - o + u, PRE + a - o + v) for a, b, _ in e['p'] for u, v in parla(X, a, b)]), s)
+        for a, b, modo in e['p']: x = pari(env(X[int(a * R):int(b * R)]), LIV[modo]); add(eco(x) if modo == 'd' else x, T0 + a - o)
         for a, b in e.get('r', []): add(riv(env(X[int(a * R):int(b * R)], .02, .05)), T0 + a - o)
         for a, k in e.get('e', []): add(SUONI[k](), T0 + a - o - (.03 if k == 'boom' else 0))
+    for e in C.get('SOPRA', []):
+        X, o = VO[e['v']], e['p'][0][0]; T0 = nuovo(round(e['t'] * F)) / F + (e['t'] - round(e['t'] * F) / F)
+        for a, b, modo in e['p']: add(pari(env(X[int(a * R):int(b * R)]), LIV[modo]), T0 + a - o)
+        for a, b in e.get('r', []): add(riv(env(X[int(a * R):int(b * R)], .02, .05)), T0 + a - o)
+        for a, k in e.get('e', []): add(SUONI[k](), T0 + a - o)
+        if primo and e.get('musica'):                      # (da, a) secondi del montaggio
+            u, v = e['musica']; u1 = nuovo(round(u * F)) / F; add(sotto(MU[e.get('m', primo)], v - u, [(T0 - u1 + a - o + p, T0 - u1 + a - o + q) for a, b, _ in e['p'] for p, q in parla(X, a, b)], .05, .8), u1)
     X = L + M[:len(L)]; h = 240; q = np.maximum.reduceat(np.abs(X).max(1), np.arange(0, len(X), h)); q = np.array([q[max(0, i - 3):i + 4].max() for i in range(len(q))])
     k = np.convolve(np.pad(np.minimum(1, .8 / np.maximum(q, 1e-6)), 3, 'edge'), np.ones(7) / 7, 'valid'); X = (X * np.interp(np.arange(len(X)), np.arange(len(k)) * h + h / 2, k)[:, None]).clip(-.85, .85)
-    w = wave.open(LAV + '/mix.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((X * 32767).astype('<i2').tobytes()); w.close(); return len(A) / R
+    def scrivi(X): w = wave.open(LAV + '/mix.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((X * 32767).astype('<i2').tobytes()); w.close()
+    scrivi(X); m = subprocess.run(['ffmpeg', '-hide_banner', '-i', LAV + '/mix.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    l = float(m.rsplit('I:', 1)[1].split()[0])              # volume totale: mai sopra -13.5 LUFS
+    if l > -13.5: scrivi(X * 10 ** ((-13.5 - l) / 20))
+    print('volume', min(l, -13.5), 'LUFS'); return len(A) / R
 
 # ---------- video ----------
 ENC = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-threads', '1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-video_track_timescale', '15360']
@@ -115,30 +156,30 @@ def rendi(z):
     c = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', o], capture_output=True, text=True).stdout.strip().strip(',')); assert c == n, (tipo, a, c, n)
     open(o + '.ok', 'w').close(); return o
 tipo = lambda e: 'r' if e.get('rip') else 'k' if e.get('clip') else 'f'
+def combacia(out):                                         # il file prende il suo nome solo se audio e video durano uguale
+    d = [float(x) for x in subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=duration', '-of', 'csv=p=0', out + '.n.mp4'], capture_output=True, text=True).stdout.replace(',', ' ').split()]
+    assert len(d) == 2 and abs(d[0] - d[1]) < .1, ('audio e video non durano uguale', d); os.replace(out + '.n.mp4', out)
 def unisci(G, suoni, out, *enc):
     with ThreadPoolExecutor(4) as ex: L = list(ex.map(rendi, G))
-    open(LAV + '/l.txt', 'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in L)); ff('-f', 'concat', '-safe', 0, '-i', LAV + '/l.txt', '-i', suoni, '-map', '0:v', '-map', '1:a', *enc, '-movflags', '+faststart', out)
+    open(LAV + '/l.txt', 'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in L)); ff('-f', 'concat', '-safe', 0, '-i', LAV + '/l.txt', '-i', suoni, '-map', '0:v', '-map', '1:a', *enc, '-movflags', '+faststart', out + '.n.mp4'); combacia(out)
 
 if __name__ == '__main__':
-    dur = audio(); fine = round(dur * F)
+    nf = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', V], capture_output=True, text=True).stdout.strip().strip(','))
+    dur = audio(); fine = min(round(dur * F), nf)
     for p in P: print(f"{int(p['s'] // 60)}:{p['s'] % 60:04.1f}  evento {p['n']}  {p['d'] / F:.1f}s")
     print('durata finale', round(nuovo(fine) / F + CODA, 1))
-    if '--prova' in sys.argv:
-        G, W = [], []
-        for p in P:
-            if p['n'] not in C['PROVA']: continue
-            # un botta e risposta (eventi attaccati) va nella prova tutto insieme
-            a, b = max(0, p['f'] - 180), p['f'] + 90; grp = [q for q in P if a <= q['f'] <= b and abs(q['f'] - p['f']) <= 3]
-            s0 = nuovo(a) / F; q = a
-            for g in grp: G += ([('v', q, g['f'])] if g['f'] > q else []) + [(tipo(g['e']), g['f'], g)]; q = g['f']
-            G.append(('v', q, b)); W.append((s0, (b - a + sum(g['d'] for g in grp)) / F))
-        w = wave.open(LAV + '/mix.wav'); o = wave.open(LAV + '/mixp.wav', 'wb'); o.setparams(w.getparams())
-        for s, d in W: w.setpos(round(s * R)); o.writeframes(w.readframes(round(d * R)))
-        o.close(); unisci(G, LAV + '/mixp.wav', LAV + '/PROVA.mp4', '-vf', 'scale=1280:720', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-c:a', 'aac', '-b:a', '192k'); print(LAV + '/PROVA.mp4')
-    elif '--solo-audio' not in sys.argv:
-        G, q = [], 0
-        for p in P + [dict(f=fine, e=None)]:
-            n = max(1, round((p['f'] - q) / 2400)); t = [q + (p['f'] - q) * i // n for i in range(n + 1)]; G += [('v', a, b) for a, b in zip(t, t[1:]) if b > a]; q = p['f']
+    def scaletta(a, b):                                    # pezzi a griglia fissa: se togli un evento si rifa' solo quello che lo tocca
+        G, q = [], a
+        for p in [p for p in P if a < p['f'] < b] + [dict(f=b, e=None)]:
+            t = [q] + [x for x in range((q // 2400 + 1) * 2400, p['f'], 2400)] + [p['f']]; G += [('v', x, y) for x, y in zip(t, t[1:]) if y > x]; q = p['f']
             if p['e']: G.append((tipo(p['e']), p['f'], p))
-        if CODA: G.append(('c', fine - 5, round(CODA * F)))
+        return G
+    if '--prova' in sys.argv:                              # un tratto continuo, come nel video vero
+        a, b = (round(x * F) for x in C['PROVA']); b = min(b, fine); w = wave.open(LAV + '/mix.wav'); o = wave.open(LAV + '/mixp.wav', 'wb'); o.setparams(w.getparams())
+        w.setpos(round(nuovo(a) / F * R)); o.writeframes(w.readframes(round((b - a + sum(p['d'] for p in P if a < p['f'] < b)) / F * R))); o.close()
+        unisci(scaletta(a, b), LAV + '/mixp.wav', LAV + '/PROVA.mp4', '-vf', 'scale=1280:720', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-c:a', 'aac', '-b:a', '192k'); print(LAV + '/PROVA.mp4')
+    elif '--solo-audio' in sys.argv:                       # cambia il suono nel video gia' montato, senza rifare le immagini
+        if os.path.exists(C['OUT']): ff('-i', C['OUT'], '-i', LAV + '/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', C['OUT'] + '.n.mp4'); combacia(C['OUT']); print(C['OUT'])
+    else:
+        G = scaletta(0, fine) + ([('c', fine - 5, round(CODA * F))] if CODA else [])
         unisci(G, LAV + '/mix.wav', C['OUT'], '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k'); print(C['OUT'])
