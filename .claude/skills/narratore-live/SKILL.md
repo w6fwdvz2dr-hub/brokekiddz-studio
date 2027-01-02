@@ -36,7 +36,7 @@ Mai il video intero prima dell'ok al passo 5.
 ## Quanto parla
 **Serve a staccare una cosa dall'altra, non a commentare.** Nella Porchetta da 23 interventi (2:20) siamo scesi a 10 stacchi (1:27 su 18:50), e solo allora andava bene.
 - Sotto l'8% del video, almeno 45 secondi tra uno stacco e l'altro. `copione.py` lo controlla da solo.
-- **La voce annuncia, poi si vede.** Prima la battuta, poi il cartello del capitolo, poi la scena. "Ecco Skunk" dieci secondi dopo che Skunk è partito è sbagliato. Il fermo va **sull'ultimo fotogramma prima del cartello**, oppure sul primo di chi entra, prima che apra bocca. I tagli esatti si cercano fotogramma per fotogramma, e i cartelli si scrivono in `CAPITOLI` così `copione.py` controlla.
+- **Cambio di capitolo: la voce parla SUL cartello.** Il cartello entra, resta fermo finche' la frase e' finita, si strappa e parte subito la scena: dice "si magna" e si mangia. Il fermo va sul cartello gia' posato (circa 1,5 s dopo che e' entrato), senza altri annunci prima: nell'evento metti `cartello=1`, che toglie zoom e lampo. Per chi entra a meta' capitolo il fermo va sul suo primo fotogramma, prima che apra bocca. I tagli esatti si cercano fotogramma per fotogramma, e i cartelli si scrivono in `CAPITOLI` così `copione.py` controlla.
 - Posti giusti: cambio di scena, arriva uno nuovo, comincia una storia nuova, parte il pezzo. In più al massimo due gag col botta e risposta.
 - Via tutto quello che spiega ciò che si vede già.
 - **Apertura:** "In questo video…", poi **una ventina di secondi di scene vere** con il loro audio e la musica sotto, poi riparla una volta sola e stacca sul primo capitolo (campo `SOPRA`). **La seconda parte dà il contesto:** che giorno è, dove siamo, chi sono, cosa vogliono e cosa va storto. Chi non li conosce deve capire il video da lì. Mai tutta la presentazione di fila.
@@ -83,7 +83,7 @@ Fotogramma di ogni fermo guardato · durata audio = durata video · volume tra �
 - Ogni persona ha la targhetta **alla prima inquadratura in cui si riconosce**, non quando comincia a cantare.
 - Se il narratore la presenta, la targhetta esce **mentre dice il nome**, dentro il fermo immagine, e continua quando il video riparte.
 - Prima di esportare guarda un fotogramma all'ingresso di ognuno: se la targhetta arriva dopo, e' sbagliata. Togli quelle vecchie in ritardo, mai due per la stessa entrata.
-- Ogni capitolo ha il suo annuncio prima del cartello. Se nelle voci registrate ne manca uno, chiedi quella frase insieme alle altre, in un blocco solo.
+- Ogni capitolo ha il suo annuncio sopra il cartello. Se nelle voci registrate ne manca uno, chiedi quella frase insieme alle altre, in un blocco solo.
 
 ## Voce e immagine combaciano (controllo obbligatorio)
 - Quando il narratore nomina una persona o una cosa, **si vede quella** in quel momento. Vale anche per le clip sopra cui parla e per l'apertura: una immagine per ogni frase.

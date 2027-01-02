@@ -23,7 +23,7 @@ for i, e in enumerate(C['EVENTI']):
 # la voce annuncia, poi parte il capitolo
 for c in C.get('CAPITOLI', []):
     for e in C['EVENTI']:
-        if e.get('p') and .3 < e['t'] - c < 15: print(f"   !! {int(e['t'] // 60)}:{e['t'] % 60:04.1f} arriva {e['t'] - c:.0f} s dopo il cartello di {int(c // 60)}:{c % 60:04.1f}: spostalo subito prima"); err += 1
+        if e.get('p') and (-3 < e['t'] - c < .8 or 2.2 < e['t'] - c < 15): print(f"   !! {int(e['t'] // 60)}:{e['t'] % 60:04.1f} e' a {e['t'] - c:+.1f} s dal cartello di {int(c // 60)}:{c % 60:04.1f}: mettilo sul cartello posato, 1-2 s dopo che entra"); err += 1
 # quanto parla: deve staccare una cosa dall'altra, non riempire
 V = [(e['t'], sum(b - a for a, b, _ in e['p'])) for e in C['EVENTI'] + C.get('SOPRA', []) if e.get('p')]; V.sort(); tot = sum(d for _, d in V)
 fine = max(s['b'] for s in T); print(f"\nIl narratore parla {tot:.0f} s su {fine:.0f} ({100 * tot / fine:.0f}%), {len(V)} volte")

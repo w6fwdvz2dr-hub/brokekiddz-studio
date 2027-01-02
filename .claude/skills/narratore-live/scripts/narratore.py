@@ -146,7 +146,7 @@ def rendi(z):
         q = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '60', '-i', '-', '-vf', 'scale=out_color_matrix=bt709,setsar=1', *ENC, o], stdin=subprocess.PIPE)
         for k in range(n):
             b = im
-            if tipo == 'f':
+            if tipo == 'f' and not e.get('cartello'):      # il cartello resta intero e immobile
                 u = [z for z in Z if z[0] <= k]; k0, c, s = u[-1] if u else (0, Z[0][1] if Z else (LW / 2, LH / 2), 1); s *= 1 + .05 * (k - k0) / n; w, h = LW / s, LH / s; x0 = min(max(c[0] - w / 2, 0), LW - w); y0 = min(max(c[1] - h / 2, 0), LH - h)
                 l = cv2.warpAffine(im[:LH, :LW], np.float32([[s, 0, -x0 * s], [0, s, -y0 * s]]), (LW, LH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 if k < 5: l = cv2.addWeighted(l, 1, np.full_like(l, 255), .5 * (1 - k / 5), 0)
