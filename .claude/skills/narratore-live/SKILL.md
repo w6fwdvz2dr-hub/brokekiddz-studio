@@ -78,3 +78,9 @@ Mai il video intero prima dell'ok al passo 5.
 Se il copione è ancora in discussione, non esportare il video intero. Consegna: copia leggera da telefono più qualità piena in zip a parti da 380 MB (limite della chat 400), con capitoli e crediti pronti da incollare.
 Fotogramma di ogni fermo guardato · durata audio = durata video · volume tra −16 e −13 LUFS, picco sotto −1 dB · le battute ritrascritte dal file finale · livello di loro prima e dopo ogni fermo vicino a quello del narratore · capitoli ricalcolati · quello che non si può sentire (bestemmie, recitazione) detto chiaro a lui.
 **Il repository è pubblico:** testi, copioni, audio e video della live non ci vanno mai.
+
+## Targhette coi nomi
+- Ogni persona ha la targhetta **alla prima inquadratura in cui si riconosce**, non quando comincia a cantare.
+- Se il narratore la presenta, la targhetta esce **mentre dice il nome**, dentro il fermo immagine, e continua quando il video riparte.
+- Prima di esportare guarda un fotogramma all'ingresso di ognuno: se la targhetta arriva dopo, e' sbagliata. Togli quelle vecchie in ritardo, mai due per la stessa entrata.
+- Ogni capitolo ha il suo annuncio prima del cartello. Se nelle voci registrate ne manca uno, chiedi quella frase insieme alle altre, in un blocco solo.
