@@ -10,5 +10,7 @@ Posizione delle camere: selezionala, **Ctrl+E**, allineamento in alto a sinistra
 | `1_camera_con_zaza_cam` | 0, 0 · 1728x972 | 0, 710 · 463x262 | layout, zaza cam, camera |
 | `2_zaza_cam_grande` | 1380, 754 · 480x270 | 0, 0 · 1920x1080 | layout, camera, zaza cam |
 | `3_due_camere` | 40, 210 · 900x506 | 980, 210 · 900x506 | layout, poi le due camere |
+| `4_solo_zaza_cam_riquadro` | 0, 0 · 1920x1080 | 0, 790 · 516x290 | layout, zaza cam, camera |
+| `5_solo_zaza_cam_intera` | nessuna | 0, 0 · 1920x1080 | layout, zaza cam |
 
 `fai_layout.py` li rigenera: testi del nastro in `NASTRO`.

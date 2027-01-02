@@ -45,6 +45,9 @@ L3=f'''<div id="fg" class="a" style="inset:0"><div class="a c" style="inset:0;cl
 <div class="a riga" style="left:40px;width:900px;top:732px;font-size:38px"><span>1 x camera</span><span>0,00 €</span></div><div class="a riga" style="left:980px;width:900px;top:732px;font-size:38px"><span>1 x ZAZA CAM</span><span>0,00 €</span></div>
 <div class="a tr" style="left:40px;right:40px;top:796px"></div><img class="a" src="{WM}" style="left:40px;top:822px;width:506px"><div class="a tr" style="left:0;right:0;top:978px;border-top-width:4px"></div>
 <div class="a" style="left:600px;right:40px;top:826px;font-size:104px;line-height:130px;letter-spacing:-.06em;white-space:nowrap">kick.com/<span class="r">br0kekiddz</span></div>{nastro("left:0;top:994px;width:1920px;font-size:46px;line-height:64px")}</div>'''
+# --- 4 e 5: solo zaza cam, senza il resto
+L4=f'''<div class="a" style="left:0;top:738px;width:524px;height:342px;overflow:hidden"><div id="zz" class="a" style="inset:0"><div class="a" style="left:0;top:46px;width:522px;height:296px;border:6px solid #E4DFCA;border-left:0;border-bottom:0"></div><div class="a c" style="left:0;top:0;padding:4px 20px 4px 24px;font-size:31px">ZAZA CAM <span class="r rec">●</span></div></div></div>'''
+L5=f'''<div id="su" class="a c" style="left:0;top:48px;padding:6px 30px 6px 48px;font-size:52px;letter-spacing:-.03em">ZAZA CAM <span class="r rec">●</span></div>'''
 JS="""const q=s=>document.querySelectorAll(s),$=s=>document.querySelector(s),lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),z=v=>String(v).padStart(2,'0');
 const carta=(t,d)=>{const n=Math.round(d*10),p=lim(t/d)*n,i=Math.floor(p);return lim((i+lim((p-i)*1.5))/n)},mv=(s,f)=>{const e=$(s);if(e)e.style.transform=f};
 let L=0;function vai(t,ms){const d=new Date(ms),o=[d.getHours(),d.getMinutes(),d.getSeconds()].map(z).join(':'),g=[z(d.getDate()),z(d.getMonth()+1),d.getFullYear()].join('.');
@@ -52,16 +55,17 @@ let L=0;function vai(t,ms){const d=new Date(ms),o=[d.getHours(),d.getMinutes(),d
  const n=$('#nas');if(n){L=L||n.offsetWidth/2;n.style.transform=`translateX(${-(t*110%L)}px)`}
  q('.sb').forEach(e=>{const w=e.offsetWidth/2;e.style.transform=`translateX(${-(carta(t%2,.4)+Math.floor(t/2))*40%w}px)`});
  mv('#giu',`translateX(${Math.round(-1920*(1-carta(t-.1,.6)))}px)`);mv('#des',`translateY(${Math.round(-1080*(1-carta(t-.1,.6)))}px)`);mv('#zz',`translateY(${Math.round(310*(1-carta(t-.6,.4)))}px)`);
- const s=`translateY(${Math.round(-116*(1-carta(t-.1,.3)))}px)`;mv('#su',s);mv('#su2',s);mv('#cam',`translateY(${Math.round(380*(1-carta(t-.4,.4)))}px)`);mv('#fg',`translateY(${Math.round(-1080*(1-carta(t,.5)))}px)`);
+ const s=`translateY(${Math.round(-130*(1-carta(t-.1,.3)))}px)`;mv('#su',s);mv('#su2',s);mv('#cam',`translateY(${Math.round(380*(1-carta(t-.4,.4)))}px)`);mv('#fg',`translateY(${Math.round(-1080*(1-carta(t,.5)))}px)`);
  const p=$('#ps');if(p){const c=t%16,a=Math.ceil(lim((c-1)/.35)*7)/7,b=Math.ceil(lim((c-9)/.35)*7)/7;p.style.clipPath=`inset(0 ${100*(1-a)}% 0 ${100*b}%)`}}
 if(!window.PROVA)document.fonts.ready.then(()=>{const t0=performance.now();(function g(){vai((performance.now()-t0)/1000,Date.now());requestAnimationFrame(g)})()})"""
-T={'1':('1_camera_con_zaza_cam',L1,(0,0,1728,972),(0,710,463,262)),'2':('2_zaza_cam_grande',L2,(1380,754,480,270),(0,0,1920,1080)),'3':('3_due_camere',L3,(40,210,900,506),(980,210,900,506))}
+T={'1':('1_camera_con_zaza_cam',L1,(0,0,1728,972),(0,710,463,262)),'2':('2_zaza_cam_grande',L2,(1380,754,480,270),(0,0,1920,1080)),'3':('3_due_camere',L3,(40,210,900,506),(980,210,900,506)),
+ '4':('4_solo_zaza_cam_riquadro',L4,(0,0,1920,1080),(0,790,516,290)),'5':('5_solo_zaza_cam_intera',L5,None,(0,0,1920,1080))}
 pag=lambda n,prova='':f'<!doctype html><html lang="it"><meta charset="utf-8"><title>{n}</title><style>{CSS}</style><body>{[x[1] for x in T.values() if x[0]==n][0]}<script>{prova}{JS}</script></body></html>'
 if len(sys.argv)<2:
     for n,*_ in T.values(): (D/f'{n}.html').write_text(pag(n))
 else:
     from playwright.sync_api import sync_playwright
-    n,_,c1,c2=T[sys.argv[2]]; v1,v2,out=sys.argv[3:6]; f=D/f'_{n}.html'; f.write_text(pag(n,'window.PROVA=1;')); DUR=6; FPS=30
+    n,_,c1,c2=T[sys.argv[2]]; v1,v2,out=sys.argv[3:6]; f=D/f'_{n}.html'; f.write_text(pag(n,'window.PROVA=1;')); DUR=4 if c1 is None else 6; FPS=30; c1=c1 or (0,0,1920,1080)
     sc=lambda i,c,o:f"[{i}:v]scale={c[2]}:{c[3]}:force_original_aspect_ratio=increase,crop={c[2]}:{c[3]},fps={FPS},setsar=1[{o}]"
     giro=[('a',c1),('b',c2)] if sys.argv[2]!='2' else [('b',c2),('a',c1)]
     fc=';'.join([f'color=black:1920x1080:r={FPS}:d={DUR}[k]',sc(0,c1,'a'),sc(1,c2,'b'),f"[k][{giro[0][0]}]overlay={giro[0][1][0]}:{giro[0][1][1]}[x]",f"[x][{giro[1][0]}]overlay={giro[1][1][0]}:{giro[1][1][1]}[y]",'[y][2:v]overlay=format=auto,format=yuv420p[o]'])

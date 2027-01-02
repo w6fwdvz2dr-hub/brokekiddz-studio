@@ -11,6 +11,6 @@ let L=0;function vai(t,ms){const d=new Date(ms),o=[d.getHours(),d.getMinutes(),d
  const n=$('#nas');if(n){L=L||n.offsetWidth/2;n.style.transform=`translateX(${-(t*110%L)}px)`}
  q('.sb').forEach(e=>{const w=e.offsetWidth/2;e.style.transform=`translateX(${-(carta(t%2,.4)+Math.floor(t/2))*40%w}px)`});
  mv('#giu',`translateX(${Math.round(-1920*(1-carta(t-.1,.6)))}px)`);mv('#des',`translateY(${Math.round(-1080*(1-carta(t-.1,.6)))}px)`);mv('#zz',`translateY(${Math.round(310*(1-carta(t-.6,.4)))}px)`);
- const s=`translateY(${Math.round(-116*(1-carta(t-.1,.3)))}px)`;mv('#su',s);mv('#su2',s);mv('#cam',`translateY(${Math.round(380*(1-carta(t-.4,.4)))}px)`);mv('#fg',`translateY(${Math.round(-1080*(1-carta(t,.5)))}px)`);
+ const s=`translateY(${Math.round(-130*(1-carta(t-.1,.3)))}px)`;mv('#su',s);mv('#su2',s);mv('#cam',`translateY(${Math.round(380*(1-carta(t-.4,.4)))}px)`);mv('#fg',`translateY(${Math.round(-1080*(1-carta(t,.5)))}px)`);
  const p=$('#ps');if(p){const c=t%16,a=Math.ceil(lim((c-1)/.35)*7)/7,b=Math.ceil(lim((c-9)/.35)*7)/7;p.style.clipPath=`inset(0 ${100*(1-a)}% 0 ${100*b}%)`}}
 if(!window.PROVA)document.fonts.ready.then(()=>{const t0=performance.now();(function g(){vai((performance.now()-t0)/1000,Date.now());requestAnimationFrame(g)})()})</script></body></html>
