@@ -11,10 +11,6 @@ yy,xx=np.mgrid[:st.shape[0],:st.shape[1]]/q
 st[((xx<129)&(yy>470))|((xx>1201)&(yy<560))]=0                      # righette del piano d'appoggio
 l,n=N.label(st[...,3]>100); st[...,3]=np.where(N.binary_dilation(l==1+np.argmax(N.sum(l>0,l,range(1,n+1))),iterations=3),st[...,3],0)
 st=Image.fromarray(st)
-L=np.array(Image.open(B/'live_kick/schermata_base.webp').convert('RGB')).astype(float)[335:705,1035:1805].min(2)   # B* approvato
-a=np.pad(np.clip((L-135)/90,0,1),30); nb=N.binary_fill_holes(a>.5); bordo=np.clip(15-N.distance_transform_edt(~nb)+.5,0,1)   # bianco col bordo nero
-c=(a*255+(1-a)*10)[...,None].repeat(3,2); b=Image.fromarray(np.dstack([c,np.maximum(a,bordo)*255]).astype('uint8'),'RGBA')
-b=b.crop(b.getchannel('A').getbbox()); lw=round(200*q); b=b.resize((lw,round(b.height*lw/b.width)),Image.LANCZOS); st.alpha_composite(b,(round(384*q),round(366*q)))
 TOP=612; k=1.12; ox=-80; st=st.resize((round(1300*k),round(1300*k*st.height/st.width)),Image.LANCZOS); oy=round(TOP-507*k)
 pg=Image.new('RGBA',(W,H)); pg.paste(st,(ox,oy)); al=np.array(pg)[...,3]/255.; pieno=al>=.5
 # --- linee che si allargano dalla sagoma
@@ -40,4 +36,4 @@ t.rectangle((x,96,x+474,206),fill=CREMA); t.text((x+237,151),'OFFLINE',font=F(88
 t.text((x,290),'BACK SOON',font=F(60),fill=CREMA,anchor='ls')
 t.text((x,350),'FOLLOW SO YOU',font=F(38),fill=CREMA,anchor='ls'); t.text((x,398),'DON’T MISS IT',font=F(38),fill=CREMA,anchor='ls')
 t.text((x,462),'kick.com/br0kekiddz',font=F(34,'Regular'),fill=(184,184,178),anchor='ls')
-im.convert('RGB').save(D/'kick_offline_v4_1920x1080.png',optimize=True)
+im.convert('RGB').save(D/'kick_offline_v5_1920x1080.png',optimize=True)

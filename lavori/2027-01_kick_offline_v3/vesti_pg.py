@@ -37,33 +37,33 @@ NE=(16,13,12); lin=lambda pts,w,c=NE:(dr.line(pts,fill=c,width=round(w*K/2),join
 def poly(pts,c): dr.polygon(pts,fill=c)
 U=np.linspace(-1,1,80)
 # cappellino
-f=loc(745,405,13); hw=318; arco=lambda u:30*(1-u*u)
-cup=lambda k:[f(hw*.955*k*np.sign(np.cos(t))*abs(np.cos(t))**.78,105+(318*k)*np.sin(t)**.86) for t in np.linspace(np.pi,0,90)]
+f=loc(745,405,13); hw=385; arco=lambda u:30*(1-u*u)
+cup=lambda k:[f(hw*.955*k*np.sign(np.cos(t))*abs(np.cos(t))**.78,105+(342*k)*np.sin(t)**.86) for t in np.linspace(np.pi,0,90)]
 poly(cup(1)+[f(hw*.95,80),f(-hw*.95,80)],(34,31,30))
-ombra=[f(hw*.955*np.sign(np.cos(t))*abs(np.cos(t))**.78,105+318*np.sin(t)**.86) for t in np.linspace(1.25,0,40)]
+ombra=[f(hw*.955*np.sign(np.cos(t))*abs(np.cos(t))**.78,105+342*np.sin(t)**.86) for t in np.linspace(1.25,0,40)]
 poly(ombra+[f(hw*.62,110),f(hw*.66,250)],(24,21,20))
 for k in (-.62,-.3,.02,.34,.66): lin([f(hw*.95*k*(1-.62*t**2.2),120+300*t) for t in np.linspace(0,.93,30)],4,(48,44,42))
-lin(cup(1),15)
-alto=[f(hw*u,118+arco(u)) for u in U]; basso=[f(hw*1.02*u,-8+arco(u)) for u in U]
+lin(cup(1),19)
+alto=[f(hw*u,118+arco(u)) for u in U]; basso=[f(hw*1.02*u,-46+arco(u)) for u in U]
 poly(alto+basso[::-1],(243,238,227))
-poly([f(hw*u,22+arco(u)) for u in U]+basso[::-1],(214,203,188))
-for u in np.linspace(-.84,.84,11): lin([f(hw*u*1.01,14+arco(u)),f(hw*u,98+arco(u))],7)
-lin(alto+basso[::-1]+[alto[0],alto[1]],15)
+poly([f(hw*u,-8+arco(u)) for u in U]+basso[::-1],(214,203,188))
+for u in np.linspace(-.8,.8,8): lin([f(hw*u*1.01,-22+arco(u)),f(hw*u,92+arco(u))],11)
+lin(alto+basso[::-1]+[alto[0],alto[1]],19)
 # sorriso
-f=loc(992,786,13); m=178; su=lambda u:-34*(1-u*u); giu=lambda u:-112*(1-abs(u)**2.3)
+f=loc(985,792,13); m=204; su=lambda u:-34*(1-u*u); giu=lambda u:-122*(1-abs(u)**2.3)
 sopra=[f(m*u,su(u)) for u in U]; sotto=[f(m*u,giu(u)-2) for u in U]
 poly(sopra+sotto[::-1],(22,12,11))
-den=lambda u:max(su(u)-62*(1-abs(u)**3)-4,giu(u))
+den=lambda u:max(su(u)-76*(1-abs(u)**3)-4,giu(u))
 for p0,p1,c,h in ((-.97,-.66,(246,242,234),0),(-.64,-.33,(246,242,234),0),(-.31,.02,(246,242,234),0),(.34,.69,(255,200,44),1),(.71,.97,(246,242,234),0)):   # tra .02 e .36 manca il dente
     uu=np.linspace(p0,p1,16); poly([f(m*u,su(u)) for u in uu]+[f(m*u,den(u)) for u in uu[::-1]],c)
     vv=np.linspace(p0,p1,8); poly([f(m*u,den(u)+13) for u in vv]+[f(m*u,den(u)) for u in vv[::-1]],(214,140,16) if h else (212,201,190))
     if h: poly([f(m*(p0+.06),su(p0)-12),f(m*(p0+.13),su(p0)-12),f(m*(p0+.10),su(p0)-44),f(m*(p0+.05),su(p0)-44)],(255,250,215))
-lin(sopra,11); lin(sotto,11)
-for sg in (-1,1): lin([f(sg*(m+2),16),f(sg*(m+7),0),f(sg*(m-1),-15)],10)
+lin(sopra,14); lin(sotto,14)
+for sg in (-1,1): lin([f(sg*(m+2),16),f(sg*(m+7),0),f(sg*(m-1),-15)],13)
 ov=ov.resize((700,520),Image.LANCZOS); im.alpha_composite(ov,O0)
 # B* approvato, bianco col bordo nero, dritto
 L=np.array(Image.open(D.parents[2]/'brand/live_kick/schermata_base.webp').convert('RGB')).astype(float)[335:705,1035:1805].min(2)
 al=np.pad(np.clip((L-135)/90,0,1),30); bo=np.clip(17-N.distance_transform_edt(~N.binary_fill_holes(al>.5))+.5,0,1)
 c=(al*255+(1-al)*10)[...,None].repeat(3,2); lo=Image.fromarray(np.dstack([c,np.maximum(al,bo)*255]).astype('uint8'),'RGBA'); lo=lo.crop(lo.getchannel('A').getbbox())
-w=184; lo=lo.resize((w,round(lo.height*w/lo.width)),Image.LANCZOS); cx,cy=P(682,160); im.alpha_composite(lo,(round(cx-w/2),round(cy-lo.height/2)))
+w=238; lo=lo.resize((w,round(lo.height*w/lo.width)),Image.LANCZOS); cx,cy=P(684,138); im.alpha_composite(lo,(round(cx-w/2),round(cy-lo.height/2)))
 im.save(D/'stella_kick.png')
