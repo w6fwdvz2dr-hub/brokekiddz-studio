@@ -1,0 +1,16 @@
+{
+  "titolo": "LA PORTA",
+  "ora_inizio": 67507,
+  "volume_db": -2.5,
+  "tagli": [["2:11:00", "2:12:00"]],
+  "foto": {"scale": "1:51:20", "scale2": "2:11:03", "tavola": "2:50:20"},
+  "apertura": {"foto": "scale_r"},
+  "nomi": [{"voce": "DEBBO", "a": "2:11:03"}],
+  "capitoli": [{"n": "01", "titolo": "LE SCALE", "foto": "scale2_r", "a": "2:11:11.8"}],
+  "zaza": [{"da": "2:11:31.6", "dura": 3.4}],
+  "frasi": [
+    {"a": "2:11:33.1", "dura": 3.3, "testo": [["secondo me", 0], ["si è aperto", 1]]},
+    {"a": "2:11:50.0", "dura": 2.8, "testo": [["per me si è rotto", 0], ["il vetro", 1]]}
+  ],
+  "chiusura": {"altro": "LA PORCHETTA", "foto": "tavola_r", "dura": 6}
+}

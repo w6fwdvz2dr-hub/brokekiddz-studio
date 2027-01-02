@@ -31,29 +31,30 @@ def retino(src, out, largo=640, box=None, gamma=.75):
     px = np.zeros((*bn.shape, 4), "uint8"); px[..., :3] = 14; px[..., 3] = np.where(bn, 0, 255)
     Image.fromarray(px).resize((bn.shape[1] * 3, bn.shape[0] * 3), Image.NEAREST).save(out)
 
-def sorveglianza(src, out):
-    """Minicam a tutto schermo: bianco e nero crema, livelli aperti, righe e rumore."""
-    x, y, w, h = CAM
-    im = np.asarray(Image.open(src).convert("RGB").crop((x, y + 1, x + w, y + h))).astype("uint8")
-    c = im.astype(float)                      # la brace resta rossa: e' l'unico colore
-    b = ((c[..., 0] > 95) & (c[..., 0] - c[..., 1:].max(-1) > 38)).astype(float)
-    b = np.clip(cv2.resize(cv2.GaussianBlur(b, (0, 0), 1.1), (1920, 1080), interpolation=cv2.INTER_CUBIC) * 1.35, 0, 1)
-    im = cv2.fastNlMeansDenoisingColored(im, None, 3, 3, 5, 15)
-    g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY).astype(float) / 255
-    hi = np.percentile(g, 99.3); g = np.clip((g - .015) / (hi - .015), 0, 1) ** .72
+def sorveglianza_np(im, hi=None, r=None, t=0):
+    "un fotogramma della minicam (RGB) -> 1920x1080 da telecamera di sorveglianza"
+    r = r or np.random.default_rng(7); c = im.astype(float); im = np.ascontiguousarray(im)
+    # la brace resta rossa, unico colore: accesa (non il rosso scuro del giubbotto) e piccola
+    m = ((c[..., 0] > 150) & (c[..., 0] - c[..., 1:].max(-1) > 38)).astype("uint8")
+    k, et, st, _ = cv2.connectedComponentsWithStats(m)
+    for q in range(1, k):
+        if st[q, 4] > 90: m[et == q] = 0
+    b = np.clip(cv2.resize(cv2.GaussianBlur(m.astype(float), (0, 0), 1.1), (1920, 1080), interpolation=cv2.INTER_CUBIC) * 1.5, 0, 1)
+    g = cv2.cvtColor(cv2.bilateralFilter(im, 5, 14, 3), cv2.COLOR_RGB2GRAY).astype(float) / 255
+    hi = hi or np.percentile(g, 99.3); g = np.clip((g - .015) / (hi - .015), 0, 1) ** .72
     g = cv2.resize(g, (1920, 1080), interpolation=cv2.INTER_CUBIC)
-    g = np.clip(g + .6 * (g - cv2.GaussianBlur(g, (0, 0), 6)), 0, 1)
-    r = np.random.default_rng(7)
+    g = np.clip(g + .6 * (g - cv2.GaussianBlur(cv2.resize(g, (480, 270)), (0, 0), 1.5).repeat(4, 0).repeat(4, 1)), 0, 1)
     n = cv2.resize(r.normal(0, 1, (540, 960)), (1920, 1080), interpolation=cv2.INTER_LINEAR)
-    g = np.clip(g + n * .055, 0, 1)
-    g *= np.where(np.arange(1080) % 4 < 2, 1, .74)[:, None]
-    nero, crema = np.array([14, 14, 14.]), np.array([243, 239, 230.])
-    px = nero + (crema - nero) * g[..., None]
-    rosso = np.array([208, 47, 54.]) * (.55 + .75 * g[..., None])
-    caldo = np.clip((b - .8) * 5, 0, 1)[..., None] * np.clip((g[..., None] - .5) * 2, 0, 1)   # cuore crema
-    rosso = rosso + (crema - rosso) * caldo * .8
-    px = px * (1 - b[..., None]) + np.clip(rosso, 0, 255) * b[..., None]
-    Image.fromarray(px.astype("uint8")).save(out)
+    y = np.arange(1080); banda = np.exp(-(((y - (t * 260) % 1400 + 160) / 70.) ** 2)) * .05      # fascia che scorre
+    g = np.clip(g + n * .055 + banda[:, None], 0, 1) * np.where(y % 4 < 2, 1, .74)[:, None]
+    nero, crema = np.array([14, 14, 14.]), np.array([243, 239, 230.]); g = g[..., None]; b = b[..., None]
+    rosso = np.clip(np.array([208, 47, 54.]) * (.55 + .75 * g), 0, 255)
+    rosso += (crema - rosso) * np.clip((b - .8) * 5, 0, 1) * np.clip((g - .5) * 2, 0, 1) * .8     # cuore crema
+    return ((nero + (crema - nero) * g) * (1 - b) + rosso * b).astype("uint8")
+
+def sorveglianza(src, out):
+    x, y, w, h = CAM
+    Image.fromarray(sorveglianza_np(np.asarray(Image.open(src).convert("RGB"))[y + 1:y + h, x:x + w])).save(out)
 
 def grana(out):
     r = np.random.default_rng(3); n = r.normal(0, 1, (540, 960))

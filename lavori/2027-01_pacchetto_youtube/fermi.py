@@ -3,7 +3,7 @@ A = SCONTRINO (carta termica)   B = SFONDATA (la stella del B* buca lo schermo)"
 import os, sys, re
 from playwright.sync_api import sync_playwright
 QUI = os.path.dirname(os.path.abspath(__file__)); RADICE = os.path.abspath(f"{QUI}/../..")
-W, OUT = map(os.path.abspath, sys.argv[1:3]); SOLO = sys.argv[3:]
+W = os.path.abspath(sys.argv[1] if __name__ == "__main__" else os.environ.get("LAVORO", "."))
 LOGO = f"file://{RADICE}/brand/loghi/BK_B-stella_"
 F = f"file://{RADICE}/brand/font/"
 STELLA = re.search(r' d="([^"]+)"', open(f"{QUI}/grafica/stella.svg").read()).group(1)   # viewBox 685.17x564
@@ -73,7 +73,7 @@ def a2(t="LA PORTA", foto="scale2", sotto=None, cam=True):
       <div class="a tr" style="left:28px;right:28px;top:210px"></div>
       <div class="a" style="left:282px;top:238px;transform:rotate(90deg);transform-origin:0 0"><div class="alto" data-w="812" data-h="300" style="font-size:150px;color:#0E0E0E">{t}</div></div></div>{zc}'''
 def a3(n="01", t="LE SCALE", foto="scale2_r"):
-    return f'''<div class="f carta"><img class="trm" src="{img(foto)}" style="width:1920px;left:0;top:360px">
+    return f'''<div class="f carta" style="overflow:hidden"><img class="trm" src="{img(foto)}" style="width:1920px;left:0;top:360px">
     <div class="a" style="left:0;top:0;width:1920px;height:800px;background:#E4DFCA;{zig(1920,800,30,20,su=False)}">
     {logo("nero",230,dx=70,y=64)}
     <div class="a" style="left:76px;top:60px;color:#0E0E0E;font-size:46px">capitolo</div>
@@ -156,11 +156,14 @@ PEZZI = {"A1_apertura": a1, "A2_cornice": a2, "A3_capitolo": a3, "A4_nomi": a4, 
 ADATTA = """async()=>{await document.fonts.ready;for(const e of document.querySelectorAll('[data-w]')){
  const d=e.dataset;let p=parseFloat(getComputedStyle(e).fontSize);p*=d.w/e.offsetWidth;if(d.max)p=Math.min(p,+d.max);e.style.fontSize=p+'px';
  if(d.h)e.style.transform=`scaleY(${d.h/e.offsetHeight})`;if(d.k)e.style.transform=`scaleY(${d.k})`}}"""
-os.makedirs(OUT, exist_ok=True)
-with sync_playwright() as p:
+def main():
+  OUT = os.path.abspath(sys.argv[2]); SOLO = sys.argv[3:]; os.makedirs(OUT, exist_ok=True)
+  with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium"); pg = b.new_page(viewport={"width": 1920, "height": 1080})
     for n, fn in PEZZI.items():
         if SOLO and not any(n.startswith(s) for s in SOLO): continue
         h = f"{W}/{n}.html"; open(h, "w").write(f"<!doctype html><meta charset=utf-8><style>{CSS}</style><body>{fn()}</body>")
         pg.goto("file://" + h); pg.evaluate(ADATTA); pg.screenshot(path=f"{OUT}/{n}.png")
     b.close()
+
+if __name__ == "__main__": main()
