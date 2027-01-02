@@ -6,16 +6,21 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as N
 D=Path(__file__).parent; B=D.parents[1]/'brand'; W,H=1920,1080
 NERO=np.array([11,10,9.]); CREMA=(243,238,227)
-PG=sys.argv[1] if len(sys.argv)>1 else 'stella'   # stella | avatar
+PG=sys.argv[1] if len(sys.argv)>1 else 'stella'   # stella | avatar | sticker
 if PG=='stella':
     st=Image.open(B/'live_kick/pg_stella.png'); h=960; px,py,cx=1160,62,1420
+elif PG=='sticker':   # stella ridisegnata, B* vero sulla maglia
+    st=Image.open(D/'sorgenti/stella_sticker.png').convert('RGBA')
+    b=Image.open(B/'loghi/BK_B-stella_nero.png').convert('RGBA'); b=b.crop(b.getchannel('A').getbbox())
+    b=b.resize((278,round(b.height*278/b.width)),Image.LANCZOS); st.alpha_composite(b,(868,912))
+    st=st.crop(st.getchannel('A').point(lambda v:255*(v>128)).getbbox()); h=940; px,py,cx=1085,72,1460
 else:   # il fondo nero fuori dal bordo crema diventa trasparente
     v=np.array(Image.open(B/'live_kick/avatar.png').convert('RGB')); l,_=N.label(v.max(2)<120)
     f0=N.binary_dilation(l==l[0,0],iterations=1); z=(N.gaussian_filter((~f0).astype(float),.7)*255).astype('uint8')
     st=Image.fromarray(np.dstack([v,z]),'RGBA'); st=st.crop(st.getbbox()); h=900; px,py,cx=1090,90,1450
 st=st.resize((round(st.width*h/st.height),h),Image.LANCZOS)
 ful=Image.new('RGBA',(W,H)); ful.paste(st,(px,py)); al=np.array(ful)[...,3]/255.
-d=N.distance_transform_edt(al<.5)
+d=N.distance_transform_edt(~N.binary_fill_holes(al>=.5) if PG=='sticker' else al<.5)
 ds=N.gaussian_filter(d,5)
 passo=46; f=(ds-62)/passo; yy,xx=np.mgrid[:H,:W]
 ang=np.arctan2(yy-520,xx-cx); sp=.24+.13*np.sin(3*ang+.6)+.05*np.sin(7*ang)
@@ -28,7 +33,7 @@ g=np.clip((L.min(2)-60)/150,0,1); g[:340,822:]=0; g[392:,822:]=0; logo=Image.fro
 m=Image.new('L',(W,H)); ImageDraw.Draw(m).rounded_rectangle((60,70,1000,1020),60,fill=255)
 k=N.gaussian_filter(np.array(m)/255.,16)[...,None]; base=base*(1-k)+NERO*k
 # contorno sticker: nero e crema, come le emote
-for r,c in ((22,CREMA),(13,tuple(NERO))) if PG=='stella' else ():
+for r,c in ((22,CREMA),(13,tuple(NERO))) if PG!='avatar' else ():
     z=np.clip(r-d+.5,0,1)[...,None]; base=base*(1-z)+np.array(c)*z
 base+=np.random.default_rng(1).normal(0,2.2,(H,W,1))
 im=Image.fromarray(base.clip(0,255).astype('uint8')).convert('RGBA'); im.alpha_composite(ful); im.alpha_composite(logo,(lx,ly))
@@ -38,4 +43,4 @@ for ch in 'OFFLINE': d2.text((x,150),ch,font=F(52),fill=CREMA,anchor='ls'); x+=F
 d2.text((lx,878),'BACK SOON',font=F(46),fill=CREMA,anchor='ls')
 d2.text((lx,930),'FOLLOW SO YOU DON’T MISS IT',font=F(34),fill=CREMA,anchor='ls')
 d2.text((lx,984),'kick.com/br0kekiddz',font=F(30,False),fill=(184,184,178),anchor='ls')
-im.convert('RGB').save(D/('kick_offline_v2_1920x1080.png' if PG=='stella' else 'kick_offline_avatar_1920x1080.png'),optimize=True); print(logo.size)
+im.convert('RGB').save(D/('kick_offline_v2_1920x1080.png' if PG=='stella' else f'kick_offline_{PG}_1920x1080.png'),optimize=True); print(logo.size)
