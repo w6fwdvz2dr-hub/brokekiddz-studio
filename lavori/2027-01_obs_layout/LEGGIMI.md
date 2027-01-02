@@ -1,0 +1,14 @@
+# Layout animati OBS · SCONTRINO
+Pagine per la fonte **Browser** di OBS, 1920x1080, trasparenti e senza internet: font e loghi sono dentro il file. L'orologio è quello del PC.
+
+In ogni scena: **+ → Browser → File locale**, scegli l'`.html`, larghezza **1920**, altezza **1080**, e spunta «Aggiorna il browser quando la scena diventa attiva». Il layout va **sopra** alle camere nell'elenco delle fonti.
+
+Posizione delle camere: selezionala, **Ctrl+E**, allineamento in alto a sinistra, tipo di riquadro «Adatta all'esterno» (Scale to outer bounds), con il ritaglio se OBS lo propone.
+
+| Layout | Camera: posizione · dimensione | Zaza cam: posizione · dimensione | Ordine, dall'alto |
+|---|---|---|---|
+| `1_camera_con_zaza_cam` | 0, 0 · 1728x972 | 0, 710 · 463x262 | layout, zaza cam, camera |
+| `2_zaza_cam_grande` | 1380, 754 · 480x270 | 0, 0 · 1920x1080 | layout, camera, zaza cam |
+| `3_due_camere` | 40, 210 · 900x506 | 980, 210 · 900x506 | layout, poi le due camere |
+
+`fai_layout.py` li rigenera: testi del nastro in `NASTRO`.
