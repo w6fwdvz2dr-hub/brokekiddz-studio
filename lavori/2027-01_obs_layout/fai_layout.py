@@ -20,11 +20,11 @@ def barre(w,h,seme=5):
     while x<w: a=r.choice([4,4,8,12]); o+=f'<rect x="{x}" width="{min(a,w-x)}" height="{h}"/>'; x+=a+r.choice([4,8,8,12])
     return f'<svg width="{w}" height="{h}" shape-rendering="crispEdges" style="display:block;flex:none">{o}</svg>'
 NASTRO=' <i>///</i> '.join(['in diretta su Kick','kick.com/br0kekiddz','broke kiddz','bigg dreamz','sogna oggi, paga domani',"Aprilia 41°35'N 12°39'E",'1 x live 0,00 €'])+' <i>///</i> '
-nastro=lambda s:f'<div class="nas a" style="{s}"><div id="nas">{NASTRO}{NASTRO}</div></div>'
+nastro=lambda s:f'<div class="nas a" style="{s}"><div class="nasi">{NASTRO}{NASTRO}</div></div>'
 ORA='<span class="ora"></span>'; REC='<span class="r"><span class="rec">●</span> REC</span>'
 CSS=f"""@font-face{{font-family:S;src:url({FONT})}}*{{box-sizing:border-box;margin:0}}html,body{{width:1920px;height:1080px;overflow:hidden;background:transparent}}
 body{{color:#0E0E0E;font:700 30px/1.25 S;position:relative}}.a{{position:absolute}}.c{{background:#E4DFCA}}.r,i{{color:#D02F36;font-style:normal}}.tr{{border-top:5px dashed #0E0E0E}}
-.nas{{overflow:hidden;white-space:pre}}#nas{{display:inline-block;will-change:transform}}.riga{{display:flex;justify-content:space-between;white-space:nowrap}}.bar{{overflow:hidden;display:flex}}"""
+.nas{{overflow:hidden;white-space:pre}}.nasi{{display:inline-block;will-change:transform}}.riga{{display:flex;justify-content:space-between;white-space:nowrap}}.bar{{overflow:hidden;display:flex}}"""
 # --- 1: camera 1728x972 in alto a sinistra, zaza cam 463x262 in basso a sinistra (le misure della cornice YouTube)
 L1=f'''<div id="giu" class="a c" style="left:0;top:972px;width:1920px;height:108px"><div class="a tr" style="left:0;right:0;top:9px;border-top-width:4px"></div>{nastro("left:0;top:28px;width:1716px;font-size:46px;line-height:64px")}</div>
 <div id="des" class="a c" style="left:1728px;top:0;width:192px;height:1080px"><img class="a" src="{LOGO}" style="left:20px;top:38px;width:152px"><div class="a tr" style="left:18px;right:18px;top:134px;border-top-width:4px"></div>
@@ -48,31 +48,36 @@ L3=f'''<div id="fg" class="a" style="inset:0"><div class="a c" style="inset:0;cl
 # --- 4 e 5: solo zaza cam, senza il resto
 L4=f'''<div class="a" style="left:0;top:738px;width:524px;height:342px;overflow:hidden"><div id="zz" class="a" style="inset:0"><div class="a" style="left:0;top:46px;width:522px;height:296px;border:6px solid #E4DFCA;border-left:0;border-bottom:0"></div><div class="a c" style="left:0;top:0;padding:4px 20px 4px 24px;font-size:31px">ZAZA CAM <span class="r rec">●</span></div></div></div>'''
 L5=f'''<div id="su" class="a c" style="left:0;top:48px;padding:6px 30px 6px 48px;font-size:52px;letter-spacing:-.03em">ZAZA CAM <span class="r rec">●</span></div>'''
-# --- 6: in studio, camera verticale a sinistra e FL Studio intero (16:9) a destra
-L6=f'''<div id="fg" class="a" style="inset:0"><div class="a c" style="inset:0;clip-path:path(evenodd,'M0 0H1920V1080H0ZM40 40h620v892h-620zM700 268h1180v664h-1180z')"></div>
-<div class="a" style="left:34px;top:34px;width:632px;height:904px;border:6px solid #0E0E0E"></div><div class="a" style="left:694px;top:262px;width:1192px;height:676px;border:6px solid #0E0E0E"></div>
-<div class="a c" style="left:34px;top:34px;padding:6px 24px 8px 22px;font-size:40px">{REC}</div>
-<img class="a" src="{LOGO}" style="left:700px;top:36px;width:300px"><div class="a bar" style="left:1040px;top:42px;width:300px;height:126px"><div class="sb" style="display:flex">{barre(800,126,7)}{barre(800,126,7)}</div></div>
-<div class="a" style="left:1380px;width:500px;top:34px;font-size:40px;line-height:46px"><div class="riga"><span>in studio</span><span class="r">BKBD</span></div><div class="riga"><span class="data" style="letter-spacing:-.04em"></span><span style="letter-spacing:-.04em">{ORA}</span></div><div class="riga"><span>su Kick</span><span>br0kekiddz</span></div></div>
-<div class="a tr" style="left:700px;right:40px;top:188px"></div><div class="a riga" style="left:700px;width:1180px;top:202px;font-size:38px"><span>1 x sessione in diretta</span><span>0,00 €</span></div>
-<div class="a tr" style="left:0;right:0;top:972px;border-top-width:4px"></div>{nastro("left:0;top:992px;width:1920px;font-size:46px;line-height:64px")}</div>'''
-# --- 7: schermo intero, camera piccola nell'angolo in basso a destra
-L7=f'''<div class="a" style="left:1386px;top:530px;width:534px;height:550px;overflow:hidden"><div id="cam7" class="a" style="inset:0"><div class="a" style="inset:0;border-left:14px solid #E4DFCA"></div>
-<div class="a c" style="left:0;top:0;width:534px;height:60px;padding:8px 22px 0 20px;font-size:34px"><div class="riga">{REC}<span>in studio</span>{ORA}</div></div></div></div>'''
+# --- 6 e 7: la composizione delle loro scene non si tocca, lo scontrino riempie solo la giunzione (misure prese dalle foto di OBS)
+def denti(w,h,vert,d=30,z=9):
+    L_=h if vert else w; S_=w if vert else h; n=round(L_/d/2)*2; q=[(i*L_/n,z if i%2 else 0) for i in range(n+1)]+[(i*L_/n,S_-(z if i%2 else 0)) for i in range(n,-1,-1)]
+    return 'clip-path:polygon('+','.join(f'{b:.1f}px {a:.1f}px' if vert else f'{a:.1f}px {b:.1f}px' for a,b in q)+')'
+CX,CW_=768,112      # giunzione camera/FL al 40% della larghezza
+def verticale(w,da,a,px):   # nastro che scorre in verticale dentro una striscia larga w
+    return f'<div class="nas a" style="left:{w}px;top:{da}px;width:{a-da}px;height:{w}px;line-height:{w}px;font-size:{px}px;transform:rotate(90deg);transform-origin:0 0"><div class="nasi">{NASTRO}{NASTRO}</div></div>'
+L6=f'''<div class="a" style="left:{CX-CW_//2}px;top:0;width:{CW_}px;height:1080px"><div id="fg" class="a" style="inset:0"><div class="a c" style="inset:0;{denti(CW_,1080,True)}"></div>
+<img class="a" src="{LOGO}" style="left:13px;top:24px;width:86px"><div class="a tr" style="left:14px;right:14px;top:84px;border-top-width:4px"></div>{verticale(CW_,100,958,50)}
+<div class="a tr" style="left:14px;right:14px;top:972px;border-top-width:4px"></div><div class="a" style="left:0;right:0;top:990px;text-align:center;font-size:25px;line-height:32px">{REC}<br><span style="font-size:19px;letter-spacing:-.05em">{ORA}</span></div></div></div>'''
+QX,QY,QW=1259,462,84     # angolo in alto a sinistra della camera piccola
+ax,ay=QX-QW//2,QY-QW//2
+L7=f'''<div class="a" style="left:{ax}px;top:{ay}px;width:{1920-ax}px;height:{1080-ay}px;overflow:hidden">
+<div id="ov" class="a" style="inset:0"><div class="a c" style="left:{QW//2}px;top:0;width:{1920-ax-QW//2}px;height:{QW}px;{denti(1920-ax-QW//2,QW,False)}"></div><div class="nas a" style="left:{QW+6}px;right:0;top:0;height:{QW}px;line-height:{QW}px;font-size:40px"><div class="nasi">{NASTRO}{NASTRO}</div></div></div>
+<div id="vv" class="a" style="inset:0"><div class="a c" style="left:0;top:{QW//2}px;width:{QW}px;height:{1080-ay-QW//2}px;{denti(QW,1080-ay-QW//2,True)}"></div>{verticale(QW,QW+6,1080-ay,40)}</div>
+<div class="a c" style="left:0;top:0;width:{QW}px;height:{QW}px"><img class="a" src="{LOGO}" style="left:7px;top:8px;width:70px"><div class="a" style="left:0;right:0;top:44px;text-align:center;font-size:20px;letter-spacing:-.04em">{REC}</div></div></div>'''
 JS="""const q=s=>document.querySelectorAll(s),$=s=>document.querySelector(s),lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),z=v=>String(v).padStart(2,'0');
 const carta=(t,d)=>{const n=Math.round(d*10),p=lim(t/d)*n,i=Math.floor(p);return lim((i+lim((p-i)*1.5))/n)},mv=(s,f)=>{const e=$(s);if(e)e.style.transform=f};
-let L=0;function vai(t,ms){const d=new Date(ms),o=[d.getHours(),d.getMinutes(),d.getSeconds()].map(z).join(':'),g=[z(d.getDate()),z(d.getMonth()+1),d.getFullYear()].join('.');
+function vai(t,ms){const d=new Date(ms),o=[d.getHours(),d.getMinutes(),d.getSeconds()].map(z).join(':'),g=[z(d.getDate()),z(d.getMonth()+1),d.getFullYear()].join('.');
  q('.ora').forEach(e=>{if(e.textContent!=o)e.textContent=o});q('.data').forEach(e=>{if(e.textContent!=g)e.textContent=g});q('.rec').forEach(e=>e.style.opacity=t%1<.6?1:0);
- const n=$('#nas');if(n){L=L||n.offsetWidth/2;n.style.transform=`translateX(${-(t*110%L)}px)`}
+ q('.nasi').forEach(e=>{const w=e._w||(e._w=e.offsetWidth/2);e.style.transform=`translateX(${-(t*110%w)}px)`});
  q('.sb').forEach(e=>{const w=e.offsetWidth/2;e.style.transform=`translateX(${-(carta(t%2,.4)+Math.floor(t/2))*40%w}px)`});
  mv('#giu',`translateX(${Math.round(-1920*(1-carta(t-.1,.6)))}px)`);mv('#des',`translateY(${Math.round(-1080*(1-carta(t-.1,.6)))}px)`);mv('#zz',`translateY(${Math.round(310*(1-carta(t-.6,.4)))}px)`);
- const s=`translateY(${Math.round(-130*(1-carta(t-.1,.3)))}px)`;mv('#su',s);mv('#su2',s);mv('#cam',`translateY(${Math.round(380*(1-carta(t-.4,.4)))}px)`);mv('#cam7',`translateY(${Math.round(560*(1-carta(t-.3,.5)))}px)`);mv('#fg',`translateY(${Math.round(-1080*(1-carta(t,.5)))}px)`);
+ const s=`translateY(${Math.round(-130*(1-carta(t-.1,.3)))}px)`;mv('#su',s);mv('#su2',s);mv('#cam',`translateY(${Math.round(380*(1-carta(t-.4,.4)))}px)`);mv('#ov',`translateX(${Math.round(710*(1-carta(t-.1,.5)))}px)`);mv('#vv',`translateY(${Math.round(670*(1-carta(t-.1,.5)))}px)`);mv('#fg',`translateY(${Math.round(-1080*(1-carta(t,.5)))}px)`);
  const p=$('#ps');if(p){const c=t%16,a=Math.ceil(lim((c-1)/.35)*7)/7,b=Math.ceil(lim((c-9)/.35)*7)/7;p.style.clipPath=`inset(0 ${100*(1-a)}% 0 ${100*b}%)`}}
 if(!window.PROVA)document.fonts.ready.then(()=>{const t0=performance.now();(function g(){vai((performance.now()-t0)/1000,Date.now());requestAnimationFrame(g)})()})"""
 T={'1':('1_camera_con_zaza_cam',L1,(0,0,1728,972),(0,710,463,262)),'2':('2_zaza_cam_grande',L2,(1380,754,480,270),(0,0,1920,1080)),'3':('3_due_camere',L3,(40,210,900,506),(980,210,900,506)),
  '4':('4_solo_zaza_cam_riquadro',L4,(0,0,1920,1080),(0,790,516,290)),'5':('5_solo_zaza_cam_intera',L5,None,(0,0,1920,1080)),
- '6':('6_studio_camera_e_FL',L6,(40,40,620,892),(700,268,1180,664)),
- '7':('7_schermo_intero_camera_piccola',L7,(1400,590,520,490),(0,0,1920,1080))}
+ '6':('6_studio_camera_e_FL',L6,(0,0,768,1080),(768,0,1152,1080)),
+ '7':('7_schermo_intero_camera_piccola',L7,(1259,462,662,618),(0,0,1920,1080))}
 pag=lambda n,prova='':f'<!doctype html><html lang="it"><meta charset="utf-8"><title>{n}</title><style>{CSS}</style><body>{[x[1] for x in T.values() if x[0]==n][0]}<script>{prova}{JS}</script></body></html>'
 if len(sys.argv)<2:
     for n,*_ in T.values(): (D/f'{n}.html').write_text(pag(n))
