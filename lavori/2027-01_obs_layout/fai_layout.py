@@ -48,6 +48,17 @@ L3=f'''<div id="fg" class="a" style="inset:0"><div class="a c" style="inset:0;cl
 # --- 4 e 5: solo zaza cam, senza il resto
 L4=f'''<div class="a" style="left:0;top:738px;width:524px;height:342px;overflow:hidden"><div id="zz" class="a" style="inset:0"><div class="a" style="left:0;top:46px;width:522px;height:296px;border:6px solid #E4DFCA;border-left:0;border-bottom:0"></div><div class="a c" style="left:0;top:0;padding:4px 20px 4px 24px;font-size:31px">ZAZA CAM <span class="r rec">●</span></div></div></div>'''
 L5=f'''<div id="su" class="a c" style="left:0;top:48px;padding:6px 30px 6px 48px;font-size:52px;letter-spacing:-.03em">ZAZA CAM <span class="r rec">●</span></div>'''
+# --- 6: in studio, camera verticale a sinistra e FL Studio intero (16:9) a destra
+L6=f'''<div id="fg" class="a" style="inset:0"><div class="a c" style="inset:0;clip-path:path(evenodd,'M0 0H1920V1080H0ZM40 40h620v892h-620zM700 268h1180v664h-1180z')"></div>
+<div class="a" style="left:34px;top:34px;width:632px;height:904px;border:6px solid #0E0E0E"></div><div class="a" style="left:694px;top:262px;width:1192px;height:676px;border:6px solid #0E0E0E"></div>
+<div class="a c" style="left:34px;top:34px;padding:6px 24px 8px 22px;font-size:40px">{REC}</div>
+<img class="a" src="{LOGO}" style="left:700px;top:36px;width:300px"><div class="a bar" style="left:1040px;top:42px;width:300px;height:126px"><div class="sb" style="display:flex">{barre(800,126,7)}{barre(800,126,7)}</div></div>
+<div class="a" style="left:1380px;width:500px;top:34px;font-size:40px;line-height:46px"><div class="riga"><span>in studio</span><span class="r">BKBD</span></div><div class="riga"><span class="data" style="letter-spacing:-.04em"></span><span style="letter-spacing:-.04em">{ORA}</span></div><div class="riga"><span>su Kick</span><span>br0kekiddz</span></div></div>
+<div class="a tr" style="left:700px;right:40px;top:188px"></div><div class="a riga" style="left:700px;width:1180px;top:202px;font-size:38px"><span>1 x sessione in diretta</span><span>0,00 €</span></div>
+<div class="a tr" style="left:0;right:0;top:972px;border-top-width:4px"></div>{nastro("left:0;top:992px;width:1920px;font-size:46px;line-height:64px")}</div>'''
+# --- 7: schermo intero, camera piccola nell'angolo in basso a destra
+L7=f'''<div class="a" style="left:1386px;top:530px;width:534px;height:550px;overflow:hidden"><div id="cam7" class="a" style="inset:0"><div class="a" style="inset:0;border-left:14px solid #E4DFCA"></div>
+<div class="a c" style="left:0;top:0;width:534px;height:60px;padding:8px 22px 0 20px;font-size:34px"><div class="riga">{REC}<span>in studio</span>{ORA}</div></div></div></div>'''
 JS="""const q=s=>document.querySelectorAll(s),$=s=>document.querySelector(s),lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),z=v=>String(v).padStart(2,'0');
 const carta=(t,d)=>{const n=Math.round(d*10),p=lim(t/d)*n,i=Math.floor(p);return lim((i+lim((p-i)*1.5))/n)},mv=(s,f)=>{const e=$(s);if(e)e.style.transform=f};
 let L=0;function vai(t,ms){const d=new Date(ms),o=[d.getHours(),d.getMinutes(),d.getSeconds()].map(z).join(':'),g=[z(d.getDate()),z(d.getMonth()+1),d.getFullYear()].join('.');
@@ -55,11 +66,13 @@ let L=0;function vai(t,ms){const d=new Date(ms),o=[d.getHours(),d.getMinutes(),d
  const n=$('#nas');if(n){L=L||n.offsetWidth/2;n.style.transform=`translateX(${-(t*110%L)}px)`}
  q('.sb').forEach(e=>{const w=e.offsetWidth/2;e.style.transform=`translateX(${-(carta(t%2,.4)+Math.floor(t/2))*40%w}px)`});
  mv('#giu',`translateX(${Math.round(-1920*(1-carta(t-.1,.6)))}px)`);mv('#des',`translateY(${Math.round(-1080*(1-carta(t-.1,.6)))}px)`);mv('#zz',`translateY(${Math.round(310*(1-carta(t-.6,.4)))}px)`);
- const s=`translateY(${Math.round(-130*(1-carta(t-.1,.3)))}px)`;mv('#su',s);mv('#su2',s);mv('#cam',`translateY(${Math.round(380*(1-carta(t-.4,.4)))}px)`);mv('#fg',`translateY(${Math.round(-1080*(1-carta(t,.5)))}px)`);
+ const s=`translateY(${Math.round(-130*(1-carta(t-.1,.3)))}px)`;mv('#su',s);mv('#su2',s);mv('#cam',`translateY(${Math.round(380*(1-carta(t-.4,.4)))}px)`);mv('#cam7',`translateY(${Math.round(560*(1-carta(t-.3,.5)))}px)`);mv('#fg',`translateY(${Math.round(-1080*(1-carta(t,.5)))}px)`);
  const p=$('#ps');if(p){const c=t%16,a=Math.ceil(lim((c-1)/.35)*7)/7,b=Math.ceil(lim((c-9)/.35)*7)/7;p.style.clipPath=`inset(0 ${100*(1-a)}% 0 ${100*b}%)`}}
 if(!window.PROVA)document.fonts.ready.then(()=>{const t0=performance.now();(function g(){vai((performance.now()-t0)/1000,Date.now());requestAnimationFrame(g)})()})"""
 T={'1':('1_camera_con_zaza_cam',L1,(0,0,1728,972),(0,710,463,262)),'2':('2_zaza_cam_grande',L2,(1380,754,480,270),(0,0,1920,1080)),'3':('3_due_camere',L3,(40,210,900,506),(980,210,900,506)),
- '4':('4_solo_zaza_cam_riquadro',L4,(0,0,1920,1080),(0,790,516,290)),'5':('5_solo_zaza_cam_intera',L5,None,(0,0,1920,1080))}
+ '4':('4_solo_zaza_cam_riquadro',L4,(0,0,1920,1080),(0,790,516,290)),'5':('5_solo_zaza_cam_intera',L5,None,(0,0,1920,1080)),
+ '6':('6_studio_camera_e_FL',L6,(40,40,620,892),(700,268,1180,664)),
+ '7':('7_schermo_intero_camera_piccola',L7,(1400,590,520,490),(0,0,1920,1080))}
 pag=lambda n,prova='':f'<!doctype html><html lang="it"><meta charset="utf-8"><title>{n}</title><style>{CSS}</style><body>{[x[1] for x in T.values() if x[0]==n][0]}<script>{prova}{JS}</script></body></html>'
 if len(sys.argv)<2:
     for n,*_ in T.values(): (D/f'{n}.html').write_text(pag(n))
@@ -67,7 +80,7 @@ else:
     from playwright.sync_api import sync_playwright
     n,_,c1,c2=T[sys.argv[2]]; v1,v2,out=sys.argv[3:6]; f=D/f'_{n}.html'; f.write_text(pag(n,'window.PROVA=1;')); DUR=4 if c1 is None else 6; FPS=30; c1=c1 or (0,0,1920,1080)
     sc=lambda i,c,o:f"[{i}:v]scale={c[2]}:{c[3]}:force_original_aspect_ratio=increase,crop={c[2]}:{c[3]},fps={FPS},setsar=1[{o}]"
-    giro=[('a',c1),('b',c2)] if sys.argv[2]!='2' else [('b',c2),('a',c1)]
+    giro=[('a',c1),('b',c2)] if sys.argv[2] not in '27' else [('b',c2),('a',c1)]
     fc=';'.join([f'color=black:1920x1080:r={FPS}:d={DUR}[k]',sc(0,c1,'a'),sc(1,c2,'b'),f"[k][{giro[0][0]}]overlay={giro[0][1][0]}:{giro[0][1][1]}[x]",f"[x][{giro[1][0]}]overlay={giro[1][1][0]}:{giro[1][1][1]}[y]",'[y][2:v]overlay=format=auto,format=yuv420p[o]'])
     ff=subprocess.Popen(['ffmpeg','-v','error','-y','-stream_loop','-1','-i',v1,'-stream_loop','-1','-i',v2,'-f','image2pipe','-c:v','png','-r',str(FPS),'-i','-','-filter_complex',fc,'-map','[o]','-t',str(DUR),'-c:v','libx264','-crf','19','-preset','veryfast',out],stdin=subprocess.PIPE)
     with sync_playwright() as p:
