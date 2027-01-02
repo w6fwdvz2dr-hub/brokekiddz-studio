@@ -61,17 +61,30 @@ def a1(t="LA PORTA", foto="scale_r", su=-236, largo=1920):
     <div class="a alto" data-w="1990" data-h="560" style="left:-36px;top:600px;font-size:300px;color:#0E0E0E">{t}</div>
     <div class="a carta" style="right:0;top:0;width:620px;height:330px;padding:44px 48px 0;{zig(620,330,30,18,su=False)}">
       <img src="{LOGO}nero.png" style="width:250px;display:block;margin-bottom:34px"><div class="tr" style="padding-top:16px;font-size:30px"><div class="riga"><span>capodanno</span><span>31.12.2026</span></div><div class="riga"><span>in diretta su Kick</span><span class="r">BKBD</span></div></div></div></div>'''
+# misure della cornice: live 1728x972 (1,35x), carta 192 a destra e 108 sotto; minicam 343x194 -> 463x262
+LW, LH, CW, CH = 1728, 972, 463, 262
+def cam_a():
+    return f'''<div class="a" style="left:0;top:{LH-CH}px;width:{CW}px;height:{CH}px;border:5px solid #E4DFCA;border-left:0;border-bottom:0"></div>
+    <div class="a carta" style="left:0;top:{LH-CH-44}px;padding:4px 18px 3px 22px;font-size:28px">ZAZA CAM</div>'''
+def frase_a(righe, extra=""):
+    o = "".join(f'<span style="{"background:#D02F36;color:#F3EFE6;padding:0 16px" if f else ""}">{t}</span>' for t, f in righe)
+    return f'<div {extra} class="a alto" data-w="1640" data-max="70" data-k="1.22" style="left:30px;top:990px;color:#0E0E0E;font-size:70px;display:flex;gap:22px">{o}</div>'
 def a2(t="LA PORTA", foto="scale2", sotto=None, cam=True):
-    # live a 1,25x (piu' nitida che a tutto schermo); il resto e' carta: a destra il titolo, sotto si stampano le frasi
-    sotto = sotto or f'''<div class="a" style="left:40px;top:946px;color:#0E0E0E;font-size:34px;line-height:46px">broke kiddz · capodanno in diretta<br>Aprilia 41°35'N 12°39'E</div>
-    <div class="a" style="left:1000px;top:950px">{barre(560,90)}</div>'''
-    zc = '''<div class="a" style="left:0;top:657px;width:430px;height:243px;border:6px solid #E4DFCA;border-left:0;border-bottom:0"></div>
-    <div class="a carta" style="left:0;top:605px;padding:6px 20px 4px 24px;font-size:30px">ZAZA CAM</div>''' if cam else ""
-    return f'''<img class="a" src="{img(foto)}" style="left:0;top:0;width:1600px;height:900px">{GR}
-    <div class="a carta" style="left:0;top:900px;width:1920px;height:180px"></div><div class="a tr" style="left:0;top:912px;width:1570px"></div>{sotto}
-    <div class="a carta" style="left:1600px;top:0;width:320px;height:1080px">{logo("nero",210,x=50,y=58)}
-      <div class="a tr" style="left:28px;right:28px;top:210px"></div>
-      <div class="a" style="left:282px;top:238px;transform:rotate(90deg);transform-origin:0 0"><div class="alto" data-w="812" data-h="300" style="font-size:150px;color:#0E0E0E">{t}</div></div></div>{zc}'''
+    sotto = sotto or f'''<div class="a" style="left:30px;top:1000px;color:#0E0E0E;font-size:25px;line-height:33px">broke kiddz · capodanno in diretta<br>Aprilia 41°35'N 12°39'E</div>
+    <div class="a" style="left:1290px;top:1002px">{barre(400,58)}</div>'''
+    live = f'<img class="a" src="{img(foto)}" style="left:0;top:0;width:{LW}px;height:{LH}px">{GR}' if foto else ""
+    return f'''{live}<div class="a carta" style="left:0;top:{LH}px;width:1920px;height:{1080-LH}px"></div><div class="a tr" style="left:0;top:{LH+8}px;width:{LW-20}px;border-top-width:4px"></div>{sotto}
+    <div class="a carta" style="left:{LW}px;top:0;width:{1920-LW}px;height:1080px">{logo("nero",128,x=32,y=40)}
+      <div class="a tr" style="left:18px;right:18px;top:142px;border-top-width:4px"></div>
+      <div class="a" style="left:169px;top:164px;transform:rotate(90deg);transform-origin:0 0"><div class="alto" data-w="890" data-h="180" style="font-size:150px;color:#0E0E0E">{t}</div></div></div>{cam_a() if cam else ""}'''
+def strisce_a():
+    "telefono girato: le due fasce nere (x 0-437 e 843-1280 della live) diventano carta con il B★ tono su tono"
+    k = LW/1280; sx, dx = round(437*k), round(843*k); n = 36; p = LH/n; z = 14
+    ms = [(sx+(z if i % 2 else 0), i*p) for i in range(n+1)]; md = [(dx-(z if i % 2 else 0), i*p) for i in range(n+1)]
+    P = lambda q: "clip-path:polygon(" + ",".join(f"{x:.1f}px {y:.1f}px" for x, y in q) + ")"
+    trama = "".join(f'<img class="a" src="{LOGO}nero.png" style="width:120px;left:{x+(75 if r%2 else 0)}px;top:{20+r*108}px;opacity:.09">' for r in range(9) for x in range(-60, LW, 190))
+    f = lambda q: f'<div class="a carta" style="left:0;top:0;width:{LW}px;height:{LH}px;{P(q)}">{trama}</div>'
+    return f([(0,0)]+ms+[(CW,LH),(CW,LH-CH),(0,LH-CH)]) + f([(LW,0)]+md+[(LW,LH)])
 def a3(n="01", t="LE SCALE", foto="scale2_r"):
     return f'''<div class="f carta" style="overflow:hidden"><img class="trm" src="{img(foto)}" style="width:1920px;left:0;top:360px">
     <div class="a" style="left:0;top:0;width:1920px;height:800px;background:#E4DFCA;{zig(1920,800,30,20,su=False)}">
@@ -87,9 +100,7 @@ def nome_a(n, x, y):
 def a4():
     return f'''{a2(foto="ringhiera")}{nome_a("dearwave",600,90)}{nome_a("Skunk",600,350)}{nome_a("DEBBO",600,610)}'''
 def a5(righe, foto="vetro"):
-    # la frase si stampa sulla carta sotto: non copre mai l'immagine
-    o = "".join(f'<span style="{"background:#D02F36;color:#F3EFE6;padding:0 22px" if f else ""}">{t}</span>' for t, f in righe)
-    return a2(foto=foto, sotto=f'<div class="a alto" data-w="1530" data-max="118" data-k="1.25" style="left:34px;top:930px;color:#0E0E0E;font-size:118px;display:flex;gap:34px">{o}</div>')
+    return a2(foto=foto, sotto=frase_a(righe))      # si stampa sulla carta sotto: non copre mai l'immagine
 def a6(altro="LA PORCHETTA", foto="tavola_r"):
     return f'''<div class="f carta">
     {alto("RESTO:", 200, 60, 34, 1.0, "#D02F36")}

@@ -39,7 +39,8 @@ def sorveglianza_np(im, hi=None, r=None, t=0):
     k, et, st, _ = cv2.connectedComponentsWithStats(m)
     for q in range(1, k):
         if st[q, 4] > 90: m[et == q] = 0
-    b = np.clip(cv2.resize(cv2.GaussianBlur(m.astype(float), (0, 0), 1.1), (1920, 1080), interpolation=cv2.INTER_CUBIC) * 1.5, 0, 1)
+    m = cv2.dilate(m, np.ones((3, 3), "uint8"))
+    b = np.clip(cv2.resize(cv2.GaussianBlur(m.astype(float), (0, 0), .9), (1920, 1080), interpolation=cv2.INTER_CUBIC) * 1.5, 0, 1)
     g = cv2.cvtColor(cv2.bilateralFilter(im, 5, 14, 3), cv2.COLOR_RGB2GRAY).astype(float) / 255
     hi = hi or np.percentile(g, 99.3); g = np.clip((g - .015) / (hi - .015), 0, 1) ** .72
     g = cv2.resize(g, (1920, 1080), interpolation=cv2.INTER_CUBIC)
@@ -48,7 +49,7 @@ def sorveglianza_np(im, hi=None, r=None, t=0):
     y = np.arange(1080); banda = np.exp(-(((y - (t * 260) % 1400 + 160) / 70.) ** 2)) * .05      # fascia che scorre
     g = np.clip(g + n * .055 + banda[:, None], 0, 1) * np.where(y % 4 < 2, 1, .74)[:, None]
     nero, crema = np.array([14, 14, 14.]), np.array([243, 239, 230.]); g = g[..., None]; b = b[..., None]
-    rosso = np.clip(np.array([208, 47, 54.]) * (.55 + .75 * g), 0, 255)
+    rosso = np.clip(np.array([208, 47, 54.]) * (.8 + .5 * g), 0, 255)
     rosso += (crema - rosso) * np.clip((b - .8) * 5, 0, 1) * np.clip((g - .5) * 2, 0, 1) * .8     # cuore crema
     return ((nero + (crema - nero) * g) * (1 - b) + rosso * b).astype("uint8")
 

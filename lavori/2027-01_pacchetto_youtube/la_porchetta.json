@@ -1,0 +1,33 @@
+{
+ "titolo": "LA PORCHETTA",
+ "ora_inizio": 67507,
+ "volume_db": -2.5,
+ "tagli": [
+  [
+   "2:50:10",
+   "2:50:25"
+  ],
+  [
+   "2:58:25",
+   "2:58:35"
+  ]
+ ],
+ "foto": {
+  "scale": "1:51:20",
+  "tavola": "2:50:20"
+ },
+ "apertura": {
+  "foto": "tavola_r",
+  "su": -20,
+  "largo": 1320
+ },
+ "nomi": [],
+ "capitoli": [],
+ "zaza": [],
+ "frasi": [],
+ "chiusura": {
+  "altro": "LA PORTA",
+  "foto": "scale_r",
+  "dura": 6
+ }
+}
