@@ -32,7 +32,7 @@ Se un tempo cade in due tagli (anticipo d'apertura) vale l'ultimo; con `"nel_tag
 Ciò che cade fuori dai tagli viene saltato con un avviso. Il telefono girato si riconosce da solo e i lati neri diventano carta.
 
 ## Tiri (orari controllati fotogramma per fotogramma)
-1:53:27,0 · 1:55:11,2 (accende) · 1:55:51,9 · 1:58:31,3 · 1:59:18,7 · 2:00:17,6 · 2:07:57,6 · 2:11:31,6
+1:53:27,0 · 1:55:19,0 (a 1:55:12 sta solo accendendo) · 1:55:51,9 · 1:58:31,3 · 1:59:18,7 · 2:00:17,6 · 2:07:57,6 · 2:11:31,6
 
 ## File
 `fermi.py` disegno dei pezzi · `anima.py` animazioni · `applica.py` montaggio · `prepara.py` retino e sorveglianza ·
