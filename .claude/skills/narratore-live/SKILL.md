@@ -84,3 +84,10 @@ Fotogramma di ogni fermo guardato · durata audio = durata video · volume tra �
 - Se il narratore la presenta, la targhetta esce **mentre dice il nome**, dentro il fermo immagine, e continua quando il video riparte.
 - Prima di esportare guarda un fotogramma all'ingresso di ognuno: se la targhetta arriva dopo, e' sbagliata. Togli quelle vecchie in ritardo, mai due per la stessa entrata.
 - Ogni capitolo ha il suo annuncio prima del cartello. Se nelle voci registrate ne manca uno, chiedi quella frase insieme alle altre, in un blocco solo.
+
+## Voce e immagine combaciano (controllo obbligatorio)
+- Quando il narratore nomina una persona o una cosa, **si vede quella** in quel momento. Vale anche per le clip sopra cui parla e per l'apertura: una immagine per ogni frase.
+- Un richiamo ("ve lo ricordate?") sta **subito prima** del flashback o della frase che richiama, mai dopo la gag.
+- "Ultima storia", "tocca a...": al primo fotogramma della scena nuova, non a scena iniziata.
+- Le scritte che ripetono una sua battuta escono **dopo** che l'ha detta.
+- Prima di consegnare fai una tavola con quattro fotogrammi per ogni intervento (prima, inizio, battuta, dopo) e confrontala col copione.
