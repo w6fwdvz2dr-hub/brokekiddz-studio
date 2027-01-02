@@ -6,21 +6,24 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as N
 D=Path(__file__).parent; B=D.parents[1]/'brand'; W,H=1920,1080
 NERO=np.array([11,10,9.]); CREMA=(243,238,227)
-PG=sys.argv[1] if len(sys.argv)>1 else 'stella'   # stella | avatar | sticker
+PG=sys.argv[1] if len(sys.argv)>1 else 'stella'   # stella | avatar | sticker | saluta
 if PG=='stella':
     st=Image.open(B/'live_kick/pg_stella.png'); h=960; px,py,cx=1160,62,1420
-elif PG=='sticker':   # stella ridisegnata, B* vero sulla maglia
-    st=Image.open(D/'sorgenti/stella_sticker.png').convert('RGBA')
-    b=Image.open(B/'loghi/BK_B-stella_nero.png').convert('RGBA'); b=b.crop(b.getchannel('A').getbbox())
-    b=b.resize((278,round(b.height*278/b.width)),Image.LANCZOS); st.alpha_composite(b,(868,912))
-    st=st.crop(st.getchannel('A').point(lambda v:255*(v>128)).getbbox()); h=940; px,py,cx=1085,72,1460
+elif PG in ('sticker','saluta'):   # stella ridisegnata, B* vero sulla maglia
+    st=Image.open(D/f'sorgenti/stella_{PG}.png').convert('RGBA')
+    # B* preso dalla schermata approvata (il PNG in brand/loghi ha la B tagliata a sinistra)
+    q=np.array(Image.open(B/'live_kick/schermata_base.webp').convert('RGB')).astype(float)[335:705,1035:1805].min(2)
+    b=Image.fromarray(np.dstack([np.full(q.shape+(3,),12),np.clip((q-135)/90,0,1)*255]).astype('uint8'),'RGBA'); b=b.crop(b.getchannel('A').getbbox())
+    lb,pb=(278,(868,912)) if PG=='sticker' else (290,(945,950))
+    b=b.resize((lb,round(b.height*lb/b.width)),Image.LANCZOS); st.alpha_composite(b,pb)
+    st=st.crop(st.getchannel('A').point(lambda v:255*(v>128)).getbbox()); h,px,py,cx=(940,1085,72,1460) if PG=='sticker' else (960,1165,60,1445)
 else:   # il fondo nero fuori dal bordo crema diventa trasparente
     v=np.array(Image.open(B/'live_kick/avatar.png').convert('RGB')); l,_=N.label(v.max(2)<120)
     f0=N.binary_dilation(l==l[0,0],iterations=1); z=(N.gaussian_filter((~f0).astype(float),.7)*255).astype('uint8')
     st=Image.fromarray(np.dstack([v,z]),'RGBA'); st=st.crop(st.getbbox()); h=900; px,py,cx=1090,90,1450
 st=st.resize((round(st.width*h/st.height),h),Image.LANCZOS)
 ful=Image.new('RGBA',(W,H)); ful.paste(st,(px,py)); al=np.array(ful)[...,3]/255.
-d=N.distance_transform_edt(~N.binary_fill_holes(al>=.5) if PG=='sticker' else al<.5)
+d=N.distance_transform_edt(~N.binary_fill_holes(al>=.5) if PG in ('sticker','saluta') else al<.5)
 ds=N.gaussian_filter(d,5)
 passo=46; f=(ds-62)/passo; yy,xx=np.mgrid[:H,:W]
 ang=np.arctan2(yy-520,xx-cx); sp=.24+.13*np.sin(3*ang+.6)+.05*np.sin(7*ang)
