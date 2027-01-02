@@ -14,3 +14,8 @@ lavori/2026-12_forse_mi_odierai/output/verticale/righe_v.mov
 lavori/2026-12_forse_mi_odierai/output/verticale/*.mp4
 lavori/2026-12_forse_mi_odierai/output/verticale/righe_v/
 lavori/2026-12_forse_mi_odierai/output/verticale/*.png
+
+# pacchetto YouTube: mai fotogrammi o pezzi della live
+lavori/2027-01_pacchetto_youtube/**/*.mp4
+lavori/2027-01_pacchetto_youtube/**/*.mov
+lavori/2027-01_pacchetto_youtube/**/*.jpg
