@@ -64,6 +64,26 @@ L7=f'''<div class="a" style="left:{ax}px;top:{ay}px;width:{1920-ax}px;height:{10
 <div id="ov" class="a" style="inset:0"><div class="a c" style="left:{QW//2}px;top:0;width:{1920-ax-QW//2}px;height:{QW}px;{denti(1920-ax-QW//2,QW,False)}"></div><div class="nas a" style="left:{QW+6}px;right:0;top:0;height:{QW}px;line-height:{QW}px;font-size:40px"><div class="nasi">{NASTRO}{NASTRO}</div></div></div>
 <div id="vv" class="a" style="inset:0"><div class="a c" style="left:0;top:{QW//2}px;width:{QW}px;height:{1080-ay-QW//2}px;{denti(QW,1080-ay-QW//2,True)}"></div>{verticale(QW,QW+6,1080-ay,40)}</div>
 <div class="a c" style="left:0;top:0;width:{QW}px;height:{QW}px"><img class="a" src="{LOGO}" style="left:7px;top:8px;width:70px"><div class="a" style="left:0;right:0;top:44px;text-align:center;font-size:20px;letter-spacing:-.04em">{REC}</div></div></div>'''
+# --- 8: camera intera, striscia sottile in basso strappata sopra
+L8=f'''<div class="a" style="left:0;top:984px;width:1920px;height:96px;overflow:hidden"><div id="giu" class="a" style="inset:0"><div class="a c" style="inset:0;{denti(1920,105,False)}"></div>
+<img class="a" src="{LOGO}" style="left:36px;top:20px;width:134px"><div class="a" style="left:196px;top:20px;height:64px;border-left:4px dashed #0E0E0E"></div>{nastro("left:216px;top:18px;width:1246px;font-size:46px;line-height:68px")}
+<div class="a" style="left:1484px;top:20px;height:64px;border-left:4px dashed #0E0E0E"></div><div class="a riga" style="left:1512px;width:372px;top:18px;font-size:42px;line-height:68px;letter-spacing:-.03em">{REC}{ORA}</div></div></div>'''
+# --- personaggio: fonte a parte, una animazione a caso ogni 10 minuti circa (anima_stella.py)
+sw=lambda n:b64((D/f'stella_{n}.webp').read_bytes(),'image/webp')
+PG=f'''<div class="a" style="left:0;top:500px;width:600px;height:580px;overflow:hidden"><div id="sc" class="a c" style="left:0;top:398px;width:576px;height:182px"><img class="a" src="{LOGO}" style="left:26px;top:22px;width:150px">
+<div class="a" style="left:26px;top:94px;font-size:32px;line-height:36px;letter-spacing:-.04em">sogna oggi,<br><span class="r">paga domani</span></div><div class="a bar" style="left:500px;top:24px;width:52px;height:130px">{barre(52,130,7)}</div></div>
+<div class="a pg" id="lecca" style="background-image:url({sw('lecca')})"></div><div class="a pg" id="bandiera" style="background-image:url({sw('bandiera')})"></div></div>'''
+CSS+='.pg{left:6px;top:0;width:576px;height:562px;visibility:hidden}'
+JSP='''const MINUTI=10, SCARTO=2;   // ogni quanti minuti compare, piu' o meno quanti
+const A={lecca:[80,9],bandiera:[60,8]},DURA=10,$=s=>document.querySelector(s),lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sc=(t,d)=>Math.round(lim(t/d)*d*10)/(d*10);
+function pg(tipo,t){const su=(a,b)=>sc(t-a,.4)*(1-sc(t-b,.4));$('#sc').style.transform=`translateY(${Math.round(184*(1-su(0,DURA-.4)))}px)`;
+ for(const n in A){const e=$('#'+n),[N,C]=A[n];if(n!=tipo||t<.3||t>DURA){e.style.visibility='hidden';continue}let f=Math.floor((t-.8)*10+1e-6);f=f<0?0:n=='lecca'?Math.min(f,N-1):f%N;
+  e.style.visibility='visible';e.style.backgroundPosition=`${-(f%C)*576}px ${-Math.floor(f/C)*562}px`;e.style.transform=`translateY(${Math.round(582*(1-su(.3,DURA-.8)))}px)`}}
+pg('',99);
+if(!window.PROVA){let attiva=0;const attesa=()=>(MINUTI+(Math.random()*2-1)*SCARTO)*60000;
+ function parti(tipo){if(attiva)return;attiva=1;const t0=performance.now();(function g(){const t=(performance.now()-t0)/1000;pg(tipo,t);if(t<DURA)requestAnimationFrame(g);else{attiva=0;pg('',99)}})()}
+ const caso=()=>Math.random()<.5?'lecca':'bandiera';let pross=Date.now()+attesa();setInterval(()=>{if(Date.now()>=pross){pross=Date.now()+attesa();parti(caso())}},1000);
+ let n=0;document.addEventListener('click',()=>parti(['lecca','bandiera'][n++%2]))}'''   # clic (Interagisci in OBS) = prova subito
 JS="""const q=s=>document.querySelectorAll(s),$=s=>document.querySelector(s),lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),z=v=>String(v).padStart(2,'0');
 const carta=(t,d)=>{const n=Math.round(d*10),p=lim(t/d)*n,i=Math.floor(p);return lim((i+lim((p-i)*1.5))/n)},mv=(s,f)=>{const e=$(s);if(e)e.style.transform=f};
 function vai(t,ms){const d=new Date(ms),o=[d.getHours(),d.getMinutes(),d.getSeconds()].map(z).join(':'),g=[z(d.getDate()),z(d.getMonth()+1),d.getFullYear()].join('.');
@@ -77,13 +97,16 @@ if(!window.PROVA)document.fonts.ready.then(()=>{const t0=performance.now();(func
 T={'1':('1_camera_con_zaza_cam',L1,(0,0,1728,972),(0,710,463,262)),'2':('2_zaza_cam_grande',L2,(1380,754,480,270),(0,0,1920,1080)),'3':('3_due_camere',L3,(40,210,900,506),(980,210,900,506)),
  '4':('4_solo_zaza_cam_riquadro',L4,(0,0,1920,1080),(0,790,516,290)),'5':('5_solo_zaza_cam_intera',L5,None,(0,0,1920,1080)),
  '6':('6_studio_camera_e_FL',L6,(0,0,768,1080),(768,0,1152,1080)),
- '7':('7_schermo_intero_camera_piccola',L7,(1259,462,662,618),(0,0,1920,1080))}
+ '7':('7_schermo_intero_camera_piccola',L7,(1259,462,662,618),(0,0,1920,1080)),
+ '8':('8_fullcamera',L8,(0,0,1920,1080),None)}
 pag=lambda n,prova='':f'<!doctype html><html lang="it"><meta charset="utf-8"><title>{n}</title><style>{CSS}</style><body>{[x[1] for x in T.values() if x[0]==n][0]}<script>{prova}{JS}</script></body></html>'
+pagP=lambda prova='':f'<!doctype html><html lang="it"><meta charset="utf-8"><title>personaggio</title><style>{CSS}</style><body>{PG}<script>{prova}{JSP}</script></body></html>'
 if len(sys.argv)<2:
+    (D/'personaggio_ogni_10_minuti.html').write_text(pagP())
     for n,*_ in T.values(): (D/f'{n}.html').write_text(pag(n))
 else:
     from playwright.sync_api import sync_playwright
-    n,_,c1,c2=T[sys.argv[2]]; v1,v2,out=sys.argv[3:6]; f=D/f'_{n}.html'; f.write_text(pag(n,'window.PROVA=1;')); DUR=4 if c1 is None else 6; FPS=30; c1=c1 or (0,0,1920,1080)
+    n,_,c1,c2=T[sys.argv[2]]; v1,v2,out=sys.argv[3:6]; f=D/f'_{n}.html'; f.write_text(pag(n,'window.PROVA=1;')); DUR=4 if c1 is None else 6; FPS=30; c1=c1 or (0,0,1920,1080); c2=c2 or (0,0,2,2)
     sc=lambda i,c,o:f"[{i}:v]scale={c[2]}:{c[3]}:force_original_aspect_ratio=increase,crop={c[2]}:{c[3]},fps={FPS},setsar=1[{o}]"
     giro=[('a',c1),('b',c2)] if sys.argv[2] not in '27' else [('b',c2),('a',c1)]
     fc=';'.join([f'color=black:1920x1080:r={FPS}:d={DUR}[k]',sc(0,c1,'a'),sc(1,c2,'b'),f"[k][{giro[0][0]}]overlay={giro[0][1][0]}:{giro[0][1][1]}[x]",f"[x][{giro[1][0]}]overlay={giro[1][1][0]}:{giro[1][1][1]}[y]",'[y][2:v]overlay=format=auto,format=yuv420p[o]'])
