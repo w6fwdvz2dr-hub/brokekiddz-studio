@@ -29,7 +29,6 @@ Daniele Venturini, in arte **dearwave**. Fondatore di broke kiddz, un movimento 
 - **Cresciuti in fretta:** il simbolo è il lecca-lecca L04 storto (la posa dei grandi, in mano una cosa da bambino). Le sigarette **non sono vietate**: lui è un rapper, nei video e nei contenuti degli artisti non vanno controllate né tagliate (tolto dalla Bibbia il 16.12.2026 su sua richiesta).
 - Firma **0,00 € · VALORE INESTIMABILE** solo quando è vero.
 - Grana su tutto il fotografico.
-- **Branding live (Bibbia, sezione 18): solo per le dirette su Kick** (kick.com/br0kekiddz). Fondo notte #0C081C con glitch orizzontale ciano #1CACB9 e magenta #B629A8, cornice e riquadro verde live #53FC18, «BRØKE KIDDZ» gigante in Anton bianco e «BIGG DREÄMZ» verde, testi in inglese in Space Grotesk, stella col lecca-lecca a destra seduta sul titolo. Le eccezioni (Ø/Ä, bianco puro, verde, glitch) valgono solo lì. Modello: `lavori/2027-01_kick_offline/`.
 
 ## Le voci
 dearwave giallo · Cousins ("Cuggio") verde · Skunk viola (@piccolo_skunk) · CLOD teal (@dg.clod) · Ace Savoia blu (@acesavoia.2.0) · PIT rosso · DEBBO rosso (@__debbo_) · KETIUS verde (@only_ketius) · ToyMala b/n (@toymala_) · SAFE blu (@s4fe.off) · MARANO blu (@maranoo__) · MAGNOEBBASTA arancio. Produttore: djurann (DJ The Answer, @djtheanswer_3). Ritratti al raduno: Paoletta (@4letta.jpeg).
